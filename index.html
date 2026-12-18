@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tính GPA mục tiêu</title>
 <meta name="theme-color" content="#0b66d8">
-<link rel="icon" type="image/svg+xml" href="icons/gpa.svg">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/dog-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/dog-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
@@ -20,6 +21,7 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justi
 .mute{color:var(--mute);font-size:13px}.bad{color:var(--warn)}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button{cursor:pointer}.on{color:var(--acc);font-weight:700;border-color:var(--acc)}#reset{color:var(--warn);background:linear-gradient(135deg,var(--card),rgba(209,31,71,.045))}
+#install-app{color:var(--acc);border-color:var(--acc)}
 button:hover{border-color:var(--acc);box-shadow:0 4px 12px rgba(11,102,216,.12);transform:translateY(-1px)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgba(11,102,216,.2);outline-offset:1px;border-color:var(--acc)}
 .actions #add{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
@@ -60,6 +62,13 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .dropdown-check{flex:none;width:17px;height:17px;fill:none;stroke:var(--ux-accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .dropdown-option[aria-selected=true] .dropdown-check{opacity:1}
 .dropdown-trigger:focus-visible,.dropdown-list:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.install-dialog{width:min(440px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 54px rgba(20,32,58,.22)}
+.install-dialog::backdrop{background:rgba(10,18,34,.48)}
+.install-dialog h2{margin:0 0 8px}
+.install-dialog p{margin:0 0 12px}
+.install-dialog ul{margin:0 0 18px;padding-left:22px}
+.install-dialog li+li{margin-top:7px}
+.install-dialog form{display:flex;justify-content:flex-end}
 @media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:479px){.filters{grid-template-columns:minmax(0,1fr)}}
 
@@ -94,8 +103,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 </head>
 <body>
 <main>
-<header><div class="brand"><img class="brand-icon" src="icons/gpa.svg" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div></div></div>
-<div class="bar"><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
+<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div></div></div>
+<div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
 <div class="card" id="conv" hidden></div>
 <!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
 <div class="filters">
@@ -122,6 +131,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 <p class="bar"><button id="add">Thêm môn</button><button id="undo" hidden>Hoàn tác xoá</button></p>
 <p class="mute" style="margin:0">Bỏ tích để không tính môn đó. Chọn điểm chữ sẽ điền điểm hệ 10 thấp nhất của mức đó. “Dễ, Vừa, Khó” dùng cho phần gợi ý.</p>
 </main>
+<dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+<h2 id="install-title">Cài GPA Simulator như ứng dụng</h2>
+<p>Thao tác cài đặt tùy theo trình duyệt:</p>
+<ul>
+<li>iPhone/iPad: mở bằng Safari, chạm nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.</li>
+<li>Android: mở menu của Chrome rồi chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</li>
+<li>Máy tính: chọn biểu tượng cài đặt trên thanh địa chỉ hoặc mục “Cài đặt ứng dụng” trong menu Chrome/Edge.</li>
+</ul>
+<form method="dialog"><button type="submit">Đóng</button></form>
+</dialog>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
 <div class="ux u435" id="save-toast"><section class="u435-rg" aria-label="Thông báo"><div class="u435-t" role="status" aria-live="polite" aria-atomic="true"><span class="u435-ic" aria-hidden="true"><span class="ok"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u435-tx" id="save-toast-text"></span><span class="u435-pb" aria-hidden="true"></span></div></section></div>
 <script>
@@ -322,6 +341,21 @@ document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.data
  else if(t.id=='reset'){if(!armed){armed=true;t.textContent='Bấm lần nữa để khôi phục';return}
   JSON.parse(ORIG).forEach((a,j)=>D[j]=a);armed=false;t.textContent='Khôi phục gốc';removed=null;$('undo').hidden=true;draw()}
 });
+const installButton=$('install-app'),installDialog=$('install-dialog');
+let installPrompt=null;
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+installButton.addEventListener('click',async()=>{
+ if(!installPrompt){installDialog.showModal();return}
+ const promptEvent=installPrompt;installPrompt=null;
+ try{
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  if(choice.outcome==='accepted')installButton.hidden=true;
+ }catch(e){console.error('Không thể mở lời nhắc cài đặt ứng dụng.',e);installDialog.showModal()}
+});
+window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
 draw();toastReady=true;
 </script>
 </body>
