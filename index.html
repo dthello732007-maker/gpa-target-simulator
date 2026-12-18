@@ -341,7 +341,6 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
   .nav-indicator{top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:15px;background:var(--ux-accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
   .nav-tab{height:46px;padding:0 6px;gap:5px;font-size:12.5px;border-radius:15px}
   .nav-full{display:none}.nav-short{display:inline}
-  .u435-t{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media(max-width:479px){
   :root{--stat-size:clamp(22px,6vw,26px)}
@@ -380,7 +379,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u098 .u098-sym{display:inline-block;height:var(--digit-h);line-height:var(--digit-h)}
 
 /* Element: Toast notifications. Ported single auto-dismiss save toast. */
-.u435{position:fixed;right:20px;bottom:20px;width:340px;max-width:calc(100vw - 24px);height:300px;z-index:1000;pointer-events:none}
+.u435{position:fixed;right:20px;bottom:20px;width:340px;max-width:calc(100vw - 24px);height:300px;z-index:3500;pointer-events:none}
 .u435 .u435-rg{position:absolute;left:22px;right:22px;bottom:20px;height:76px;pointer-events:none}
 .u435 .u435-t{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 10px 0 14px;border-radius:16px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 14px 30px -14px var(--ux-shadow-strong),0 2px 6px -2px var(--ux-shadow);transform-origin:50% 100%;transform:translate3d(0,84px,0) scale(.9);opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.4,0,1,1),opacity .18s var(--ux-ease)}
 .u435.is-visible .u435-t{transform:none;opacity:1;pointer-events:auto;transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .3s var(--ux-ease)}
@@ -402,6 +401,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u435 .u435-pb{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
 .u435 .u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb 4.5s linear forwards}
 @keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(max-width:639px){
+  .u435{left:12px;right:12px;width:auto;max-width:none;bottom:calc(78px + env(safe-area-inset-bottom));height:84px}
+  .u435 .u435-rg{left:0;right:0;bottom:0}
+}
 
 /* Intro splash: Minimalist monoline BigBoss dog + Be Vietnam Pro 800 Italic + reverse thread-unravel */
 :root{--sp-bg:#fff;--sp-ink:#000;--sp-sub:#888}
