@@ -725,13 +725,7 @@ function hashPass(raw){
 const OWNER_HASH=hashPass('thinhdoan');
 function emptySemesters(){return Array.from({length:ORIG_D.length},()=>[])}
 function defaultCoursesForNewUser(){
- return ORIG_D.map(sem=>sem
-  .filter(x=>{
-   const n=String(x?.n||''),t=String(x?.t||'');
-   return !/tự\s*chọn|tiếng\s*anh/i.test(n)&&!/tự\s*chọn|tu\s*chon/i.test(t);
-  })
-  .map(x=>({n:x.n,c:x.c,d:'',k:'1'}))
- );
+ return ORIG_D.map(sem=>sem.map(x=>({n:x.n,c:x.c,d:'',k:'1',t:getCourseTag(x)[0]})));
 }
 function loadStoredSession(){
  try{
@@ -907,12 +901,27 @@ const targetInput=$('target');
 const targetNumber=()=>{const value=targetInput.value.trim().replace(',','.');return value===''?NaN:Number(value)};
 lastValidTarget=targetNumber();
 function acceptTargetInput(){
- const value=targetNumber();
+ const cleaned=targetInput.value.replace(/[^0-9.,]/g,'');
+ if(cleaned!==targetInput.value)targetInput.value=cleaned;
+ const raw=cleaned.trim().replace(',','.');
+ if(raw===''||raw==='.'||raw.endsWith('.'))return;
+ const value=Number(raw);
  if(Number.isFinite(value)&&value>=0&&value<=4){lastValidTarget=value;saveUiState();calc()}
- else targetInput.value=String(lastValidTarget);
+}
+function commitTargetInput(){
+ const value=targetNumber();
+ if(Number.isFinite(value)){
+  lastValidTarget=Math.min(4,Math.max(0,Math.round(value*100)/100));
+  targetInput.value=String(lastValidTarget);
+  saveUiState();calc();
+ }else{
+  targetInput.value=String(lastValidTarget);
+ }
 }
 targetInput.addEventListener('input',acceptTargetInput);
-targetInput.addEventListener('blur',()=>{targetInput.value=String(lastValidTarget)});
+targetInput.addEventListener('blur',commitTargetInput);
+targetInput.addEventListener('keydown',e=>{if(e.key==='Enter'){commitTargetInput();targetInput.blur()}});
+targetInput.addEventListener('focus',()=>{try{targetInput.select()}catch(e){}});
 let splashHoldDigits=!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.visibilityState!=='hidden';
 function releaseSplashDigits(){
  if(!splashHoldDigits)return;
