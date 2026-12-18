@@ -16,8 +16,73 @@
 :root[data-theme=dark]{--bg:#0f1626;--card:#19233a;--ink:#e8edf7;--mute:#9aa8c2;--line:#2d3a57;--soft:#222e49;--acc:#6db0ff;--warn:#ff8a9e;--on-acc:#0f1626;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(11,102,216,.09),transparent 34%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",sans-serif}
 main{max-width:1180px;margin:auto;padding:10px 12px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:20px 0 6px}
-header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:10px}.brand-icon{width:48px;height:48px;border:2px solid var(--card);border-radius:14px;object-fit:cover;box-shadow:0 5px 14px rgba(11,102,216,.18)}
+header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(20,32,58,.045)}
+.nav-tabs{position:relative;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.nav-tab{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;white-space:nowrap;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+.nav-tab:hover{color:var(--ink);box-shadow:none;transform:none}
+.nav-tab[aria-selected=true]{background:var(--card);color:var(--acc);box-shadow:0 2px 8px rgba(20,32,58,.08)}
+.nav-tab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.account-chip{display:inline-flex;align-items:center;gap:9px;padding:4px 11px 4px 5px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-align:left;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.account-chip:hover{border-color:var(--acc);background:var(--card);box-shadow:0 4px 14px rgba(11,102,216,.12);transform:none}
+.account-avatar{position:relative;flex:none;width:36px;height:36px}
+.brand-icon{display:block;width:36px;height:36px;border:2px solid var(--card);border-radius:50%;object-fit:cover;box-shadow:0 3px 10px rgba(11,102,216,.18);transition:opacity .14s ease}
+.account-dot{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--card);background:var(--ux-mint)}
+.account-dot[data-state=draft]{background:var(--ux-warn)}
+.account-dot[data-state=err]{background:var(--warn)}
+.account-dot[data-state=busy]{background:var(--acc)}
+.account-meta{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.brand-name{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:nowrap;transition:opacity .14s ease}
+.account-sub{font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.account-chev{flex:none;width:15px;height:15px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.util-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.util-bar .bar{gap:7px}
+.util-bar button{padding:6px 11px;font-size:13px;font-weight:600}
+.account-dialog{width:min(400px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(10,18,34,.25)}
+.account-dialog::backdrop{background:rgba(10,18,34,.48);backdrop-filter:blur(4px)}
+.acc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.acc-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 6px 16px rgba(11,102,216,.18)}
+.acc-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.acc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.acc-stat{padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.acc-stat span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.acc-stat b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.acc-actions{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.acc-actions button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:13.5px;font-weight:600;border-radius:11px;background:var(--soft)}
+.acc-actions button:hover{transform:none}
+.acc-close{width:100%;padding:9px;border-radius:11px;background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
+.cur-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.cur-stat{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,32,58,.04)}
+.cur-stat span{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.cur-stat b{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cur-prog-wrap{grid-column:1/-1;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cur-prog-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:7px}
+.cur-prog-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.cur-prog-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--ux-mint));transition:width .4s cubic-bezier(.22,1,.36,1)}
+.cur-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.cur-search{flex:1 1 220px;min-width:0;height:38px;padding:0 12px;border-radius:11px;font-size:13.5px}
+.cur-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cur-chip{height:32px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--mute)}
+.cur-chip[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.cur-chip:hover{transform:none}
+.cur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sem-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04)}
+.sem-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--soft);border-bottom:1px solid var(--line)}
+.sem-title{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.sem-title h2{margin:0;font-size:15px;font-weight:800}
+.sem-badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-variant-numeric:tabular-nums}
+.sem-badge.gpa{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.sem-open{flex:none;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;color:var(--acc);background:var(--card)}
+.sem-list{list-style:none;margin:0;padding:4px 0}
+.sem-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);font-size:13.5px}
+.sem-item:last-child{border-bottom:0}
+.sem-item.is-off{opacity:.48}
+.sem-item-main{display:flex;align-items:center;gap:6px;min-width:0;flex:1;flex-wrap:wrap}
+.sem-item-name{font-weight:600;color:var(--ink);word-break:break-word}
+.sem-item-right{display:flex;align-items:center;gap:6px;flex:none;font-variant-numeric:tabular-nums}
+.sem-tc{font-size:12px;color:var(--mute);white-space:nowrap}
+.sem-score{font-size:12px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--soft);white-space:nowrap}
+.cur-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px}
 .mute{color:var(--mute);font-size:13px}.bad{color:var(--warn)}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button{cursor:pointer}.on{color:var(--acc);font-weight:700;border-color:var(--acc)}#reset{color:var(--warn);background:linear-gradient(135deg,var(--card),rgba(209,31,71,.045))}
@@ -130,15 +195,19 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u436 .u436-ok:focus-visible{outline:2px solid var(--ux-danger);outline-offset:2px}
 .u436-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.u436,.u436 *,.u436 *::before,.u436 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
-@media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:479px){
   :root{--stat-size:clamp(22px,6vw,26px)}
   body{font-size:14px}
   main{padding:8px 10px}
-  h1{font-size:20px}
   header,.bar{gap:7px}
-  .brand{gap:8px}
-  .brand-icon{width:42px;height:42px;border-radius:12px}
+  .top-nav{flex-wrap:wrap;padding:7px 8px;gap:8px}
+  .nav-tabs{width:100%;order:2}
+  .nav-tab{flex:1;justify-content:center;padding:0 8px;font-size:13px}
+  .account-chip{width:100%;justify-content:space-between;order:1}
+  .account-meta{flex:1}
+  .brand-icon{width:34px;height:34px}
+  .account-avatar{width:34px;height:34px}
   button,select,input{padding:6px 8px;border-radius:8px}
   .filters{grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
   .dropdown-label{height:17px;margin-bottom:4px;font-size:12px;line-height:17px}
@@ -186,39 +255,56 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u435 .u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb 4.5s linear forwards}
 @keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
-/* Intro splash: GPA ring sweep + Threads-style handwritten "BigBoss" + hero flight into header */
-body.has-splash .brand-icon,body.has-splash .brand h1{opacity:0}
+/* Intro splash: silky entrance + GPA ring sweep + Threads-style "BigBoss" stroke draw + seamless hero flight */
+body.has-splash .brand-icon,body.has-splash .brand-name{opacity:0}
+body.has-splash main{opacity:0;transform:translateY(8px)}
+body.has-splash.is-revealing main{opacity:1;transform:none;transition:opacity var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1)}
+body.has-splash.is-landing .brand-icon,body.has-splash.is-landing .brand-name{opacity:1}
 .splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center}
-.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(11,102,216,.13),transparent 52%),var(--bg);transition:opacity var(--fly-ms,420ms) cubic-bezier(.22,1,.36,1)}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(11,102,216,.13),transparent 54%),var(--bg);transition:opacity var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1);will-change:opacity}
 .splash.is-flying .splash-bg{opacity:0}
-.splash-center{position:relative;display:flex;flex-direction:column;align-items:center}
+.splash-center{position:relative;display:flex;flex-direction:column;align-items:center;animation:splash-in .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes splash-in{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
 .splash-stage{position:relative;width:116px;height:116px;display:grid;place-items:center}
-.splash-ring{position:absolute;inset:0;width:116px;height:116px;transform:rotate(-90deg);transition:opacity .18s ease,transform .22s ease}
-.splash-tr{fill:none;stroke:var(--line);stroke-width:4.5}
-.splash-arc{fill:none;stroke:var(--acc);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:320.44;stroke-dashoffset:320.44;transition:stroke .2s ease,filter .2s ease}
-.splash.is-peak .splash-arc{stroke:var(--ux-mint);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ux-mint) 52%,transparent))}
-.splash-hero{position:relative;width:80px;height:80px;border:2.5px solid var(--card);border-radius:22px;object-fit:cover;box-shadow:0 10px 26px rgba(11,102,216,.22);will-change:transform;transform-origin:50% 50%}
-.splash-meta{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:11px;transition:opacity .16s ease,transform .2s ease}
-.splash-gpa{font-size:16px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc);transition:color .18s ease,transform .22s var(--ux-spring)}
+.splash-ring{position:absolute;inset:0;width:116px;height:116px;transform:rotate(-90deg);transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.splash-tr{fill:none;stroke:var(--line);stroke-width:4}
+.splash-arc{fill:none;stroke:url(#splash-ring-grad);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:320.44;stroke-dashoffset:320.44;transition:filter .26s ease}
+.splash.is-peak .splash-arc{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ux-mint) 58%,transparent))}
+.splash-hero{position:relative;width:82px;height:82px;border:2.5px solid var(--card);border-radius:50%;object-fit:cover;box-shadow:0 12px 28px rgba(11,102,216,.22);will-change:transform,opacity;transform-origin:50% 50%}
+.splash.is-landing .splash-hero,.splash.is-landing .splash-word{opacity:0;transition:opacity .12s ease}
+.splash-meta{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.splash-gpa{font-size:15.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc);transition:color .22s ease,transform .28s cubic-bezier(.22,1,.36,1)}
 .splash.is-peak .splash-gpa{color:var(--ux-mint);transform:scale(1.08)}
-.splash-sub{font-size:13px;font-weight:500;color:var(--mute)}
-.splash.is-hiding-ring .splash-ring{opacity:0;transform:rotate(-90deg) scale(.92)}
-.splash.is-hiding-ring .splash-meta{opacity:0;transform:translateY(6px)}
+.splash-sub{font-size:12.5px;font-weight:500;color:var(--mute)}
+.splash.is-hiding-ring .splash-ring{opacity:0;transform:rotate(-90deg) scale(1.08)}
+.splash.is-hiding-ring .splash-meta{opacity:0;transform:translateY(8px)}
 .splash-word{position:relative;margin-top:14px;line-height:0;will-change:transform,opacity;transform-origin:0 50%}
 .splash-word svg{display:block;overflow:visible}
 .splash-word text{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;letter-spacing:-.02em}
 .splash-measure{visibility:hidden}
-.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,700ms) cubic-bezier(.45,.05,.25,1) var(--delay,0ms) forwards}
-@keyframes splash-write{0%{stroke-dashoffset:var(--dash,420);fill-opacity:0}68%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}}
-.splash.is-flying .splash-word{transition:transform var(--fly-ms,420ms) cubic-bezier(.22,1.06,.36,1)}
+.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,680ms) cubic-bezier(.33,1,.68,1) var(--delay,0ms) forwards}
+@keyframes splash-write{0%{stroke-dashoffset:var(--dash,420);fill-opacity:0;transform:translateY(5px)}62%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1;transform:translateY(0)}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0;transform:translateY(0)}}
+.splash.is-flying .splash-word{transition:transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),opacity .12s ease}
+.splash.is-flying .splash-hero{transition:transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),opacity .12s ease}
 </style>
 </head>
 <body class="has-splash">
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><svg class="splash-ring" viewBox="0 0 116 116"><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><svg class="splash-ring" viewBox="0 0 116 116"><defs><linearGradient id="splash-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
 <main>
-<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>BigBoss</h1><div class="mute" id="count"></div></div></div>
-<div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
+<header class="top-nav">
+<nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+<button type="button" class="nav-tab" id="nav-calc" role="tab" data-tab="calc" aria-selected="true" aria-controls="view-calc"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h3"/></svg><span>Hiện tại</span></button>
+<button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span>Khung chương trình</span></button>
+</nav>
+<button type="button" class="account-chip" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
+<span class="account-avatar"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
+<span class="account-meta"><h1 class="brand-name">BigBoss</h1><span class="account-sub" id="account-sub">Đang tải…</span></span>
+<svg class="account-chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7.5l4 4 4-4"/></svg>
+</button>
+</header>
 <div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
+<section id="view-calc" role="tabpanel" aria-labelledby="nav-calc">
+<div class="util-bar"><div class="mute" id="count"></div><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></div>
 <div class="card" id="conv" hidden></div>
 <!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
 <div class="filters">
@@ -244,7 +330,35 @@ body.has-splash .brand-icon,body.has-splash .brand h1{opacity:0}
 <div class="card" id="rows"></div>
 <p class="bar"><button id="add">Thêm môn</button><button id="undo" hidden>Hoàn tác xoá</button></p>
 <p class="mute" style="margin:0">Bỏ tích để không tính môn đó. Chọn điểm chữ sẽ điền điểm hệ 10 thấp nhất của mức đó. “Dễ, Vừa, Khó” dùng cho phần gợi ý.</p>
+</section>
+<section id="view-curriculum" role="tabpanel" aria-labelledby="nav-curriculum" hidden>
+<div class="cur-summary" id="cur-summary"></div>
+<div class="cur-tools">
+<input type="search" class="cur-search" id="cur-search" placeholder="Tìm môn học trong 8 học kỳ…" aria-label="Tìm môn học trong khung chương trình">
+<div class="cur-chips" id="cur-chips" role="group" aria-label="Lọc môn học">
+<button type="button" class="cur-chip" data-cur-filter="all" aria-pressed="true">Tất cả</button>
+<button type="button" class="cur-chip" data-cur-filter="done" aria-pressed="false">Đã có điểm</button>
+<button type="button" class="cur-chip" data-cur-filter="todo" aria-pressed="false">Chưa có điểm</button>
+<button type="button" class="cur-chip" data-cur-filter="req" aria-pressed="false">Bắt buộc</button>
+<button type="button" class="cur-chip" data-cur-filter="opt" aria-pressed="false">Tự chọn</button>
+<button type="button" class="cur-chip" data-cur-filter="season" aria-pressed="false">Kỳ xuân / hè</button>
+</div>
+</div>
+<div class="cur-grid" id="cur-grid"></div>
+</section>
 </main>
+<dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
+<div class="acc-head"><img src="icons/dog-icon-180.png" alt=""><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div></div></div>
+<div class="acc-stats" id="acc-stats"></div>
+<div class="acc-actions">
+<button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
+<button type="button" data-acc-act="curriculum"><span>Xem toàn bộ Khung chương trình</span><span>→</span></button>
+<button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
+<button type="button" data-acc-act="tbl"><span>Bật / tắt Bảng quy đổi</span><span>≡</span></button>
+<button type="button" data-acc-act="reset" class="bad"><span>Khôi phục dữ liệu gốc</span><span>↺</span></button>
+</div>
+<button type="button" class="acc-close" id="account-close">Đóng</button>
+</dialog>
 <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
 <h2 id="install-title">Cài BigBoss như ứng dụng</h2>
 <p>Thao tác cài đặt tùy theo trình duyệt:</p>
@@ -308,21 +422,23 @@ try{
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
 const UI_STATE_KEY='gpa-ui-v1';
-const isPageReload=(()=>{try{const n=performance.getEntriesByType('navigation')[0];return n?n.type==='reload':performance.navigation?.type===1}catch(e){return false}})();
+let activeTab='calc',curFilter='all';
 function saveUiState(){
  try{
+  const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
   localStorage.setItem(UI_STATE_KEY,JSON.stringify({
    ky:$('ky').value,
    mode:$('mode').value,
    plan:$('plan').value,
    floor:$('floor').value,
-   target:String(lastValidTarget),
-   conv:!$('conv').hidden
+   target:tVal,
+   conv:!$('conv').hidden,
+   tab:activeTab,
+   curFilter
   }));
  }catch(e){}
 }
 function restoreUiState(){
- if(isPageReload){try{localStorage.removeItem(UI_STATE_KEY)}catch(e){}return}
  try{
   const ui=JSON.parse(localStorage.getItem(UI_STATE_KEY));
   if(!ui||typeof ui!=='object')return;
@@ -335,6 +451,8 @@ function restoreUiState(){
    if(Number.isFinite(num)&&num>=0&&num<=4)$('target').value=String(num);
   }
   if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
+  if(ui.tab==='calc'||ui.tab==='curriculum')activeTab=ui.tab;
+  if(['all','done','todo','req','opt','season'].includes(ui.curFilter))curFilter=ui.curFilter;
  }catch(e){}
 }
 restoreUiState();
@@ -449,6 +567,7 @@ function setupDropdown(selectId,label){
   item.addEventListener('pointermove',()=>{active=i;mark()});item.addEventListener('click',()=>choose(i));options.push(item);list.appendChild(item);
  });
  value.textContent=select.options[active]?.textContent||'';
+ select.addEventListener('input',()=>{const i=select.selectedIndex;if(i>=0&&select.options[i]){active=i;value.textContent=select.options[i].textContent;options.forEach((item,k)=>item.setAttribute('aria-selected',String(k===i)))}});
  trigger.addEventListener('click',()=>list.classList.contains('is-open')?close(true):open());
  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
  list.addEventListener('keydown',e=>{
@@ -476,7 +595,7 @@ function formatTagInfo(raw){
  if(norm.includes('tu chon'))return['Tự chọn','e'];
  return[clean[0].toUpperCase()+clean.slice(1),'s'];
 }
-function tags(x){
+function getCourseTag(x){
  const name=typeof x==='string'?x:String(x?.n||''),explicit=typeof x==='object'&&x?.t?String(x.t):'';
  let tag=formatTagInfo(explicit);
  if(!tag){
@@ -487,6 +606,10 @@ function tags(x){
   else if(/tự\s*chọn/i.test(name)||(!explicit&&/tiếng\s*anh/i.test(name)))tag=['Tự chọn','e'];
   else tag=['Bắt buộc',''];
  }
+ return tag;
+}
+function tags(x){
+ const tag=getCourseTag(x);
  return `<span class="tag${tag[1]?' '+tag[1]:''}">${esc(tag[0])}</span>`;
 }
 function draw(){
@@ -538,7 +661,7 @@ function calc(){
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
- updateSyncStatusUI();
+ updateSyncStatusUI();updateAccountSummary();renderCurriculum();
 }
 function parseSheetCsv(csv){
  const rows=[];let row=[],cell='',quoted=false;
@@ -625,6 +748,7 @@ function updateSyncStatusUI(){
   dot.dataset.state=draft?'draft':'busy';
   status.textContent=draft?'Đang giữ điểm nháp trên máy.':'Đang kết nối Google Sheet…';
  }
+ const ad=$('account-dot');if(ad)ad.dataset.state=dot.dataset.state;
 }
 function takeCourseMatch(list,used,name){
  const key=normalizeName(String(name||'').trim());
@@ -823,14 +947,131 @@ $('rows').addEventListener('focusout',()=>{
  setTimeout(()=>{if(!isEditingCourseField()&&pendingAutoSync&&autoSyncEnabled)syncFromSheet()},120);
 });
 $('save-toast-close').addEventListener('click',hideSaveToast);
+function gpaRankLabel(g){
+ if(!Number.isFinite(g))return'Chưa xếp loại';
+ if(g>=3.6)return'Xuất sắc';
+ if(g>=3.2)return'Giỏi';
+ if(g>=2.5)return'Khá';
+ if(g>=2.0)return'Trung bình';
+ return'Cần cố gắng';
+}
+function computeProgramOverview(){
+ let doneCr=0,totalCr=0,pts=0,doneCourses=0,totalCourses=0;
+ D.forEach(sem=>sem.forEach(x=>{
+  if(x.off)return;
+  totalCourses++;totalCr+=x.c;
+  if(has(x)){doneCourses++;doneCr+=x.c;pts+=P[grade(x.d)]*x.c}
+ }));
+ const gpa=doneCr?pts/doneCr:NaN;
+ return{doneCr,totalCr,doneCourses,totalCourses,gpa,pct:totalCr?Math.round(doneCr/totalCr*100):0};
+}
+function updateAccountSummary(){
+ const ov=computeProgramOverview();
+ const gpaTxt=Number.isFinite(ov.gpa)?ov.gpa.toFixed(2):'--';
+ const sub=$('account-sub');
+ if(sub)sub.textContent=`GPA ${gpaTxt} · ${ov.doneCr}/${ov.totalCr} TC`;
+ const meta=$('acc-meta-line');
+ if(meta)meta.textContent=`${D.length} học kỳ · ${ov.totalCourses} môn · ${ov.totalCr} tín chỉ`;
+ const stats=$('acc-stats');
+ if(stats){
+  stats.innerHTML=`<div class="acc-stat"><span>GPA tích lũy</span><b>${gpaTxt}</b></div>`
+   +`<div class="acc-stat"><span>Xếp loại dự kiến</span><b>${gpaRankLabel(ov.gpa)}</b></div>`
+   +`<div class="acc-stat"><span>Tín chỉ hoàn thành</span><b>${ov.doneCr}/${ov.totalCr} TC (${ov.pct}%)</b></div>`
+   +`<div class="acc-stat"><span>Môn đã có điểm</span><b>${ov.doneCourses}/${ov.totalCourses} môn</b></div>`;
+ }
+}
+function renderCurriculum(){
+ const sumEl=$('cur-summary'),gridEl=$('cur-grid');
+ if(!sumEl||!gridEl)return;
+ const ov=computeProgramOverview();
+ const gpaTxt=Number.isFinite(ov.gpa)?ov.gpa.toFixed(2):'--';
+ sumEl.innerHTML=`<div class="cur-stat"><span>GPA toàn khóa</span><b>${gpaTxt}</b></div>`
+  +`<div class="cur-stat"><span>Xếp loại dự kiến</span><b>${gpaRankLabel(ov.gpa)}</b></div>`
+  +`<div class="cur-stat"><span>Tín chỉ đã học</span><b>${ov.doneCr}/${ov.totalCr}</b></div>`
+  +`<div class="cur-stat"><span>Môn đã có điểm</span><b>${ov.doneCourses}/${ov.totalCourses}</b></div>`
+  +`<div class="cur-prog-wrap"><div class="cur-prog-head"><span>Tiến độ khung chương trình (${D.length} học kỳ)</span><span>${ov.pct}%</span></div><div class="cur-prog-bar"><div class="cur-prog-fill" style="width:${ov.pct}%"></div></div></div>`;
+ const q=($('cur-search')?.value||'').trim().toLowerCase();
+ let html='';
+ D.forEach((sem,idx)=>{
+  let semCr=0,semDoneCr=0,semPts=0;
+  sem.forEach(x=>{if(x.off)return;semCr+=x.c;if(has(x)){semDoneCr+=x.c;semPts+=P[grade(x.d)]*x.c}});
+  const semGpa=semDoneCr?(semPts/semDoneCr).toFixed(2):'--';
+  const filtered=sem.filter(x=>{
+   if(q&&!String(x.n||'').toLowerCase().includes(q))return false;
+   const tagCls=getCourseTag(x)[1];
+   if(curFilter==='done')return !x.off&&has(x);
+   if(curFilter==='todo')return !x.off&&!has(x);
+   if(curFilter==='req')return tagCls==='';
+   if(curFilter==='opt')return tagCls==='e';
+   if(curFilter==='season')return tagCls==='s';
+   return true;
+  });
+  if(!filtered.length&&(q||curFilter!=='all'))return;
+  const items=filtered.map(x=>{
+   const g=has(x)?grade(x.d):-1;
+   const scoreHtml=x.off?'<span class="sem-score">Đang ẩn</span>':(g>=0?`<span class="sem-score g${g}">${x.d} · ${L[g]}</span>`:'<span class="sem-score mute">Chưa có điểm</span>');
+   return`<li class="sem-item${x.off?' is-off':''}"><div class="sem-item-main"><span class="sem-item-name">${esc(x.n)}</span>${tags(x)}</div><div class="sem-item-right"><span class="sem-tc">${x.c} TC</span>${scoreHtml}</div></li>`;
+  }).join('');
+  html+=`<article class="sem-card"><div class="sem-head"><div class="sem-title"><h2>Kỳ ${idx+1}</h2><span class="sem-badge">${semDoneCr}/${semCr} TC</span><span class="sem-badge gpa">GPA ${semGpa}</span></div><button type="button" class="sem-open" data-open-sem="${idx}">Mô phỏng →</button></div><ul class="sem-list">${items}</ul></article>`;
+ });
+ gridEl.innerHTML=html||'<div class="cur-empty">Không tìm thấy môn học nào phù hợp với bộ lọc hiện tại.</div>';
+}
+function setActiveTab(tab,persist=true){
+ activeTab=tab==='curriculum'?'curriculum':'calc';
+ const isCur=activeTab==='curriculum';
+ $('view-calc').hidden=isCur;
+ $('view-curriculum').hidden=!isCur;
+ $('nav-calc').setAttribute('aria-selected',String(!isCur));
+ $('nav-curriculum').setAttribute('aria-selected',String(isCur));
+ if(isCur)renderCurriculum();
+ if(persist)saveUiState();
+}
+function syncCurFilterUI(){
+ document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.curFilter===curFilter)));
+}
+document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>setActiveTab(btn.dataset.tab,true)));
+$('cur-search')?.addEventListener('input',()=>renderCurriculum());
+document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ curFilter=btn.dataset.curFilter||'all';
+ syncCurFilterUI();
+ saveUiState();
+ renderCurriculum();
+}));
+$('cur-grid')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-open-sem]');
+ if(!btn)return;
+ setControlValue($('ky'),btn.dataset.openSem);
+ setActiveTab('calc',true);
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+const accountDialog=$('account-dialog'),accountBtn=$('account-btn');
+accountBtn?.addEventListener('click',()=>{
+ updateAccountSummary();
+ accountBtn.setAttribute('aria-expanded','true');
+ accountDialog.showModal();
+});
+$('account-close')?.addEventListener('click',()=>accountDialog.close());
+accountDialog?.addEventListener('close',()=>accountBtn?.setAttribute('aria-expanded','false'));
+accountDialog?.addEventListener('click',e=>{if(e.target===accountDialog)accountDialog.close()});
+accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListener('click',()=>{
+ const act=btn.dataset.accAct;
+ accountDialog.close();
+ if(act==='calc'||act==='curriculum')setActiveTab(act,true);
+ else if(act==='install')$('install-app')?.click();
+ else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
+ else if(act==='reset')$('reset')?.click();
+}));
+syncCurFilterUI();
+setActiveTab(activeTab,false);
+
 function runIntroSplash(syncPromise){
- const splash=$('splash'),arc=$('splash-arc'),hero=$('splash-hero'),gpaEl=$('splash-gpa'),wordEl=$('splash-word'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure'),brandIcon=document.querySelector('.brand-icon'),brandTitle=document.querySelector('.brand h1');
- if(!splash||!arc||!hero||!brandIcon){releaseSplashDigits();document.body.classList.remove('has-splash');splash?.remove();return}
+ const splash=$('splash'),arc=$('splash-arc'),hero=$('splash-hero'),gpaEl=$('splash-gpa'),wordEl=$('splash-word'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure'),brandIcon=document.querySelector('.brand-icon'),brandTitle=document.querySelector('.brand-name');
+ if(!splash||!arc||!hero||!brandIcon){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing','is-landing');splash?.remove();return}
  let finished=false;
  const cleanup=()=>{
   if(finished)return;
   finished=true;releaseSplashDigits();
-  document.body.classList.remove('has-splash');
+  document.body.classList.remove('has-splash','is-revealing','is-landing');
   splash.hidden=true;splash.remove();
  };
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden'){
@@ -839,9 +1080,9 @@ function runIntroSplash(syncPromise){
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const baseSweepMs=seenInSession?700:1200,fastSplitMs=seenInSession?520:900,tailMs=baseSweepMs-fastSplitMs;
- const maxWaitMs=seenInSession?950:1550,holdMs=seenInSession?160:260,flyMs=seenInSession?340:460;
- const letterStaggerMs=seenInSession?55:95,letterWriteMs=seenInSession?420:680;
+ const baseSweepMs=seenInSession?680:1180,fastSplitMs=seenInSession?500:880,tailMs=baseSweepMs-fastSplitMs;
+ const maxWaitMs=seenInSession?920:1500,holdMs=seenInSession?170:250,flyMs=seenInSession?360:480;
+ const letterStaggerMs=seenInSession?52:90,letterWriteMs=seenInSession?400:660;
  if(wordSvg&&measureEl){
   const label='BigBoss',ns='http://www.w3.org/2000/svg';
   let totalW=210;
@@ -876,35 +1117,39 @@ function runIntroSplash(syncPromise){
   if(finished)return;
   splash.style.pointerEvents='none';
   splash.style.setProperty('--fly-ms',flyMs+'ms');
+  document.documentElement.style.setProperty('--fly-ms',flyMs+'ms');
   const heroRect=hero.getBoundingClientRect(),targetRect=brandIcon.getBoundingClientRect();
-  if(heroRect.width>0&&targetRect.width>0){
-   const dx=(targetRect.left+targetRect.width/2)-(heroRect.left+heroRect.width/2);
-   const dy=(targetRect.top+targetRect.height/2)-(heroRect.top+heroRect.height/2);
-   const scale=targetRect.width/heroRect.width;
-   const targetBr=parseFloat(getComputedStyle(brandIcon).borderRadius)||14;
-   hero.style.transition=`transform ${flyMs}ms cubic-bezier(.22,1.06,.36,1),border-radius ${flyMs}ms ease,box-shadow ${flyMs}ms ease`;
-   hero.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
-   hero.style.borderRadius=`${(targetBr/scale).toFixed(2)}px`;
-   hero.style.boxShadow='0 5px 14px rgba(11,102,216,.18)';
-  }
-  if(wordEl&&brandTitle){
-   const wordRect=wordEl.getBoundingClientRect(),h1Rect=brandTitle.getBoundingClientRect();
-   if(wordRect.width>0&&h1Rect.width>0){
-    const h1Size=parseFloat(getComputedStyle(brandTitle).fontSize)||23;
+  const wordRect=wordEl?wordEl.getBoundingClientRect():null,h1Rect=brandTitle?brandTitle.getBoundingClientRect():null;
+  requestAnimationFrame(()=>{
+   if(finished)return;
+   if(heroRect.width>0&&targetRect.width>0){
+    const dx=(targetRect.left+targetRect.width/2)-(heroRect.left+heroRect.width/2);
+    const dy=(targetRect.top+targetRect.height/2)-(heroRect.top+heroRect.height/2);
+    const scale=targetRect.width/heroRect.width;
+    hero.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
+   }
+   if(wordEl&&wordRect&&h1Rect&&wordRect.width>0&&h1Rect.width>0){
+    const h1Size=parseFloat(getComputedStyle(brandTitle).fontSize)||15;
     const scale=h1Size/50;
     const dx=h1Rect.left-wordRect.left-4*scale;
     const dy=(h1Rect.top+h1Rect.height/2)-(wordRect.top+wordRect.height/2);
     wordEl.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
    }
-  }
-  splash.classList.add('is-flying');
-  setTimeout(()=>{clearTimeout(failsafe);cleanup()},flyMs);
+   splash.classList.add('is-flying');
+   document.body.classList.add('is-revealing');
+   setTimeout(()=>{
+    if(finished)return;
+    document.body.classList.add('is-landing');
+    splash.classList.add('is-landing');
+   },Math.max(80,flyMs-120));
+   setTimeout(()=>{clearTimeout(failsafe);cleanup()},flyMs+30);
+  });
  }
  function onPeakReached(){
   arc.style.strokeDashoffset='0';gpaEl.textContent='4.0';
   splash.classList.add('is-peak');
   releaseSplashDigits();
-  setTimeout(()=>splash.classList.add('is-hiding-ring'),Math.round(holdMs*.42));
+  setTimeout(()=>splash.classList.add('is-hiding-ring'),Math.round(holdMs*.36));
   setTimeout(startFlight,holdMs);
  }
  function frame(now){
@@ -913,7 +1158,7 @@ function runIntroSplash(syncPromise){
   let p=0;
   if(elapsed<=fastSplitMs){
    const u=elapsed/fastSplitMs;
-   p=.85*(1-Math.pow(1-u,2.2));
+   p=.85*(1-Math.pow(1-u,2.3));
   }else if(finishStart>0){
    p=finishFrom+(1-finishFrom)*easeOut((elapsed-finishStart)/tailMs);
   }else if(syncDone||elapsed>=maxWaitMs-tailMs){
