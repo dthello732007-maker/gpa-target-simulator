@@ -1,0 +1,66 @@
+/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
+:root{
+  --ux-page:var(--bg);
+  --ux-surface:var(--card);
+  --ux-surface-2:var(--soft);
+  --ux-surface-3:var(--line);
+  --ux-ink:var(--ink);
+  --ux-ink-2:var(--mute);
+  --ux-ink-3:var(--mute);
+  --ux-line:var(--line);
+  --ux-line-2:var(--line);
+  --ux-accent:var(--acc);
+  --ux-accent-2:var(--acc);
+  --ux-accent-soft:rgba(11,102,216,.12);
+  --ux-accent-ink:#fff;
+  --ux-mint:#119c72;
+  --ux-warn:#d6731e;
+  --ux-danger:var(--warn);
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7b61ff,#3d8bff 55%,#1fb89a);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ux-accent-soft:rgba(109,176,255,.15);
+    --ux-mint:#7ee8c0;
+    --ux-warn:#ffb26b;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#b7a4ff,#7db4ff 55%,#a5f2d3);
+  }
+}
+:root[data-theme="dark"]{
+  --ux-accent-soft:rgba(109,176,255,.15);
+  --ux-mint:#7ee8c0;
+  --ux-warn:#ffb26b;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#b7a4ff,#7db4ff 55%,#a5f2d3);
+}
+
+:is(.u039,.u047,.u031,.u098,.u299,.u435),:is(.u039,.u047,.u031,.u098,.u299,.u435) *,:is(.u039,.u047,.u031,.u098,.u299,.u435)::before,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::before,:is(.u039,.u047,.u031,.u098,.u299,.u435)::after,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::after{box-sizing:border-box}
+:is(.u039,.u047,.u031,.u098,.u299,.u435){
+  font-family:"Be Vietnam Pro",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;overflow-wrap:break-word;
+}
+:is(.u039,.u047,.u031,.u098,.u299,.u435) :is(button,input,textarea,select){font:inherit;color:inherit}
+:is(.u039,.u047,.u031,.u098,.u299,.u435) button{cursor:pointer}
+:is(.u039,.u047,.u031,.u098,.u299,.u435) :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+:is(.u039,.u047,.u031,.u098,.u299,.u435) [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  :is(.u039,.u047,.u031,.u098,.u299,.u435),:is(.u039,.u047,.u031,.u098,.u299,.u435) *,:is(.u039,.u047,.u031,.u098,.u299,.u435)::before,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::before,:is(.u039,.u047,.u031,.u098,.u299,.u435)::after,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}

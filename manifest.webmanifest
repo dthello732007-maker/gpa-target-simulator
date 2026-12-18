@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "GPA Simulator - Tính GPA",
+  "short_name": "Tính GPA",
+  "description": "Công cụ tính GPA theo học kỳ và tích lũy.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#0b66d8",
+  "icons": [
+    {
+      "src": "icons/gpa.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
