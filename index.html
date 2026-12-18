@@ -413,12 +413,13 @@ function parseSheetCsv(csv){
   }else cell+=char;
  }
  if(cell!==''||row.length){row.push(cell);rows.push(row)}
+ const normalizeHeader=value=>normalizeName(value.replace(/\s+/g,' ').trim());
  const headerIndex=rows.findIndex(cells=>{
-  const headers=cells.map(value=>normalizeName(value.trim()));
+  const headers=cells.map(normalizeHeader);
   return headers.some(value=>value.includes('ten mon hoc'))&&headers.some(value=>value.includes('so tin chi'))&&headers.some(value=>value.includes('diem tb he 10'));
  });
  if(headerIndex<0)throw new Error('Không tìm thấy các cột Tên môn học, Số tín chỉ và Điểm TB hệ 10.');
- const headers=rows[headerIndex].map(value=>normalizeName(value.trim()));
+ const headers=rows[headerIndex].map(normalizeHeader);
  const nameIndex=headers.findIndex(value=>value.includes('ten mon hoc'));
  const creditIndex=headers.findIndex(value=>value.includes('so tin chi'));
  const gradeIndex=headers.findIndex(value=>value.includes('diem tb he 10'));
@@ -461,7 +462,8 @@ async function syncFromSheet(){
   if(changed){D.splice(0,D.length,...next);draw()}
   $('sheet-status').textContent=`Đã đồng bộ Google Sheet lúc ${new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}.`;
  }catch(error){
-  $('sheet-status').textContent='Không đọc được Google Sheet; dữ liệu đang hiển thị có thể chưa mới.';
+  const detail=error instanceof TypeError?'Không truy cập được URL CSV (kiểm tra mạng và quyền công khai).':error.message;
+  $('sheet-status').textContent=`Lỗi đồng bộ Google Sheet: ${detail}`;
   console.error('Không thể đồng bộ dữ liệu từ Google Sheet.',error);
  }finally{sheetSyncing=false}
 }
