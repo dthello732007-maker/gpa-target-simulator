@@ -69,7 +69,29 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .install-dialog ul{margin:0 0 18px;padding-left:22px}
 .install-dialog li+li{margin-top:7px}
 .install-dialog form{display:flex;justify-content:flex-end}
-#sheet-status{font-size:11px}
+.sync-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:7px 11px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 3px 12px rgba(20,32,58,.035)}
+.sync-info{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}
+.sync-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute);transition:background-color .25s,box-shadow .25s}
+.sync-dot[data-state=ok]{background:var(--ux-mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--ux-mint) 18%,transparent)}
+.sync-dot[data-state=draft]{background:var(--ux-warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--ux-warn) 20%,transparent)}
+.sync-dot[data-state=busy]{background:var(--acc);animation:sync-pulse 1.1s ease-in-out infinite}
+.sync-dot[data-state=err]{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 18%,transparent)}
+@keyframes sync-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+#sheet-status{font-size:12px;line-height:1.35;min-width:0}
+.sync-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sync-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;font-size:12.5px;font-weight:600;white-space:nowrap;background:var(--soft);border:1px solid var(--line)}
+.sync-btn:hover{transform:none}
+#sync-toggle[aria-pressed=true]{background:var(--ux-accent-soft);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc)}
+.sync-switch{position:relative;flex:none;width:26px;height:15px;border-radius:999px;background:var(--line);transition:background-color .2s}
+.sync-switch::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s var(--ux-spring)}
+#sync-toggle[aria-pressed=true] .sync-switch{background:var(--acc)}
+#sync-toggle[aria-pressed=true] .sync-switch::after{transform:translateX(11px)}
+.sync-ic{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sync-pull.is-loading .sync-ic{animation:sync-spin .8s linear infinite}
+#sync-pull[disabled]{opacity:.6;cursor:wait}
+@keyframes sync-spin{to{transform:rotate(360deg)}}
+.sync-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.sync-dialog-ok{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
 /* Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436 */
 .u436{position:fixed;inset:0;width:min(340px,calc(100vw - 24px));height:300px;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;color:var(--ux-ink);overflow:visible}
 .u436:not([open]){display:none}
@@ -127,6 +149,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
   .kpi{gap:3px;padding:8px 9px}
   .kpi-label{font-size:12px}
   #msg{font-size:13px}
+  .sync-bar{padding:6px 9px;gap:6px 8px;margin-bottom:8px}
+  #sheet-status{font-size:11.5px}
+  .sync-actions{width:100%}
+  .sync-btn{flex:1 1 auto;justify-content:center;height:30px;padding:0 8px;font-size:11.5px}
 }
 
 /* Element: Live metric with rolling digits. */
@@ -160,8 +186,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 </head>
 <body>
 <main>
-<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div><div class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</div></div></div>
+<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div></div></div>
 <div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
+<div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <div class="card" id="conv" hidden></div>
 <!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
 <div class="filters">
@@ -198,6 +225,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 </ul>
 <form method="dialog"><button type="submit">Đóng</button></form>
 </dialog>
+<dialog class="install-dialog" id="sync-confirm" aria-labelledby="sync-confirm-title" aria-describedby="sync-confirm-desc">
+<h2 id="sync-confirm-title">Lấy lại dữ liệu từ Google Sheet?</h2>
+<p id="sync-confirm-desc">Các điểm hoặc môn bạn đang nhập thử trên máy sẽ được thay bằng dữ liệu hiện tại trên Google Sheet (giữ nguyên mục Độ khó và dấu tích chọn môn).</p>
+<div class="sync-dialog-actions"><button type="button" id="sync-confirm-cancel">Hủy</button><button type="button" class="sync-dialog-ok" id="sync-confirm-ok">Lấy lại từ Sheet</button></div>
+</dialog>
 <dialog class="ux u436" id="reset-confirm" role="alertdialog" aria-labelledby="reset-confirm-title" aria-describedby="reset-confirm-description">
 <div class="u436-d">
 <div class="u436-ic" aria-hidden="true">
@@ -230,10 +262,19 @@ const MIN=[0,4,4.7,5.5,6.2,7,7.7,8.5];
 const r2=v=>(Math.round((v+1e-9)*100)/100).toFixed(2);
 const $=id=>document.getElementById(id),ORIG=JSON.stringify(D),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const normalizeName=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[đĐ]/g,'d').toLowerCase();
-let removed=null,toastReady=false,toastSaveTimer=0,toastHideTimer=0;
+const ORIG_D=JSON.parse(ORIG);
+let removed=null,toastReady=false,toastSaveTimer=0,toastHideTimer=0,suppressSaveToast=false;
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wdisnMRKUHdkrZarXqEUdBFvlBUMTocxqoqh0Cg4KY1yK6YmPWJ9mjrgioVDA3OPRTueTt/pub?gid=0&single=true&output=csv';
-let sheetSyncing=false;
-try{const s=JSON.parse(localStorage.getItem('gpa-v2'));s&&s.forEach((a,i)=>{if(D[i]){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}catch(e){}
+let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
+let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
+try{
+ const s=JSON.parse(localStorage.getItem('gpa-v2'));
+ if(Array.isArray(s)){hadSavedLocal=true;s.forEach((a,i)=>{if(D[i]&&Array.isArray(a)){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}
+ const savedSheet=JSON.parse(localStorage.getItem('gpa-sheet-v1'));
+ if(Array.isArray(savedSheet)&&savedSheet.length===D.length)lastSheet=savedSheet;
+ lastSyncTime=localStorage.getItem('gpa-sheet-time')||'';
+ autoSyncEnabled=localStorage.getItem('gpa-sheet-auto')!=='0';
+}catch(e){}
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
 setupDropdown('ky','Học kỳ');setupDropdown('mode','Mục tiêu áp dụng cho');setupDropdown('plan','Cách gợi ý');setupDropdown('floor','Thấp nhất chấp nhận');
@@ -267,21 +308,23 @@ function renderRollingNumber(element,value){
   for(const child of element.children)if(child.classList.contains('u098-col'))child.style.setProperty('--d',Number(text.split('').filter(char=>/\d/.test(char))[digitIndex++]));
  }
 }
-function showSaveToast(){
+function showSaveToast(message='Đã lưu'){
  const toast=$('save-toast'),text=$('save-toast-text'),bar=toast.querySelector('.u435-pb');
- toast.classList.add('is-visible');toast.classList.remove('is-error');text.textContent='Đã lưu';
+ clearTimeout(toastSaveTimer);
+ toast.classList.add('is-visible');toast.classList.remove('is-error');text.textContent=message;
  bar.replaceChildren(document.createElement('i'));
  clearTimeout(toastHideTimer);
  toastHideTimer=setTimeout(()=>{toast.classList.remove('is-visible');text.textContent=''},4500);
 }
-function showSaveError(){
+function showSaveError(message='Không thể tự lưu dữ liệu'){
  const toast=$('save-toast'),text=$('save-toast-text');
- toast.classList.add('is-visible','is-error');text.textContent='Không thể tự lưu dữ liệu';
+ clearTimeout(toastSaveTimer);
+ toast.classList.add('is-visible','is-error');text.textContent=message;
  clearTimeout(toastHideTimer);toastHideTimer=setTimeout(()=>{toast.classList.remove('is-visible','is-error');text.textContent=''},4500);
 }
 function scheduleSaveToast(failed=false){
- if(!toastReady)return;
- clearTimeout(toastSaveTimer);toastSaveTimer=setTimeout(failed?showSaveError:showSaveToast,450);
+ if(!toastReady||suppressSaveToast)return;
+ clearTimeout(toastSaveTimer);toastSaveTimer=setTimeout(()=>failed?showSaveError():showSaveToast(),450);
 }
 function setControlValue(select,value){select.value=value;select.dispatchEvent(new Event('input',{bubbles:true}))}
 let openDropdown=null;
@@ -399,6 +442,7 @@ function calc(){
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
+ updateSyncStatusUI();
 }
 function parseSheetCsv(csv){
  const rows=[];let row=[],cell='',quoted=false;
@@ -449,40 +493,167 @@ function parseSheetCsv(csv){
  if(!semesters.length||semesters.some(semester=>!semester?.length))throw new Error('Google Sheet chưa có đủ dữ liệu môn học cho 8 học kỳ.');
  return semesters;
 }
-async function syncFromSheet(){
+function stripCourseMeta(data){
+ return data.map(sem=>sem.map(x=>({n:normalizeName(String(x.n||'').trim()),c:+x.c,d:String(x.d??'')})));
+}
+function hasLocalDraft(){
+ if(Array.isArray(lastSheet)&&lastSheet.length===D.length)return JSON.stringify(stripCourseMeta(D))!==JSON.stringify(stripCourseMeta(lastSheet));
+ return userEditedInSession||JSON.stringify(stripCourseMeta(D))!==JSON.stringify(stripCourseMeta(ORIG_D));
+}
+function isEditingCourseField(){
+ const active=document.activeElement;
+ return Boolean(active&&$('rows')?.contains(active)&&/^(INPUT|SELECT)$/.test(active.tagName));
+}
+function updateSyncStatusUI(){
+ const dot=$('sync-dot'),status=$('sheet-status'),toggle=$('sync-toggle'),toggleText=$('sync-toggle-text'),pull=$('sync-pull');
+ if(!dot||!status||!toggle||!pull)return;
+ toggle.setAttribute('aria-pressed',String(autoSyncEnabled));
+ toggleText.textContent=autoSyncEnabled?'Tự đồng bộ: Bật':'Tự đồng bộ: Tắt';
+ pull.disabled=sheetSyncing;pull.classList.toggle('is-loading',sheetSyncing);
+ const draft=hasLocalDraft();
+ if(sheetSyncing){
+  dot.dataset.state='busy';
+  status.textContent='Đang kiểm tra Google Sheet…';
+ }else if(!autoSyncEnabled){
+  dot.dataset.state=draft?'draft':'off';
+  status.textContent=draft?'Tự đồng bộ đang tắt · Đang giữ điểm nháp trên máy.':(lastSyncTime?`Tự đồng bộ đang tắt (lần cuối ${lastSyncTime}).`:'Tự đồng bộ đang tắt · Dữ liệu chỉ lưu trên máy.');
+ }else if(lastSyncError){
+  dot.dataset.state='err';
+  status.textContent=draft?`Lỗi đồng bộ Sheet: ${lastSyncError} (đang giữ điểm nháp)`:`Lỗi đồng bộ Google Sheet: ${lastSyncError}`;
+ }else if(lastSyncTime){
+  dot.dataset.state=draft?'draft':'ok';
+  status.textContent=draft?`Đang giữ điểm nháp trên máy · Sheet kiểm tra lúc ${lastSyncTime}.`:`Đã đồng bộ Google Sheet lúc ${lastSyncTime}.`;
+ }else{
+  dot.dataset.state=draft?'draft':'busy';
+  status.textContent=draft?'Đang giữ điểm nháp trên máy.':'Đang kết nối Google Sheet…';
+ }
+}
+function takeCourseMatch(list,used,name){
+ const key=normalizeName(String(name||'').trim());
+ for(let idx=0;idx<list.length;idx++){
+  if(!used.has(idx)&&normalizeName(String(list[idx].n||'').trim())===key){used.add(idx);return list[idx]}
+ }
+ return null;
+}
+function withCourseMeta(base,prev){
+ if(!prev)return{...base,k:'1'};
+ const merged={...base,k:prev.k??'1'};
+ if(prev.off)merged.off=true;
+ return merged;
+}
+function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
+ if(forceOverwrite){
+  const next=imported.map((semester,i)=>{
+   const usedCur=new Set();
+   return semester.map(course=>withCourseMeta(course,takeCourseMatch(D[i]||[],usedCur,course.n)));
+  });
+  return{next,reason:'forced'};
+ }
+ if(!Array.isArray(lastSheet)||lastSheet.length!==D.length){
+  if(!hadSavedLocal&&!userEditedInSession){
+   const next=imported.map((semester,i)=>{
+    const usedCur=new Set();
+    return semester.map(course=>withCourseMeta(course,takeCourseMatch(D[i]||[],usedCur,course.n)));
+   });
+   return{next,reason:'initial'};
+  }
+  const next=imported.map((semester,i)=>{
+   const curSem=D[i]||[],origSem=ORIG_D[i]||[],usedCur=new Set(),usedOrig=new Set();
+   const merged=semester.map(course=>{
+    const curItem=takeCourseMatch(curSem,usedCur,course.n);
+    const origItem=takeCourseMatch(origSem,usedOrig,course.n);
+    if(!curItem)return{...course,k:'1'};
+    const userTypedGrade=String(curItem.d??'')!==''&&String(curItem.d??'')!==String(origItem?.d??'');
+    const d=userTypedGrade?curItem.d:course.d;
+    const c=+curItem.c!==+(origItem?.c??course.c)?curItem.c:course.c;
+    const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
+    return withCourseMeta({n,c,d},curItem);
+   });
+   curSem.forEach((leftover,idx)=>{
+    if(usedCur.has(idx))return;
+    const wasInOrig=origSem.some(o=>normalizeName(o.n.trim())===normalizeName(leftover.n.trim()));
+    if(!wasInOrig)merged.push(leftover);
+   });
+   return merged;
+  });
+  return{next,reason:'initial-merged'};
+ }
+ if(JSON.stringify(imported)===JSON.stringify(lastSheet))return{next:null,reason:'unchanged'};
+ const next=imported.map((semester,i)=>{
+  const oldSem=lastSheet[i]||[],curSem=D[i]||[],usedOld=new Set(),usedCur=new Set(),merged=[];
+  for(const course of semester){
+   const oldItem=takeCourseMatch(oldSem,usedOld,course.n);
+   const curItem=takeCourseMatch(curSem,usedCur,course.n);
+   const isNewOnSheet=!oldItem;
+   const gradeChangedOnSheet=isNewOnSheet||String(oldItem.d??'')!==String(course.d??'');
+   const creditChangedOnSheet=isNewOnSheet||+oldItem.c!==+course.c;
+   if(!curItem){
+    if(!isNewOnSheet&&!gradeChangedOnSheet&&!creditChangedOnSheet)continue;
+    merged.push({...course,k:'1'});
+   }else{
+    const d=gradeChangedOnSheet?course.d:curItem.d;
+    const c=creditChangedOnSheet?course.c:curItem.c;
+    const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
+    merged.push(withCourseMeta({n,c,d},curItem));
+   }
+  }
+  curSem.forEach((leftover,idx)=>{
+   if(usedCur.has(idx))return;
+   const oldMatch=oldSem.find((o,oIdx)=>!usedOld.has(oIdx)&&normalizeName(o.n.trim())===normalizeName(leftover.n.trim()));
+   if(!oldMatch||(String(leftover.d??'')!==''&&String(leftover.d??'')!==String(oldMatch.d??'')))merged.push(leftover);
+  });
+  return merged;
+ });
+ return{next,reason:'sheet-updated'};
+}
+async function syncFromSheet({forceOverwrite=false}={}){
+ if(!forceOverwrite&&!autoSyncEnabled){updateSyncStatusUI();return}
+ if(!forceOverwrite&&isEditingCourseField()){pendingAutoSync=true;return}
  if(sheetSyncing)return;
- sheetSyncing=true;
+ sheetSyncing=true;pendingAutoSync=false;updateSyncStatusUI();
  try{
   const response=await fetch(SHEET_CSV_URL,{cache:'no-store'});
   if(!response.ok)throw new Error(`Google Sheet trả về HTTP ${response.status}.`);
   const imported=parseSheetCsv(await response.text());
   if(imported.length!==D.length)throw new Error(`Sheet có ${imported.length} học kỳ, nhưng app cần ${D.length}.`);
-  const next=imported.map((semester,i)=>semester.map((course,j)=>{
-   const previous=D[i].find(item=>normalizeName(item.n)===normalizeName(course.n));
-   return previous?{...course,k:previous.k,off:previous.off}:course;
-  }));
-  const changed=JSON.stringify(next)!==JSON.stringify(D);
-  if(changed){D.splice(0,D.length,...next);draw()}
-  $('sheet-status').textContent=`Đã đồng bộ Google Sheet lúc ${new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}.`;
+  const{next,reason}=mergeSheetSemesters(imported,{forceOverwrite});
+  lastSheet=imported;
+  lastSyncTime=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  lastSyncError='';
+  try{localStorage.setItem('gpa-sheet-v1',JSON.stringify(imported));localStorage.setItem('gpa-sheet-time',lastSyncTime)}catch(e){}
+  if(next){
+   const changed=JSON.stringify(next)!==JSON.stringify(D);
+   if(changed){
+    D.splice(0,D.length,...next);
+    if(forceOverwrite){removed=null;$('undo').hidden=true;userEditedInSession=false}
+    suppressSaveToast=true;
+    try{draw()}finally{suppressSaveToast=false}
+    if(forceOverwrite)showSaveToast('Đã lấy lại dữ liệu từ Sheet');
+    else if(reason==='sheet-updated')showSaveToast('Đã cập nhật điểm mới từ Sheet');
+   }else if(forceOverwrite){
+    showSaveToast('Dữ liệu đã khớp với Sheet');
+   }
+  }
  }catch(error){
   const detail=error instanceof TypeError?'Không truy cập được URL CSV (kiểm tra mạng và quyền công khai).':error.message;
-  $('sheet-status').textContent=`Lỗi đồng bộ Google Sheet: ${detail}`;
+  lastSyncError=detail;
+  if(forceOverwrite)showSaveError('Không thể lấy dữ liệu từ Sheet');
   console.error('Không thể đồng bộ dữ liệu từ Google Sheet.',error);
- }finally{sheetSyncing=false}
+ }finally{sheetSyncing=false;updateSyncStatusUI()}
 }
 document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.dataset;
- if(q.j){c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
- else if(q.l){c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
+ if(q.j){userEditedInSession=true;c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
+ else if(q.l){userEditedInSession=true;c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
  else if(q.on){c[q.on].off=!t.checked;draw()}
- else if(q.n){c[q.n].n=t.value;calc()}
- else if(q.c){c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
+ else if(q.n){userEditedInSession=true;c[q.n].n=t.value;calc()}
+ else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
  else if(t.id=='ky')draw();else if(t.id==='target')return;else calc()});
 document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.dataset;
- if(q.del){removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
+ if(q.del){userEditedInSession=true;removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
  else if(t.id=='tbl')$('conv').hidden=!$('conv').hidden;
- else if(t.id=='add'){D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const a=document.querySelectorAll('input.name');a[a.length-1].select()}
- else if(t.id=='undo'&&removed){D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
+ else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const a=document.querySelectorAll('input.name');a[a.length-1].select()}
+ else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
  else if(t.id=='reset')$('reset-confirm').showModal()
 });
 const resetDialog=$('reset-confirm'),resetCancel=$('reset-cancel'),resetConfirm=$('reset-confirm-button'),resetStatus=$('reset-confirm-status');
@@ -536,9 +707,26 @@ installButton.addEventListener('click',async()=>{
  }catch(e){console.error('Không thể mở lời nhắc cài đặt ứng dụng.',e);installDialog.showModal()}
 });
 window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true});
+const syncConfirmDialog=$('sync-confirm');
+$('sync-toggle').addEventListener('click',()=>{
+ autoSyncEnabled=!autoSyncEnabled;
+ try{localStorage.setItem('gpa-sheet-auto',autoSyncEnabled?'1':'0')}catch(e){}
+ if(!autoSyncEnabled){pendingAutoSync=false;updateSyncStatusUI();showSaveToast('Đã tắt tự động đồng bộ Sheet')}
+ else{updateSyncStatusUI();showSaveToast('Đã bật tự động đồng bộ Sheet');syncFromSheet()}
+});
+$('sync-pull').addEventListener('click',()=>{
+ if(sheetSyncing)return;
+ if(hasLocalDraft())syncConfirmDialog.showModal();
+ else syncFromSheet({forceOverwrite:true});
+});
+$('sync-confirm-cancel').addEventListener('click',()=>syncConfirmDialog.close());
+$('sync-confirm-ok').addEventListener('click',()=>{syncConfirmDialog.close();syncFromSheet({forceOverwrite:true})});
+$('rows').addEventListener('focusout',()=>{
+ setTimeout(()=>{if(!isEditingCourseField()&&pendingAutoSync&&autoSyncEnabled)syncFromSheet()},120);
+});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
-draw();toastReady=true;syncFromSheet();setInterval(syncFromSheet,60000);
-window.addEventListener('focus',syncFromSheet);
+draw();toastReady=true;syncFromSheet();setInterval(()=>syncFromSheet(),60000);
+window.addEventListener('focus',()=>syncFromSheet());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFromSheet()});
 </script>
 </body>
