@@ -70,7 +70,25 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .install-dialog li+li{margin-top:7px}
 .install-dialog form{display:flex;justify-content:flex-end}
 @media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:479px){.filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:479px){
+  :root{--stat-size:clamp(22px,6vw,26px)}
+  body{font-size:14px}
+  main{padding:8px 10px}
+  h1{font-size:20px}
+  header,.bar{gap:7px}
+  .brand{gap:8px}
+  .brand-icon{width:42px;height:42px;border-radius:12px}
+  button,select,input{padding:6px 8px;border-radius:8px}
+  .filters{grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
+  .dropdown-label{height:17px;margin-bottom:4px;font-size:12px;line-height:17px}
+  .dropdown-trigger{height:42px;padding:0 10px}
+  .dropdown-value{font-size:12px}
+  .dropdown-option{min-height:34px;padding:6px 8px;font-size:12px}
+  .kpis{gap:8px;margin:10px 0}
+  .kpi{gap:3px;padding:8px 9px}
+  .kpi-label{font-size:12px}
+  #msg{font-size:13px}
+}
 
 /* Element: Live metric with rolling digits. */
 .u098{display:block;min-width:0;max-width:100%}
