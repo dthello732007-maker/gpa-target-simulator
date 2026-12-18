@@ -69,6 +69,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .install-dialog ul{margin:0 0 18px;padding-left:22px}
 .install-dialog li+li{margin-top:7px}
 .install-dialog form{display:flex;justify-content:flex-end}
+#sheet-status{font-size:11px}
 /* Lucian UX/UI Prompt #436 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#436 */
 .u436{position:fixed;inset:0;width:min(340px,calc(100vw - 24px));height:300px;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;color:var(--ux-ink);overflow:visible}
 .u436:not([open]){display:none}
@@ -159,7 +160,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 </head>
 <body>
 <main>
-<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div></div></div>
+<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div><div class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</div></div></div>
 <div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
 <div class="card" id="conv" hidden></div>
 <!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
@@ -230,6 +231,8 @@ const r2=v=>(Math.round((v+1e-9)*100)/100).toFixed(2);
 const $=id=>document.getElementById(id),ORIG=JSON.stringify(D),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const normalizeName=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[đĐ]/g,'d').toLowerCase();
 let removed=null,toastReady=false,toastSaveTimer=0,toastHideTimer=0;
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1niV85XJSbLXkzmi2HLIuy9YHcjDCPZ4ntUUXprdMXMM/gviz/tq?tqx=out:csv&gid=0';
+let sheetSyncing=false;
 try{const s=JSON.parse(localStorage.getItem('gpa-v2'));s&&s.forEach((a,i)=>{if(D[i]){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}catch(e){}
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
@@ -394,6 +397,74 @@ function calc(){
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
 }
+function parseSheetCsv(csv){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<csv.length;i++){
+  const char=csv[i];
+  if(quoted){
+   if(char==='"'&&csv[i+1]==='"'){cell+='"';i++}
+   else if(char==='"')quoted=false;
+   else cell+=char;
+  }else if(char==='"')quoted=true;
+  else if(char===','){row.push(cell);cell=''}
+  else if(char==='\n'||char==='\r'){
+   if(char==='\r'&&csv[i+1]==='\n')i++;
+   row.push(cell);rows.push(row);row=[];cell='';
+  }else cell+=char;
+ }
+ if(cell!==''||row.length){row.push(cell);rows.push(row)}
+ const headerIndex=rows.findIndex(cells=>{
+  const headers=cells.map(value=>normalizeName(value.trim()));
+  return headers.some(value=>value.includes('ten mon hoc'))&&headers.some(value=>value.includes('so tin chi'))&&headers.some(value=>value.includes('diem tb he 10'));
+ });
+ if(headerIndex<0)throw new Error('Không tìm thấy các cột Tên môn học, Số tín chỉ và Điểm TB hệ 10.');
+ const headers=rows[headerIndex].map(value=>normalizeName(value.trim()));
+ const nameIndex=headers.findIndex(value=>value.includes('ten mon hoc'));
+ const creditIndex=headers.findIndex(value=>value.includes('so tin chi'));
+ const gradeIndex=headers.findIndex(value=>value.includes('diem tb he 10'));
+ const semesterIndex=headers.findIndex(value=>value.includes('hoc ki')||value.includes('hoc ky'));
+ if(semesterIndex<0)throw new Error('Không tìm thấy cột Học kì trong Google Sheet.');
+ const semesters=[];let currentSemester=-1;
+ for(const cells of rows.slice(headerIndex+1)){
+  const semesterText=normalizeName((cells[semesterIndex]||'').trim());
+  const marker=semesterText.match(/^(?:ky\s*)?(\d+)$/);
+  if(marker){
+   const number=Number(marker[1]);
+   if(number>=1&&number<=8)currentSemester=number-1;
+  }
+  const name=(cells[nameIndex]||'').trim();
+  if(!name)continue;
+  const credit=Number((cells[creditIndex]||'').trim().replace(',','.'));
+  if(!Number.isFinite(credit)||credit<=0)continue;
+  if(currentSemester<0)throw new Error(`Chưa xác định được học kỳ của môn "${name}".`);
+  const rawGrade=(cells[gradeIndex]||'').trim().replace(',','.');
+  const score=rawGrade===''?NaN:Number(rawGrade);
+  semesters[currentSemester]||=[];
+  semesters[currentSemester].push({n:name,c:credit,d:Number.isFinite(score)&&score!==0?String(Math.min(10,Math.max(0,score))):'',k:'1'});
+ }
+ if(!semesters.length||semesters.some(semester=>!semester?.length))throw new Error('Google Sheet chưa có đủ dữ liệu môn học cho 8 học kỳ.');
+ return semesters;
+}
+async function syncFromSheet(){
+ if(sheetSyncing)return;
+ sheetSyncing=true;
+ try{
+  const response=await fetch(SHEET_CSV_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error(`Google Sheet trả về HTTP ${response.status}.`);
+  const imported=parseSheetCsv(await response.text());
+  if(imported.length!==D.length)throw new Error(`Sheet có ${imported.length} học kỳ, nhưng app cần ${D.length}.`);
+  const next=imported.map((semester,i)=>semester.map((course,j)=>{
+   const previous=D[i].find(item=>normalizeName(item.n)===normalizeName(course.n));
+   return previous?{...course,k:previous.k,off:previous.off}:course;
+  }));
+  const changed=JSON.stringify(next)!==JSON.stringify(D);
+  if(changed){D.splice(0,D.length,...next);draw()}
+  $('sheet-status').textContent=`Đã đồng bộ Google Sheet lúc ${new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}.`;
+ }catch(error){
+  $('sheet-status').textContent='Không đọc được Google Sheet; dữ liệu đang hiển thị có thể chưa mới.';
+  console.error('Không thể đồng bộ dữ liệu từ Google Sheet.',error);
+ }finally{sheetSyncing=false}
+}
 document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.dataset;
  if(q.j){c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
  else if(q.l){c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
@@ -461,7 +532,9 @@ installButton.addEventListener('click',async()=>{
 });
 window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
-draw();toastReady=true;
+draw();toastReady=true;syncFromSheet();setInterval(syncFromSheet,60000);
+window.addEventListener('focus',syncFromSheet);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFromSheet()});
 </script>
 </body>
 </html>
