@@ -387,16 +387,33 @@ function setupDropdown(selectId,label){
   }
  });
 }
-function tags(n){
- const tag=/Lịch sử Đảng|Tư tưởng/.test(n)?['Kỳ xuân','s']:
-  /liên văn hóa|Pháp luật/.test(n)?['Kỳ hè','s']:
-  /tự chọn|tiếng anh/i.test(n)?['Tự chọn','e']:['Bắt buộc',''];
- return `<span class="tag ${tag[1]}">${tag[0]}</span>`;
+function formatTagInfo(raw){
+ const clean=String(raw||'').replace(/\s+/g,' ').trim(),norm=normalizeName(clean);
+ if(!norm||norm==='bat buoc')return null;
+ if(/(?:^|\s)(?:k[ỳì]\s*)?xuân(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?xuan$/.test(norm))return['Kỳ xuân','s'];
+ if(/(?:^|\s)(?:k[ỳì]\s*)?hè(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?he$/.test(norm))return['Kỳ hè','s'];
+ if(/(?:^|\s)(?:k[ỳì]\s*)?thu(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?thu$/.test(norm))return['Kỳ thu','s'];
+ if(/(?:^|\s)(?:k[ỳì]\s*)?đông(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?dong$/.test(norm))return['Kỳ đông','s'];
+ if(norm.includes('tu chon'))return['Tự chọn','e'];
+ return[clean[0].toUpperCase()+clean.slice(1),'s'];
+}
+function tags(x){
+ const name=typeof x==='string'?x:String(x?.n||''),explicit=typeof x==='object'&&x?.t?String(x.t):'';
+ let tag=formatTagInfo(explicit);
+ if(!tag){
+  if(/k[ỳì]\s*xuân/i.test(name)||(!explicit&&/Lịch sử Đảng|Tư tưởng/.test(name)))tag=['Kỳ xuân','s'];
+  else if(/k[ỳì]\s*hè/i.test(name)||(!explicit&&/liên văn hóa|Pháp luật/.test(name)))tag=['Kỳ hè','s'];
+  else if(/k[ỳì]\s*thu/i.test(name))tag=['Kỳ thu','s'];
+  else if(/k[ỳì]\s*đông/i.test(name))tag=['Kỳ đông','s'];
+  else if(/tự\s*chọn/i.test(name)||(!explicit&&/tiếng\s*anh/i.test(name)))tag=['Tự chọn','e'];
+  else tag=['Bắt buộc',''];
+ }
+ return `<span class="tag${tag[1]?' '+tag[1]:''}">${esc(tag[0])}</span>`;
 }
 function draw(){
  $('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+D[$('ky').value].map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
 <input type="checkbox" data-on="${j}" ${x.off?'':'checked'} aria-label="Tính môn này">
-<div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x.n)}</div>
+<div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x)}</div>
 <input type="number" min="1" value="${x.c}" data-c="${j}" ${z} aria-label="Tín chỉ">
 <input type="number" min="0" max="10" step="0.1" value="${x.d}" data-j="${j}" ${z} aria-label="Điểm hệ 10">
 <select data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
@@ -487,8 +504,10 @@ function parseSheetCsv(csv){
   if(currentSemester<0)throw new Error(`Chưa xác định được học kỳ của môn "${name}".`);
   const rawGrade=(cells[gradeIndex]||'').trim().replace(',','.');
   const score=rawGrade===''?NaN:Number(rawGrade);
+  const metaTags=cells.slice(nameIndex+1,creditIndex).map(v=>(v||'').replace(/\s+/g,' ').trim()).filter(v=>v&&!/^\d+([.,]\d+)?$/.test(v)).map(formatTagInfo).filter(Boolean);
+  const pickedTag=metaTags.find(item=>item[1]==='s')||metaTags.find(item=>item[1]==='e')||(/tự\s*chọn/i.test(name)?['Tự chọn','e']:null);
   semesters[currentSemester]||=[];
-  semesters[currentSemester].push({n:name,c:credit,d:Number.isFinite(score)&&score!==0?String(Math.min(10,Math.max(0,score))):'',k:'1'});
+  semesters[currentSemester].push({n:name,c:credit,d:Number.isFinite(score)&&score!==0?String(Math.min(10,Math.max(0,score))):'',k:'1',t:pickedTag?pickedTag[0]:'Bắt buộc'});
  }
  if(!semesters.length||semesters.some(semester=>!semester?.length))throw new Error('Google Sheet chưa có đủ dữ liệu môn học cho 8 học kỳ.');
  return semesters;
@@ -567,7 +586,7 @@ function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
     const d=userTypedGrade?curItem.d:course.d;
     const c=+curItem.c!==+(origItem?.c??course.c)?curItem.c:course.c;
     const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
-    return withCourseMeta({n,c,d},curItem);
+    return withCourseMeta({n,c,d,t:course.t},curItem);
    });
    curSem.forEach((leftover,idx)=>{
     if(usedCur.has(idx))return;
@@ -594,7 +613,7 @@ function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
     const d=gradeChangedOnSheet?course.d:curItem.d;
     const c=creditChangedOnSheet?course.c:curItem.c;
     const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
-    merged.push(withCourseMeta({n,c,d},curItem));
+    merged.push(withCourseMeta({n,c,d,t:course.t},curItem));
    }
   }
   curSem.forEach((leftover,idx)=>{
@@ -629,7 +648,7 @@ async function syncFromSheet({forceOverwrite=false}={}){
     suppressSaveToast=true;
     try{draw()}finally{suppressSaveToast=false}
     if(forceOverwrite)showSaveToast('Đã lấy lại dữ liệu từ Sheet');
-    else if(reason==='sheet-updated')showSaveToast('Đã cập nhật điểm mới từ Sheet');
+    else if(reason==='sheet-updated')showSaveToast('Đã cập nhật dữ liệu mới từ Sheet');
    }else if(forceOverwrite){
     showSaveToast('Dữ liệu đã khớp với Sheet');
    }
@@ -645,7 +664,7 @@ document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.da
  if(q.j){userEditedInSession=true;c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
  else if(q.l){userEditedInSession=true;c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
  else if(q.on){c[q.on].off=!t.checked;draw()}
- else if(q.n){userEditedInSession=true;c[q.n].n=t.value;calc()}
+ else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n]);calc()}
  else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
  else if(t.id=='ky')draw();else if(t.id==='target')return;else calc()});
