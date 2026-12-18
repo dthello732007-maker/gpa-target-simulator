@@ -10,11 +10,13 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('gpa-theme-v1');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#66728a;--line:#e4e8f0;--soft:#f1f4f9;--acc:#0b66d8;--warn:#d11f47;--on-acc:#fff;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1626;--card:#19233a;--ink:#e8edf7;--mute:#9aa8c2;--line:#2d3a57;--soft:#222e49;--acc:#6db0ff;--warn:#ff8a9e;--on-acc:#0f1626;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0f1626;--card:#19233a;--ink:#e8edf7;--mute:#9aa8c2;--line:#2d3a57;--soft:#222e49;--acc:#6db0ff;--warn:#ff8a9e;--on-acc:#0f1626;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(11,102,216,.09),transparent 34%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",sans-serif}
+:root{--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#66728a;--line:#e4e8f0;--soft:#f1f4f9;--acc:#0b66d8;--warn:#d11f47;--on-acc:#fff;--tag-e:#8b3fd9;--tag-s:#d11f7a;--grade-a:#0a8a55;--grade-c:#b76b00;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#151f33;--ink:#f8fafc;--mute:#cbd5e1;--line:#334566;--soft:#1e2b45;--acc:#7cc0ff;--warn:#ff7b93;--on-acc:#081224;--tag-e:#d2a8ff;--tag-s:#ff85c0;--grade-a:#4ade80;--grade-c:#fbbf24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#151f33;--ink:#f8fafc;--mute:#cbd5e1;--line:#334566;--soft:#1e2b45;--acc:#7cc0ff;--warn:#ff7b93;--on-acc:#081224;--tag-e:#d2a8ff;--tag-s:#ff85c0;--grade-a:#4ade80;--grade-c:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(11,102,216,.11),transparent 36%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",sans-serif}
+::placeholder{color:color-mix(in srgb,var(--mute) 78%,transparent);opacity:1}
 main{max-width:1180px;margin:auto;padding:10px 12px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:20px 0 6px}
 header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(20,32,58,.045)}
@@ -171,8 +173,8 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tu-row-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word}
 .tu-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 .tu-cat-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
-.tu-cat-badge.is-th{color:#d11f7a;border-color:color-mix(in srgb,#d11f7a 28%,var(--line));background:color-mix(in srgb,#d11f7a 7%,var(--card))}
-.tu-cat-badge.is-spec{color:#8b3fd9;border-color:color-mix(in srgb,#8b3fd9 28%,var(--line));background:color-mix(in srgb,#8b3fd9 7%,var(--card))}
+.tu-cat-badge.is-th{color:var(--tag-s);border-color:color-mix(in srgb,var(--tag-s) 36%,var(--line));background:color-mix(in srgb,var(--tag-s) 11%,var(--card))}
+.tu-cat-badge.is-spec{color:var(--tag-e);border-color:color-mix(in srgb,var(--tag-e) 36%,var(--line));background:color-mix(in srgb,var(--tag-e) 11%,var(--card))}
 .tu-row-right{flex:none;display:flex;align-items:center;gap:7px;text-align:right;font-variant-numeric:tabular-nums}
 .tu-row-money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
 .tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink);transition:color .2s ease}
@@ -217,9 +219,9 @@ label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
 .row.is-new{animation:panel-enter .26s cubic-bezier(.22,1,.36,1) both}
 .nm{display:flex;gap:6px;align-items:center;min-width:0}.row .name{flex:1;min-width:0;border:0;background:none;padding:2px 0;text-overflow:ellipsis}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.tag.e{color:#8b3fd9}.tag.s{color:#d11f7a}
+.tag.e{color:var(--tag-e)}.tag.s{color:var(--tag-s)}
 .off{opacity:.45}.row .x{padding:2px;border:0;color:var(--mute)}
-.g7{color:#0a8a55!important}.g6,.g5{color:var(--acc)!important}.g4,.g3{color:#b76b00!important}.g2,.g1,.g0{color:var(--warn)!important}
+.g7{color:var(--grade-a)!important}.g6,.g5{color:var(--acc)!important}.g4,.g3{color:var(--grade-c)!important}.g2,.g1,.g0{color:var(--warn)!important}
 .p{text-align:center;font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin:12px 0;align-items:stretch}
 .kpi{min-width:0;overflow:visible;display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(20,32,58,.04);transition:border-color .2s ease,box-shadow .22s ease}
@@ -409,8 +411,18 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 
 /* Intro splash: Minimalist monoline BigBoss dog + Be Vietnam Pro 800 Italic + reverse thread-unravel */
 :root{--sp-bg:#fff;--sp-ink:#000;--sp-sub:#888}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0f1626;--sp-ink:#f5f7ff;--sp-sub:#8e9bb6}}
-:root[data-theme=dark]{--sp-bg:#0f1626;--sp-ink:#f5f7ff;--sp-sub:#8e9bb6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0b1120;--sp-ink:#f8fafc;--sp-sub:#cbd5e1}}
+:root[data-theme=dark]{--sp-bg:#0b1120;--sp-ink:#f8fafc;--sp-sub:#cbd5e1}
+.acc-theme-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-bottom:10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.acc-theme-row>span{font-size:12.5px;font-weight:700;color:var(--ink)}
+.theme-seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--card);border:1px solid var(--line);gap:2px}
+.theme-btn{height:27px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--mute);font-size:11.5px;font-weight:700;transition:background-color .16s ease,color .16s ease}
+.theme-btn[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.theme-btn:hover{box-shadow:none;color:var(--ink)}
+.theme-btn[aria-pressed=true]:hover{color:var(--on-acc)}
+.auth-theme-btn{position:absolute;top:14px;right:14px;width:36px;height:36px;padding:0;border-radius:11px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-cloud-note{margin-top:10px;font-size:11.5px;text-align:center;color:var(--mute);line-height:1.45}
 
 .avatar-initial{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--ux-mint));color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;border:2px solid var(--card);box-shadow:0 3px 10px rgba(11,102,216,.18);user-select:none}
 .avatar-initial[hidden],.brand-icon[hidden],.account-dot[hidden]{display:none!important}
@@ -491,6 +503,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <body class="has-splash">
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-lockup" id="splash-lockup"><div class="splash-dog-wrap" id="splash-dog-wrap"><svg class="splash-dog" id="splash-dog" viewBox="0 0 80 80" aria-hidden="true"><path class="sp-line is-ring" data-order="3" d="M 40 7 A 33 33 0 1 1 39.99 7"/><path class="sp-line" data-order="2" d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="sp-line is-eye" data-order="1" d="M 31 40 L 31 41.5"/><path class="sp-line is-eye" data-order="1" d="M 49 40 L 49 41.5"/><path class="sp-line" data-order="0" d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path class="sp-line" data-order="0" d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="splash-dot" id="splash-dot" aria-hidden="true"></span></div><div class="splash-brand" id="splash-brand" aria-label="BigBoss"><span class="sp-ch">B</span><span class="sp-ch">i</span><span class="sp-ch">g</span><span class="sp-ch">B</span><span class="sp-ch">o</span><span class="sp-ch">s</span><span class="sp-ch">s</span></div></div><div class="splash-footer"><span class="splash-from">from</span><span class="splash-org">BigBoss GPA</span></div></div>
 <section class="auth-screen" id="auth-screen" aria-label="Đăng nhập" hidden>
+<button type="button" class="auth-theme-btn" id="auth-theme-toggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">◐</button>
 <div class="auth-card" id="auth-card">
 <div class="auth-brand">
 <div class="auth-logo-row"><svg class="auth-dog" viewBox="0 0 80 80" aria-hidden="true"><path d="M 40 7 A 33 33 0 1 1 39.99 7"/><path d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="is-eye" d="M 31 40 L 31 41.5"/><path class="is-eye" d="M 49 40 L 49 41.5"/><path d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="auth-title">BigBoss</span></div>
@@ -505,17 +518,18 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="auth-field"><label for="auth-user">Tên đăng nhập</label><div class="auth-inp-wrap"><input id="auth-user" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập…" required></div></div>
 <div class="auth-field"><label for="auth-pass">Mật khẩu</label><div class="auth-inp-wrap has-eye"><input id="auth-pass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu…" required><button type="button" class="auth-eye" data-toggle-pass="auth-pass" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
 <div class="auth-err" id="auth-login-err" role="alert"></div>
-<button type="submit" class="auth-submit">Đăng nhập</button>
+<button type="submit" class="auth-submit" id="auth-login-btn">Đăng nhập</button>
 </form>
 <form class="auth-form" id="auth-reg-form" autocomplete="off" novalidate hidden>
-<div class="auth-field"><label for="reg-name">Tên hiển thị (thay cho BigBoss)</label><div class="auth-inp-wrap"><input id="reg-name" type="text" maxlength="28" placeholder="Ví dụ: Minh Anh…" required></div></div>
+<div class="auth-field"><label for="reg-name">Tên hiển thị (thay cho BigBoss)</label><div class="auth-inp-wrap"><input id="reg-name" type="text" maxlength="28" placeholder="Ví dụ: Đoàn Thịnh…" required></div></div>
 <div class="auth-field"><label for="reg-user">Tên đăng nhập</label><div class="auth-inp-wrap"><input id="reg-user" type="text" autocomplete="username" placeholder="Viết liền không dấu…" required></div></div>
-<div class="auth-field"><label for="reg-pass">Mật khẩu (tối thiểu 4 ký tự)</label><div class="auth-inp-wrap has-eye"><input id="reg-pass" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu…" required><button type="button" class="auth-eye" data-toggle-pass="reg-pass" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
+<div class="auth-field"><label for="reg-pass">Mật khẩu (tối thiểu 6 ký tự)</label><div class="auth-inp-wrap has-eye"><input id="reg-pass" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu…" required><button type="button" class="auth-eye" data-toggle-pass="reg-pass" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
 <div class="auth-err" id="auth-reg-err" role="alert"></div>
-<button type="submit" class="auth-submit">Tạo tài khoản &amp; Bắt đầu</button>
+<button type="submit" class="auth-submit" id="auth-reg-btn">Tạo tài khoản &amp; Bắt đầu</button>
 </form>
 <div class="auth-or">hoặc</div>
 <button type="button" class="auth-guest" id="auth-guest-btn">Tiếp tục với tư cách Khách<span>Không có dữ liệu sẵn · Dùng tạm trong phiên</span></button>
+<div class="auth-cloud-note" id="auth-cloud-note"></div>
 </div>
 </section>
 <main>
@@ -625,6 +639,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
 <div class="acc-head"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div><span class="acc-role" id="acc-role-badge">Tài khoản chính</span></div></div>
 <div class="acc-stats" id="acc-stats"></div>
+<div class="acc-theme-row"><span>Giao diện</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
 <div class="acc-actions">
 <button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
 <button type="button" data-acc-act="curriculum"><span>Xem toàn bộ Khung chương trình</span><span>→</span></button>
@@ -689,6 +704,15 @@ const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wd
 let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
 let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
 const AUTH_SESSION_KEY='gpa-auth-session',AUTH_USERS_KEY='gpa-users-v1',OWNER_USER='bigboss';
+const SUPABASE_CONFIG={url:'',anonKey:''};
+function getCloudCfg(){
+ const c=window.__SUPABASE_CONFIG__||SUPABASE_CONFIG;
+ const url=String(c?.url||'').trim().replace(/\/+$/,'');
+ const anonKey=String(c?.anonKey||'').trim();
+ return url&&anonKey?{url,anonKey}:null;
+}
+function usernameToEmail(u){return `${String(u||'').trim().toLowerCase()}@bigboss.app`}
+let cloudSyncState='local',cloudSaveTimer=0,cloudPulling=false;
 function hashPass(raw){
  let h1=0x811c9dc5,h2=0x9e3779b9,str='bb::'+String(raw||'');
  for(let i=0;i<str.length;i++){
@@ -700,6 +724,15 @@ function hashPass(raw){
 }
 const OWNER_HASH=hashPass('thinhdoan');
 function emptySemesters(){return Array.from({length:ORIG_D.length},()=>[])}
+function defaultCoursesForNewUser(){
+ return ORIG_D.map(sem=>sem
+  .filter(x=>{
+   const n=String(x?.n||''),t=String(x?.t||'');
+   return !/tự\s*chọn|tiếng\s*anh/i.test(n)&&!/tự\s*chọn|tu\s*chon/i.test(t);
+  })
+  .map(x=>({n:x.n,c:x.c,d:'',k:'1'}))
+ );
+}
 function loadStoredSession(){
  try{
   const raw=localStorage.getItem(AUTH_SESSION_KEY)||sessionStorage.getItem(AUTH_SESSION_KEY);
@@ -721,6 +754,7 @@ function saveRegisteredUsers(list){
 }
 let currentSession=loadStoredSession();
 function canUseGoogleSheet(){return currentSession?.role==='owner'}
+function isCloudSession(){return !!(currentSession?.role==='user'&&currentSession?.cloud?.userId&&getCloudCfg())}
 function getStorageScope(){
  if(!currentSession)return null;
  if(currentSession.role==='owner')return{store:localStorage,dataKey:'gpa-v2',uiKey:'gpa-ui-v1',allowSheet:true};
@@ -763,28 +797,70 @@ function resetUiDefaults(){
  savedScrollY.calc=0;savedScrollY.curriculum=0;savedScrollY.tuition=0;
  Object.assign(tuitionState,{rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''});
 }
-function saveUiState(){
+function buildUiStatePayload(){
+ const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
+ const searchVal=$('cur-search')?$('cur-search').value:curSearchText;
+ savedScrollY[activeTab]=Math.max(0,Math.round(window.scrollY||0));
+ return{
+  ky:$('ky').value,
+  mode:$('mode').value,
+  plan:$('plan').value,
+  floor:$('floor').value,
+  target:tVal,
+  conv:!$('conv').hidden,
+  tab:activeTab,
+  curFilter,
+  curSearch:searchVal,
+  collapsedSems:Array.from(collapsedSems),
+  scrollY:savedScrollY,
+  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
+ };
+}
+function saveUiState(skipCloud=false){
  const scope=getStorageScope();
  if(!scope)return;
  try{
-  const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
-  const searchVal=$('cur-search')?$('cur-search').value:curSearchText;
-  savedScrollY[activeTab]=Math.max(0,Math.round(window.scrollY||0));
-  scope.store.setItem(scope.uiKey,JSON.stringify({
-   ky:$('ky').value,
-   mode:$('mode').value,
-   plan:$('plan').value,
-   floor:$('floor').value,
-   target:tVal,
-   conv:!$('conv').hidden,
-   tab:activeTab,
-   curFilter,
-   curSearch:searchVal,
-   collapsedSems:Array.from(collapsedSems),
-   scrollY:savedScrollY,
-   tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
-  }));
+  scope.store.setItem(scope.uiKey,JSON.stringify(buildUiStatePayload()));
+  if(!skipCloud&&typeof scheduleCloudSave==='function')scheduleCloudSave();
  }catch(e){}
+}
+function applyUiStateObject(ui){
+ resetUiDefaults();
+ if(!ui||typeof ui!=='object')return;
+ ['ky','mode','plan','floor'].forEach(id=>{
+  const sel=$(id),val=ui[id];
+  if(sel&&val!==undefined&&Array.from(sel.options).some(o=>o.value===String(val)))sel.value=String(val);
+ });
+ if(ui.target!==undefined){
+  const num=Number(String(ui.target).replace(',','.'));
+  if(Number.isFinite(num)&&num>=0&&num<=4){$('target').value=String(num);if(typeof lastValidTarget!=='undefined')lastValidTarget=num}
+ }
+ if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
+ if(ui.tab==='calc'||ui.tab==='curriculum'||ui.tab==='tuition')activeTab=ui.tab;
+ if(['all','done','todo','req','opt','season'].includes(ui.curFilter))curFilter=ui.curFilter;
+ if(typeof ui.curSearch==='string'){
+  curSearchText=ui.curSearch;
+  if($('cur-search'))$('cur-search').value=curSearchText;
+ }
+ if(Array.isArray(ui.collapsedSems)){
+  ui.collapsedSems.forEach(idx=>{
+   const n=Number(idx);
+   if(Number.isInteger(n)&&n>=0&&n<D.length)collapsedSems.add(n);
+  });
+ }
+ if(ui.scrollY&&typeof ui.scrollY==='object'){
+  if(Number.isFinite(+ui.scrollY.calc))savedScrollY.calc=Math.max(0,+ui.scrollY.calc);
+  if(Number.isFinite(+ui.scrollY.curriculum))savedScrollY.curriculum=Math.max(0,+ui.scrollY.curriculum);
+  if(Number.isFinite(+ui.scrollY.tuition))savedScrollY.tuition=Math.max(0,+ui.scrollY.tuition);
+ }
+ if(ui.tuition&&typeof ui.tuition==='object'){
+  if(ui.tuition.rule==='k19'||ui.tuition.rule==='k20')tuitionState.rule=ui.tuition.rule;
+  if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=(ui.tuition.priceVer!==2&&Math.round(+ui.tuition.price)===700000)?770000:Math.round(+ui.tuition.price);
+  if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
+  if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
+  if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
+  if(ui.tuition.overrides&&typeof ui.tuition.overrides==='object')tuitionState.overrides=ui.tuition.overrides;
+ }
 }
 function restoreUiState(){
  resetUiDefaults();
@@ -792,41 +868,7 @@ function restoreUiState(){
  if(!scope)return;
  try{
   const ui=JSON.parse(scope.store.getItem(scope.uiKey));
-  if(!ui||typeof ui!=='object')return;
-  ['ky','mode','plan','floor'].forEach(id=>{
-   const sel=$(id),val=ui[id];
-   if(sel&&val!==undefined&&Array.from(sel.options).some(o=>o.value===String(val)))sel.value=String(val);
-  });
-  if(ui.target!==undefined){
-   const num=Number(String(ui.target).replace(',','.'));
-   if(Number.isFinite(num)&&num>=0&&num<=4){$('target').value=String(num);if(typeof lastValidTarget!=='undefined')lastValidTarget=num}
-  }
-  if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
-  if(ui.tab==='calc'||ui.tab==='curriculum'||ui.tab==='tuition')activeTab=ui.tab;
-  if(['all','done','todo','req','opt','season'].includes(ui.curFilter))curFilter=ui.curFilter;
-  if(typeof ui.curSearch==='string'){
-   curSearchText=ui.curSearch;
-   if($('cur-search'))$('cur-search').value=curSearchText;
-  }
-  if(Array.isArray(ui.collapsedSems)){
-   ui.collapsedSems.forEach(idx=>{
-    const n=Number(idx);
-    if(Number.isInteger(n)&&n>=0&&n<D.length)collapsedSems.add(n);
-   });
-  }
-  if(ui.scrollY&&typeof ui.scrollY==='object'){
-   if(Number.isFinite(+ui.scrollY.calc))savedScrollY.calc=Math.max(0,+ui.scrollY.calc);
-   if(Number.isFinite(+ui.scrollY.curriculum))savedScrollY.curriculum=Math.max(0,+ui.scrollY.curriculum);
-   if(Number.isFinite(+ui.scrollY.tuition))savedScrollY.tuition=Math.max(0,+ui.scrollY.tuition);
-  }
-  if(ui.tuition&&typeof ui.tuition==='object'){
-   if(ui.tuition.rule==='k19'||ui.tuition.rule==='k20')tuitionState.rule=ui.tuition.rule;
-   if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=(ui.tuition.priceVer!==2&&Math.round(+ui.tuition.price)===700000)?770000:Math.round(+ui.tuition.price);
-   if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
-   if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
-   if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
-   if(ui.tuition.overrides&&typeof ui.tuition.overrides==='object')tuitionState.overrides=ui.tuition.overrides;
-  }
+  applyUiStateObject(ui);
  }catch(e){}
 }
 function loadCourseDataForSession(){
@@ -845,7 +887,8 @@ function loadCourseDataForSession(){
    autoSyncEnabled=localStorage.getItem('gpa-sheet-auto')!=='0';
   }catch(e){}
  }else{
-  D.splice(0,D.length,...emptySemesters());
+  const base=currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters();
+  D.splice(0,D.length,...base);
   autoSyncEnabled=false;
   try{
    const s=JSON.parse(scope.store.getItem(scope.dataKey));
@@ -1065,7 +1108,7 @@ function calc(){
  if(miss)msg+=` <span class="bad">${miss} môn kỳ trước chưa có điểm nên không được tính.</span>`;
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
- const _sc=getStorageScope();if(_sc){try{_sc.store.setItem(_sc.dataKey,JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}}
+ const _sc=getStorageScope();if(_sc){try{_sc.store.setItem(_sc.dataKey,JSON.stringify(D));scheduleSaveToast();if(!suppressSaveToast&&typeof scheduleCloudSave==='function')scheduleCloudSave()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}}
  updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
 }
 function parseSheetCsv(csv){
@@ -1312,7 +1355,7 @@ resetDialog.addEventListener('keydown',e=>{
 resetConfirm.addEventListener('click',()=>{
  if(resetBusy)return;
  resetBusy=true;lockResetDialog(true);resetDialog.classList.add('is-del');
- (canUseGoogleSheet()?JSON.parse(ORIG):emptySemesters()).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
+ (canUseGoogleSheet()?JSON.parse(ORIG):(currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters())).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
  resetLater(()=>{
   resetStatus.textContent='Đã khôi phục dữ liệu gốc.';
   resetDialog.classList.add('is-gone');
@@ -1914,6 +1957,179 @@ $('tu-cart')?.addEventListener('click',e=>{
 syncCurFilterUI();
 setActiveTab(activeTab,false);
 
+const THEME_KEY='gpa-theme-v1';
+function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return(t==='light'||t==='dark')?t:'auto'}catch(e){return'auto'}}
+function isDarkActive(){
+ const t=document.documentElement.dataset.theme;
+ if(t==='dark')return true;
+ if(t==='light')return false;
+ return matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function applyTheme(mode,save=true){
+ const m=(mode==='light'||mode==='dark')?mode:'auto';
+ if(m==='auto')delete document.documentElement.dataset.theme;
+ else document.documentElement.dataset.theme=m;
+ if(save){try{localStorage.setItem(THEME_KEY,m)}catch(e){}}
+ document.querySelectorAll('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===m)));
+ const atb=$('auth-theme-toggle');
+ if(atb){const dk=isDarkActive();atb.textContent=dk?'☀':'☾';atb.title=dk?'Chuyển sang Chế độ sáng':'Chuyển sang Chế độ tối'}
+}
+document.querySelectorAll('[data-set-theme]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.setTheme,true)));
+$('auth-theme-toggle')?.addEventListener('click',()=>applyTheme(isDarkActive()?'light':'dark',true));
+applyTheme(getSavedTheme(),false);
+
+function updateCloudBadgeUI(){
+ const rb=$('acc-role-badge');
+ if(!rb||!currentSession)return;
+ if(currentSession.role==='owner'){rb.textContent='Tài khoản chính · Đồng bộ Sheet';return}
+ if(currentSession.role==='guest'){rb.textContent='Chế độ Khách · Tạm thời';return}
+ if(isCloudSession()){
+  const map={syncing:'Đang đồng bộ đám mây…',ok:'Tài khoản đám mây · Đã đồng bộ',offline:'Đám mây · Đang ngoại tuyến',err:'Đám mây · Lỗi đồng bộ'};
+  rb.textContent=map[cloudSyncState]||'Tài khoản đám mây · Supabase';
+ }else{
+  rb.textContent='Tài khoản cá nhân · Lưu trên máy';
+ }
+}
+function updateAuthCloudNote(){
+ const el=$('auth-cloud-note');if(!el)return;
+ el.textContent=getCloudCfg()
+  ?'Đồng bộ đám mây đang bật · Tài khoản & điểm tự lưu trên mọi thiết bị.'
+  :'Đang chạy chế độ lưu cục bộ trên máy · Kết nối Supabase để đồng bộ nhiều thiết bị.';
+}
+function mapCloudAuthErr(msg){
+ const s=String(msg||'').toLowerCase();
+ if(s.includes('already registered')||s.includes('already exists'))return'Tên đăng nhập này đã tồn tại.';
+ if(s.includes('invalid login')||s.includes('invalid credentials'))return'Tên đăng nhập hoặc mật khẩu không đúng.';
+ if(s.includes('password')&&s.includes('6'))return'Mật khẩu cần tối thiểu 6 ký tự.';
+ if(s.includes('email not confirmed'))return'Hãy tắt mục Confirm email trong Supabase Auth để đăng nhập ngay.';
+ return msg||'Không thể kết nối máy chủ đám mây. Kiểm tra mạng và thử lại.';
+}
+async function cloudAuthReq(path,body,token){
+ const cfg=getCloudCfg();
+ if(!cfg)throw new Error('Chưa cấu hình Supabase.');
+ const headers={apikey:cfg.anonKey,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ const res=await fetch(`${cfg.url}/auth/v1/${path}`,{method:'POST',headers,body:body?JSON.stringify(body):undefined});
+ let data={};try{data=await res.json()}catch(e){}
+ if(!res.ok)throw new Error(mapCloudAuthErr(data.msg||data.error_description||data.message||`HTTP ${res.status}`));
+ return data;
+}
+async function ensureCloudToken(){
+ if(!isCloudSession())return null;
+ const c=currentSession.cloud;
+ if(c.accessToken&&c.expiresAt&&Date.now()<c.expiresAt-60000)return c.accessToken;
+ if(!c.refreshToken)return c.accessToken||null;
+ try{
+  const data=await cloudAuthReq('token?grant_type=refresh_token',{refresh_token:c.refreshToken});
+  if(data.access_token){
+   currentSession.cloud={
+    userId:data.user?.id||c.userId,
+    accessToken:data.access_token,
+    refreshToken:data.refresh_token||c.refreshToken,
+    expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000
+   };
+   persistSession(currentSession);
+   return currentSession.cloud.accessToken;
+  }
+ }catch(e){console.error('Không thể làm mới phiên đám mây.',e)}
+ return c.accessToken||null;
+}
+async function pushCloudWorkspace(){
+ if(!isCloudSession())return false;
+ const cfg=getCloudCfg();if(!cfg)return false;
+ cloudSyncState='syncing';updateCloudBadgeUI();
+ try{
+  const token=await ensureCloudToken();
+  if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
+  const nowIso=new Date().toISOString();
+  const payload={
+   user_id:currentSession.cloud.userId,
+   username:currentSession.username,
+   display_name:currentSession.displayName,
+   courses_json:D,
+   ui_state_json:buildUiStatePayload(),
+   updated_at:nowIso
+  };
+  const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?on_conflict=user_id`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},
+   body:JSON.stringify(payload)
+  });
+  if(!res.ok)throw new Error(`HTTP ${res.status}`);
+  try{localStorage.setItem('gpa-cloud-ts:'+currentSession.username,nowIso)}catch(e){}
+  cloudSyncState='ok';updateCloudBadgeUI();
+  return true;
+ }catch(e){
+  cloudSyncState=navigator.onLine===false?'offline':'err';
+  updateCloudBadgeUI();
+  console.error('Không thể lưu dữ liệu lên đám mây.',e);
+  return false;
+ }
+}
+function scheduleCloudSave(){
+ if(!isCloudSession())return;
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(()=>pushCloudWorkspace(),800);
+}
+async function pullCloudWorkspace({silent=true,isInitial=false}={}){
+ if(!isCloudSession()||cloudPulling)return false;
+ const cfg=getCloudCfg();if(!cfg)return false;
+ cloudPulling=true;
+ cloudSyncState='syncing';updateCloudBadgeUI();
+ try{
+  const token=await ensureCloudToken();
+  if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
+  const uid=encodeURIComponent(currentSession.cloud.userId);
+  const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?user_id=eq.${uid}&select=username,display_name,courses_json,ui_state_json,updated_at`,{
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token}
+  });
+  if(!res.ok)throw new Error(`HTTP ${res.status}`);
+  const rows=await res.json();
+  const row=Array.isArray(rows)?rows[0]:null;
+  if(!row){
+   cloudPulling=false;
+   await pushCloudWorkspace();
+   return true;
+  }
+  const localTs=localStorage.getItem('gpa-cloud-ts:'+currentSession.username)||'';
+  const remoteTs=String(row.updated_at||'');
+  const shouldApply=isInitial||!localTs||(remoteTs&&new Date(remoteTs).getTime()>new Date(localTs).getTime());
+  if(shouldApply){
+   const scope=getStorageScope();
+   if(Array.isArray(row.courses_json)&&row.courses_json.length===D.length){
+    D.splice(0,D.length,...row.courses_json);
+    if(scope)try{scope.store.setItem(scope.dataKey,JSON.stringify(D))}catch(e){}
+   }
+   if(row.ui_state_json&&typeof row.ui_state_json==='object'){
+    applyUiStateObject(row.ui_state_json);
+    saveUiState(true);
+    syncAllDropdownLabels();
+    syncCurFilterUI();
+   }
+   if(typeof row.display_name==='string'&&row.display_name.trim()&&row.display_name.trim()!==currentSession.displayName){
+    currentSession.displayName=row.display_name.trim();
+    persistSession(currentSession);
+    applyUserBranding();
+   }
+   if(remoteTs)try{localStorage.setItem('gpa-cloud-ts:'+currentSession.username,remoteTs)}catch(e){}
+   suppressSaveToast=true;
+   try{
+    setActiveTab(activeTab,false);
+    draw();
+    if(activeTab==='tuition')renderTuition();
+   }finally{suppressSaveToast=false}
+   if(!silent)showSaveToast('Đã đồng bộ dữ liệu đám mây');
+  }
+  cloudSyncState='ok';updateCloudBadgeUI();
+  return true;
+ }catch(e){
+  cloudSyncState=navigator.onLine===false?'offline':'err';
+  updateCloudBadgeUI();
+  console.error('Không thể tải dữ liệu từ đám mây.',e);
+  return false;
+ }finally{cloudPulling=false}
+}
+
 function applyUserBranding(){
  const name=currentSession?.displayName||'BigBoss';
  const isOwner=currentSession?.role==='owner';
@@ -1925,7 +2141,7 @@ function applyUserBranding(){
  const ab=$('account-btn');if(ab)ab.title=`Mở trang tài khoản ${name}`;
  const it=$('install-title');if(it)it.textContent=`Cài ${name} như ứng dụng`;
  const ia=document.querySelector('[data-acc-act="install"] span');if(ia)ia.textContent=`Cài ${name} như ứng dụng`;
- const rb=$('acc-role-badge');if(rb)rb.textContent=isOwner?'Tài khoản chính · Đồng bộ Sheet':(isGuest?'Chế độ Khách · Tạm thời':'Tài khoản cá nhân · Lưu trên máy');
+ updateCloudBadgeUI();
  const ll=$('acc-logout-label');if(ll)ll.textContent=isGuest?'Đăng nhập / Tạo tài khoản':'Đăng xuất';
  const navImg=$('nav-avatar-img'),navInit=$('nav-avatar-init'),navDot=$('account-dot');
  const accImg=$('acc-avatar-img'),accInit=$('acc-avatar-init');
@@ -1953,7 +2169,12 @@ function showAuthErr(elId,msg){
   if(card){card.classList.remove('is-shake');void card.offsetWidth;card.classList.add('is-shake')}
  }
 }
-function enterWorkspace(session,fromAuth=false){
+function setAuthBusy(btnId,busy,busyText,idleText){
+ const btn=$(btnId);if(!btn)return;
+ btn.disabled=busy;
+ btn.textContent=busy?busyText:idleText;
+}
+function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}={}){
  persistSession(session);
  loadCourseDataForSession();
  restoreUiState();
@@ -1975,15 +2196,20 @@ function enterWorkspace(session,fromAuth=false){
    document.body.classList.remove('is-auth');
    triggerPanelEnter($('view-calc'));
    if(canUseGoogleSheet())syncFromSheet();
+   else if(pushCloud&&isCloudSession())pushCloudWorkspace();
+   else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true});
   },220);
  }else{
   if(authEl)authEl.hidden=true;
   document.body.classList.remove('is-auth');
+  if(pushCloud&&isCloudSession())pushCloudWorkspace();
+  else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:true,isInitial:false});
  }
 }
 function showAuthScreen(animate=true){
  const authEl=$('auth-screen');
  if(!authEl)return;
+ updateAuthCloudNote();
  document.body.classList.add('is-auth');
  authEl.hidden=false;authEl.classList.remove('is-leaving');
  if(animate){authEl.classList.remove('is-entering');void authEl.offsetWidth;authEl.classList.add('is-entering')}
@@ -1993,6 +2219,11 @@ function showAuthScreen(animate=true){
  try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 }
 function logoutUser(){
+ clearTimeout(cloudSaveTimer);
+ if(isCloudSession()){
+  const token=currentSession.cloud?.accessToken;
+  if(token)cloudAuthReq('logout',null,token).catch(()=>{});
+ }
  persistSession(null);
  try{sessionStorage.removeItem('gpa-guest-data');sessionStorage.removeItem('gpa-guest-ui')}catch(e){}
  D.splice(0,D.length,...emptySemesters());
@@ -2014,7 +2245,7 @@ document.querySelectorAll('[data-toggle-pass]').forEach(btn=>btn.addEventListene
  inp.type=show?'text':'password';
  btn.setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');
 }));
-$('auth-login-form')?.addEventListener('submit',e=>{
+$('auth-login-form')?.addEventListener('submit',async e=>{
  e.preventDefault();
  const u=($('auth-user').value||'').trim().toLowerCase();
  const pw=$('auth-pass').value||'';
@@ -2026,13 +2257,30 @@ $('auth-login-form')?.addEventListener('submit',e=>{
   }
   showAuthErr('auth-login-err','Sai mật khẩu cho tài khoản bigboss.');return;
  }
+ if(getCloudCfg()){
+  setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
+  showAuthErr('auth-login-err','');
+  try{
+   const data=await cloudAuthReq('token?grant_type=password',{email:usernameToEmail(u),password:pw});
+   const meta=data.user?.user_metadata||{};
+   const displayName=(meta.display_name||u).trim();
+   const session={
+    role:'user',username:u,displayName,
+    cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
+   };
+   enterWorkspace(session,true,{pullCloud:true});
+  }catch(err){
+   showAuthErr('auth-login-err',err.message||'Đăng nhập thất bại.');
+  }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
+  return;
+ }
  const found=loadRegisteredUsers().find(x=>x.u===u);
  if(!found||found.h!==hashPass(pw)){
   showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return;
  }
  enterWorkspace({role:'user',username:found.u,displayName:found.name},true);
 });
-$('auth-reg-form')?.addEventListener('submit',e=>{
+$('auth-reg-form')?.addEventListener('submit',async e=>{
  e.preventDefault();
  const name=($('reg-name').value||'').trim();
  const u=($('reg-user').value||'').trim().toLowerCase();
@@ -2040,7 +2288,25 @@ $('auth-reg-form')?.addEventListener('submit',e=>{
  if(!name){showAuthErr('auth-reg-err','Vui lòng nhập tên hiển thị của bạn.');return}
  if(!/^[a-z0-9._-]{3,24}$/.test(u)){showAuthErr('auth-reg-err','Tên đăng nhập gồm 3–24 ký tự chữ/số không dấu (không khoảng trắng).');return}
  if(u===OWNER_USER||u==='guest'||u==='khach'){showAuthErr('auth-reg-err','Tên đăng nhập này đã được dành riêng, hãy chọn tên khác.');return}
- if(pw.length<4){showAuthErr('auth-reg-err','Mật khẩu cần tối thiểu 4 ký tự.');return}
+ if(pw.length<6){showAuthErr('auth-reg-err','Mật khẩu cần tối thiểu 6 ký tự.');return}
+ if(getCloudCfg()){
+  setAuthBusy('auth-reg-btn',true,'Đang tạo tài khoản…','Tạo tài khoản & Bắt đầu');
+  showAuthErr('auth-reg-err','');
+  try{
+   const data=await cloudAuthReq('signup',{email:usernameToEmail(u),password:pw,data:{username:u,display_name:name}});
+   if(!data.access_token||!data.user?.id){
+    showAuthErr('auth-reg-err','Hãy tắt mục Confirm email trong Supabase Auth rồi thử lại.');return;
+   }
+   const session={
+    role:'user',username:u,displayName:name,
+    cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
+   };
+   enterWorkspace(session,true,{pushCloud:true});
+  }catch(err){
+   showAuthErr('auth-reg-err',err.message||'Không thể tạo tài khoản.');
+  }finally{setAuthBusy('auth-reg-btn',false,'Đang tạo tài khoản…','Tạo tài khoản & Bắt đầu')}
+  return;
+ }
  const users=loadRegisteredUsers();
  if(users.some(x=>x.u===u)){showAuthErr('auth-reg-err','Tên đăng nhập này đã tồn tại trên máy.');return}
  users.push({u,name,h:hashPass(pw)});
@@ -2124,16 +2390,16 @@ if(currentSession){
  draw();
  if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));
  toastReady=true;
- const initialSyncPromise=canUseGoogleSheet()?syncFromSheet():Promise.resolve();
+ const initialSyncPromise=canUseGoogleSheet()?syncFromSheet():(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
  runIntroSplash(initialSyncPromise);
 }else{
  showAuthScreen(false);
  toastReady=true;
  runIntroSplash(Promise.resolve());
 }
-setInterval(()=>syncFromSheet(),60000);
-window.addEventListener('focus',()=>syncFromSheet());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFromSheet()});
+setInterval(()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})},60000);
+window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
 </script>
 </body>
 </html>
