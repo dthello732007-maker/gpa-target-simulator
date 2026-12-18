@@ -344,9 +344,12 @@ function setupDropdown(selectId,label){
   }
  });
 }
-function tags(n){let h=/tự chọn|tiếng anh/i.test(n)?'<span class="tag e">Tự chọn</span>':'<span class="tag">Bắt buộc</span>';
- if(/Lịch sử Đảng|Tư tưởng/.test(n))h+='<span class="tag s">Kỳ xuân</span>';
- if(/liên văn hóa|Pháp luật/.test(n))h+='<span class="tag s">Kỳ hè</span>';return h}
+function tags(n){
+ const tag=/Lịch sử Đảng|Tư tưởng/.test(n)?['Kỳ xuân','s']:
+  /liên văn hóa|Pháp luật/.test(n)?['Kỳ hè','s']:
+  /tự chọn|tiếng anh/i.test(n)?['Tự chọn','e']:['Bắt buộc',''];
+ return `<span class="tag ${tag[1]}">${tag[0]}</span>`;
+}
 function draw(){
  $('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+D[$('ky').value].map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
 <input type="checkbox" data-on="${j}" ${x.off?'':'checked'} aria-label="Tính môn này">
