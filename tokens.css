@@ -48,18 +48,18 @@
   --ux-grad:linear-gradient(120deg,#b7a4ff,#7db4ff 55%,#a5f2d3);
 }
 
-:is(.u039,.u047,.u031,.u098,.u299,.u435),:is(.u039,.u047,.u031,.u098,.u299,.u435) *,:is(.u039,.u047,.u031,.u098,.u299,.u435)::before,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::before,:is(.u039,.u047,.u031,.u098,.u299,.u435)::after,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::after{box-sizing:border-box}
-:is(.u039,.u047,.u031,.u098,.u299,.u435){
+:is(.u098,.u435),:is(.u098,.u435) *,:is(.u098,.u435)::before,:is(.u098,.u435) *::before,:is(.u098,.u435)::after,:is(.u098,.u435) *::after{box-sizing:border-box}
+:is(.u098,.u435){
   font-family:"Be Vietnam Pro",sans-serif;
   color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
   -webkit-tap-highlight-color:transparent;overflow-wrap:break-word;
 }
-:is(.u039,.u047,.u031,.u098,.u299,.u435) :is(button,input,textarea,select){font:inherit;color:inherit}
-:is(.u039,.u047,.u031,.u098,.u299,.u435) button{cursor:pointer}
-:is(.u039,.u047,.u031,.u098,.u299,.u435) :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
-:is(.u039,.u047,.u031,.u098,.u299,.u435) [hidden]{display:none!important}
+:is(.u098,.u435) :is(button,input,textarea,select){font:inherit;color:inherit}
+:is(.u098,.u435) button{cursor:pointer}
+:is(.u098,.u435) :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+:is(.u098,.u435) [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){
-  :is(.u039,.u047,.u031,.u098,.u299,.u435),:is(.u039,.u047,.u031,.u098,.u299,.u435) *,:is(.u039,.u047,.u031,.u098,.u299,.u435)::before,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::before,:is(.u039,.u047,.u031,.u098,.u299,.u435)::after,:is(.u039,.u047,.u031,.u098,.u299,.u435) *::after{
+  :is(.u098,.u435),:is(.u098,.u435) *,:is(.u098,.u435)::before,:is(.u098,.u435) *::before,:is(.u098,.u435)::after,:is(.u098,.u435) *::after{
     animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important;scroll-behavior:auto!important;
   }
