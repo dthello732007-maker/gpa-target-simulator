@@ -18,9 +18,11 @@
 main{max-width:1180px;margin:auto;padding:10px 12px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:20px 0 6px}
 header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(20,32,58,.045)}
-.nav-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--line);isolation:isolate}
-.nav-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--card);box-shadow:0 3px 10px rgba(20,32,58,.09);transition:transform .34s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none;will-change:transform}
+.nav-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--line);isolation:isolate}
+.nav-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--card);box-shadow:0 3px 10px rgba(20,32,58,.09);transition:transform .34s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none;will-change:transform}
 .nav-tabs[data-active=curriculum] .nav-indicator{transform:translateX(100%)}
+.nav-tabs[data-active=tuition] .nav-indicator{transform:translateX(200%)}
+.nav-short{display:none}
 .nav-tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;white-space:nowrap;transition:color .22s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
 .nav-tab:hover{color:var(--ink);box-shadow:none;transform:none}
 .nav-tab:active{transform:scale(.96)}
@@ -121,6 +123,67 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sem-tc{font-size:12px;color:var(--mute);white-space:nowrap}
 .sem-score{font-size:12px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--soft);white-space:nowrap}
 .cur-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tu-hero{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:0 8px 24px rgba(11,102,216,.07);margin-bottom:12px}
+.tu-hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tu-hero-label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.tu-total{font-size:clamp(26px,6.2vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--acc);font-variant-numeric:tabular-nums}
+.tu-rule-seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--soft);border:1px solid var(--line);gap:3px}
+.tu-rule-btn{height:30px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+.tu-rule-btn[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:0 2px 6px rgba(20,32,58,.08)}
+.tu-rule-btn:hover{color:var(--ink);box-shadow:none}
+.tu-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tu-kpi{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--card) 82%,var(--soft));border:1px solid var(--line)}
+.tu-kpi span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.tu-kpi b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tu-config{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.tu-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tu-field label{font-size:12px;font-weight:700;color:var(--mute)}
+.tu-input-row{display:flex;align-items:center;gap:6px}
+.tu-input-row input{flex:1;min-width:0;height:38px;padding:0 11px;border-radius:10px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.tu-unit{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tu-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tu-preset{height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.tu-preset[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.tu-sem-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tu-sem-rail::-webkit-scrollbar{display:none}
+.tu-sem-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);border:1px solid var(--line)}
+.tu-sem-pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.tu-sem-pill .tu-pill-cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums}
+.tu-sem-pill[aria-pressed=true] .tu-pill-cnt{background:rgba(255,255,255,.22);color:var(--on-acc)}
+.tu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.tu-act-btn{height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--ink)}
+.tu-act-btn.primary{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--ux-accent-soft)}
+.tu-act-btn.danger{color:var(--warn)}
+.tu-list-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);margin-bottom:12px}
+.tu-row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .16s ease}
+.tu-row:last-child{border-bottom:0}
+.tu-row.is-sel{background:color-mix(in srgb,var(--acc) 4.5%,transparent)}
+.tu-row-main{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tu-row-main input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--acc);cursor:pointer;margin:0}
+.tu-row-info{flex:1;min-width:0}
+.tu-row-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word}
+.tu-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tu-cat-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.tu-cat-badge.is-th{color:#d11f7a;border-color:color-mix(in srgb,#d11f7a 28%,var(--line));background:color-mix(in srgb,#d11f7a 7%,var(--card))}
+.tu-cat-badge.is-spec{color:#8b3fd9;border-color:color-mix(in srgb,#8b3fd9 28%,var(--line));background:color-mix(in srgb,#8b3fd9 7%,var(--card))}
+.tu-row-right{flex:none;display:flex;align-items:center;gap:7px;text-align:right;font-variant-numeric:tabular-nums}
+.tu-row-money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tu-row.is-sel .tu-row-money b{color:var(--acc)}
+.tu-row-money span{font-size:11px;color:var(--mute)}
+.tu-edit-btn{flex:none;width:28px;height:28px;padding:0;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:13px}
+.tu-edit-btn[aria-expanded=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.tu-editor{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;padding:8px 12px 11px 40px;background:var(--soft);border-top:1px dashed var(--line)}
+.tu-editor[hidden]{display:none}
+.tu-editor label{font-size:11.5px;font-weight:600;color:var(--mute);gap:3px}
+.tu-editor select,.tu-editor input{height:32px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600}
+.tu-cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tu-cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px;font-weight:800}
+.tu-cart-list{display:flex;flex-wrap:wrap;gap:6px}
+.tu-cart-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);max-width:100%}
+.tu-cart-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tu-cart-chip button{padding:0 2px;border:0;background:transparent;color:var(--mute);font-size:13px;line-height:1;box-shadow:none}
+.tu-note{font-size:12px;color:var(--mute);line-height:1.5;margin:0}
 .mute{color:var(--mute);font-size:13px}.bad{color:var(--warn)}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button{cursor:pointer}.on{color:var(--acc);font-weight:700;border-color:var(--acc)}#reset{color:var(--warn);background:linear-gradient(135deg,var(--card),rgba(209,31,71,.045))}
@@ -245,8 +308,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
   .account-chip{width:100%;justify-content:space-between}
   .account-meta{flex:1}
   .nav-tabs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:3000;padding:5px;border-radius:20px;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 14px 36px -8px rgba(10,18,34,.22),0 2px 8px rgba(10,18,34,.08)}
-  .nav-indicator{top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:15px;background:var(--ux-accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
-  .nav-tab{height:46px;font-size:13.5px;border-radius:15px}
+  .nav-indicator{top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:15px;background:var(--ux-accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+  .nav-tab{height:46px;padding:0 6px;gap:5px;font-size:12.5px;border-radius:15px}
+  .nav-full{display:none}.nav-short{display:inline}
   .u435-t{bottom:calc(82px + env(safe-area-inset-bottom))}
 }
 @media(max-width:479px){
@@ -262,6 +326,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
   .dropdown-trigger{height:42px;padding:0 9px;gap:6px}
   .dropdown-value{font-size:12px}
   .dropdown-option{min-height:34px;padding:6px 8px;font-size:12px}
+  .tu-config{grid-template-columns:minmax(0,1fr);padding:10px 11px}
+  .tu-editor{grid-template-columns:minmax(0,1fr);padding-left:12px}
+  .tu-kpis{gap:6px}.tu-kpi{padding:8px 9px}.tu-kpi b{font-size:14.5px}
   .kpis{gap:8px;margin:10px 0}
   .kpi{gap:3px;padding:8px 9px}
   .kpi-label{font-size:12px}
@@ -340,7 +407,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <header class="top-nav">
 <nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính"><span class="nav-indicator" aria-hidden="true"></span>
 <button type="button" class="nav-tab" id="nav-calc" role="tab" data-tab="calc" aria-selected="true" aria-controls="view-calc"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h3"/></svg><span>Hiện tại</span></button>
-<button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span>Khung chương trình</span></button>
+<button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span class="nav-full">Khung chương trình</span><span class="nav-short">Khung CT</span></button>
+<button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
 </nav>
 <button type="button" class="account-chip" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
 <span class="account-avatar"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
@@ -395,6 +463,49 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </div>
 <div class="cur-grid" id="cur-grid"></div>
 </section>
+<section id="view-tuition" class="tab-panel" role="tabpanel" aria-labelledby="nav-tuition" hidden>
+<div class="tu-hero">
+<div class="tu-hero-top">
+<div><span class="tu-hero-label">Học phí dự kiến (HP = N_TCHP × H_LHP × ĐG)</span><div class="tu-total" id="tu-total">0 đ</div></div>
+<div class="tu-rule-seg" role="group" aria-label="Quy tắc tính tín chỉ học phí theo khóa">
+<button type="button" class="tu-rule-btn" data-tu-rule="k20" aria-pressed="true">K20 trở đi</button>
+<button type="button" class="tu-rule-btn" data-tu-rule="k19" aria-pressed="false">K19 trở về trước</button>
+</div>
+</div>
+<div class="tu-kpis">
+<div class="tu-kpi"><span>Môn đã chọn</span><b id="tu-count">0 môn</b></div>
+<div class="tu-kpi"><span>Tổng TC gốc</span><b id="tu-orig-cr">0 TC</b></div>
+<div class="tu-kpi"><span>Tổng TC học phí</span><b id="tu-hp-cr">0 TCHP</b></div>
+</div>
+</div>
+<div class="tu-config">
+<div class="tu-field">
+<label for="tu-price">Đơn giá / 1 tín chỉ học phí (nhập lại khi đổi theo năm)</label>
+<div class="tu-input-row"><input id="tu-price" type="text" inputmode="numeric" autocomplete="off" value="700.000"><span class="tu-unit">đ / TCHP</span></div>
+<div class="tu-presets" aria-label="Mức thu nhanh HaUI">
+<button type="button" class="tu-preset" data-tu-preset="495000">495k</button>
+<button type="button" class="tu-preset" data-tu-preset="550000">550k</button>
+<button type="button" class="tu-preset" data-tu-preset="700000">700k (K20)</button>
+<button type="button" class="tu-preset" data-tu-preset="750000">750k</button>
+<button type="button" class="tu-preset" data-tu-preset="1000000">1tr (TA)</button>
+</div>
+</div>
+<div class="tu-field">
+<label for="tu-hlhp">Hệ số lớp (H_LHP)</label>
+<div class="tu-input-row"><input id="tu-hlhp" type="number" step="0.1" min="0.5" max="3" value="1.0"></div>
+</div>
+</div>
+<div class="tu-sem-rail" id="tu-sem-rail" role="group" aria-label="Chọn học kỳ để thêm môn tính học phí"></div>
+<div class="tu-actions">
+<button type="button" class="tu-act-btn primary" id="tu-sel-sem">Chọn cả kỳ</button>
+<button type="button" class="tu-act-btn" id="tu-unsel-sem">Bỏ chọn kỳ</button>
+<button type="button" class="tu-act-btn" id="tu-sel-todo">Chỉ môn chưa học</button>
+<button type="button" class="tu-act-btn danger" id="tu-clear-all">Xóa hết</button>
+</div>
+<div class="tu-list-card" id="tu-list"></div>
+<div class="tu-cart" id="tu-cart" hidden></div>
+<p class="tu-note" id="tu-rule-note"></p>
+</section>
 </main>
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
 <div class="acc-head"><img src="icons/dog-icon-180.png" alt=""><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div></div></div>
@@ -402,6 +513,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="acc-actions">
 <button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
 <button type="button" data-acc-act="curriculum"><span>Xem toàn bộ Khung chương trình</span><span>→</span></button>
+<button type="button" data-acc-act="tuition"><span>Tính học phí (HaUI)</span><span>→</span></button>
 <button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
 <button type="button" data-acc-act="tbl"><span>Bật / tắt Bảng quy đổi</span><span>≡</span></button>
 <button type="button" data-acc-act="reset" class="bad"><span>Khôi phục dữ liệu gốc</span><span>↺</span></button>
@@ -474,7 +586,9 @@ const UI_STATE_KEY='gpa-ui-v1';
 let activeTab='calc',curFilter='all',curSearchText='';
 const collapsedSems=new Set();
 let curriculumDirty=true;
-const savedScrollY={calc:0,curriculum:0};
+const savedScrollY={calc:0,curriculum:0,tuition:0};
+let tuitionDirty=true;
+const tuitionState={rule:'k20',price:700000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''};
 function saveUiState(){
  try{
   const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
@@ -491,7 +605,8 @@ function saveUiState(){
    curFilter,
    curSearch:searchVal,
    collapsedSems:Array.from(collapsedSems),
-   scrollY:savedScrollY
+   scrollY:savedScrollY,
+   tuition:{rule:tuitionState.rule,price:tuitionState.price,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
   }));
  }catch(e){}
 }
@@ -508,7 +623,7 @@ function restoreUiState(){
    if(Number.isFinite(num)&&num>=0&&num<=4)$('target').value=String(num);
   }
   if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
-  if(ui.tab==='calc'||ui.tab==='curriculum')activeTab=ui.tab;
+  if(ui.tab==='calc'||ui.tab==='curriculum'||ui.tab==='tuition')activeTab=ui.tab;
   if(['all','done','todo','req','opt','season'].includes(ui.curFilter))curFilter=ui.curFilter;
   if(typeof ui.curSearch==='string'){
    curSearchText=ui.curSearch;
@@ -523,6 +638,15 @@ function restoreUiState(){
   if(ui.scrollY&&typeof ui.scrollY==='object'){
    if(Number.isFinite(+ui.scrollY.calc))savedScrollY.calc=Math.max(0,+ui.scrollY.calc);
    if(Number.isFinite(+ui.scrollY.curriculum))savedScrollY.curriculum=Math.max(0,+ui.scrollY.curriculum);
+   if(Number.isFinite(+ui.scrollY.tuition))savedScrollY.tuition=Math.max(0,+ui.scrollY.tuition);
+  }
+  if(ui.tuition&&typeof ui.tuition==='object'){
+   if(ui.tuition.rule==='k19'||ui.tuition.rule==='k20')tuitionState.rule=ui.tuition.rule;
+   if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=Math.round(+ui.tuition.price);
+   if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
+   if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
+   if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
+   if(ui.tuition.overrides&&typeof ui.tuition.overrides==='object')tuitionState.overrides=ui.tuition.overrides;
   }
  }catch(e){}
 }
@@ -735,7 +859,7 @@ function calc(){
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
- updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;
+ updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
 }
 function parseSheetCsv(csv){
  const rows=[];let row=[],cell='',quoted=false;
@@ -762,6 +886,7 @@ function parseSheetCsv(csv){
  const headers=rows[headerIndex].map(normalizeHeader);
  const nameIndex=headers.findIndex(value=>value.includes('ten mon hoc'));
  const creditIndex=headers.findIndex(value=>value.includes('so tin chi'));
+ const practiceIndex=headers.findIndex(value=>value.includes('thuc hanh'));
  const gradeIndex=headers.findIndex(value=>value.includes('diem tb he 10'));
  const semesterIndex=headers.findIndex(value=>value.includes('hoc ki')||value.includes('hoc ky'));
  if(semesterIndex<0)throw new Error('Không tìm thấy cột Học kì trong Google Sheet.');
@@ -778,12 +903,14 @@ function parseSheetCsv(csv){
   const credit=Number((cells[creditIndex]||'').trim().replace(',','.'));
   if(!Number.isFinite(credit)||credit<=0)continue;
   if(currentSemester<0)throw new Error(`Chưa xác định được học kỳ của môn "${name}".`);
+  const rawPractice=practiceIndex>=0?(cells[practiceIndex]||'').trim().replace(',','.'):'';
+  const practiceCr=rawPractice!==''&&Number.isFinite(Number(rawPractice))&&Number(rawPractice)>0?Math.min(credit,Number(rawPractice)):0;
   const rawGrade=(cells[gradeIndex]||'').trim().replace(',','.');
   const score=rawGrade===''?NaN:Number(rawGrade);
   const metaTags=cells.slice(nameIndex+1,creditIndex).map(v=>(v||'').replace(/\s+/g,' ').trim()).filter(v=>v&&!/^\d+([.,]\d+)?$/.test(v)).map(formatTagInfo).filter(Boolean);
   const pickedTag=metaTags.find(item=>item[1]==='s')||metaTags.find(item=>item[1]==='e')||(/tự\s*chọn/i.test(name)?['Tự chọn','e']:null);
   semesters[currentSemester]||=[];
-  semesters[currentSemester].push({n:name,c:credit,d:Number.isFinite(score)&&score!==0?String(Math.min(10,Math.max(0,score))):'',k:'1',t:pickedTag?pickedTag[0]:'Bắt buộc'});
+  semesters[currentSemester].push({n:name,c:credit,th:practiceCr,d:Number.isFinite(score)&&score!==0?String(Math.min(10,Math.max(0,score))):'',k:'1',t:pickedTag?pickedTag[0]:'Bắt buộc'});
  }
  if(!semesters.length||semesters.some(semester=>!semester?.length))throw new Error('Google Sheet chưa có đủ dữ liệu môn học cho 8 học kỳ.');
  return semesters;
@@ -863,7 +990,7 @@ function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
     const d=userTypedGrade?curItem.d:course.d;
     const c=+curItem.c!==+(origItem?.c??course.c)?curItem.c:course.c;
     const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
-    return withCourseMeta({n,c,d,t:course.t},curItem);
+    return withCourseMeta({n,c,th:course.th||0,d,t:course.t},curItem);
    });
    curSem.forEach((leftover,idx)=>{
     if(usedCur.has(idx))return;
@@ -890,7 +1017,7 @@ function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
     const d=gradeChangedOnSheet?course.d:curItem.d;
     const c=creditChangedOnSheet?course.c:curItem.c;
     const n=normalizeName(curItem.n.trim())===normalizeName(course.n.trim())?course.n:curItem.n;
-    merged.push(withCourseMeta({n,c,d,t:course.t},curItem));
+    merged.push(withCourseMeta({n,c,th:course.th||0,d,t:course.t},curItem));
    }
   }
   curSem.forEach((leftover,idx)=>{
@@ -1151,23 +1278,29 @@ function openAppDialog(dialog){
 }
 function setActiveTab(tab,persist=true,fromBack=false){
  const prev=activeTab;
- if(persist&&prev!==tab)savedScrollY[prev]=Math.max(0,Math.round(window.scrollY||0));
- activeTab=tab==='curriculum'?'curriculum':'calc';
- const isCur=activeTab==='curriculum';
- const calcEl=$('view-calc'),curEl=$('view-curriculum');
- calcEl.hidden=isCur;
- curEl.hidden=!isCur;
+ const next=tab==='curriculum'?'curriculum':(tab==='tuition'?'tuition':'calc');
+ if(persist&&prev!==next)savedScrollY[prev]=Math.max(0,Math.round(window.scrollY||0));
+ activeTab=next;
+ const calcEl=$('view-calc'),curEl=$('view-curriculum'),tuEl=$('view-tuition');
+ calcEl.hidden=activeTab!=='calc';
+ curEl.hidden=activeTab!=='curriculum';
+ if(tuEl)tuEl.hidden=activeTab!=='tuition';
  $('nav-tabs')?.setAttribute('data-active',activeTab);
- $('nav-calc').setAttribute('aria-selected',String(!isCur));
- $('nav-curriculum').setAttribute('aria-selected',String(isCur));
- if(isCur&&(curriculumDirty||prev!==activeTab)){curriculumDirty=false;renderCurriculum(prev!==activeTab&&persist)}
+ $('nav-calc').setAttribute('aria-selected',String(activeTab==='calc'));
+ $('nav-curriculum').setAttribute('aria-selected',String(activeTab==='curriculum'));
+ $('nav-tuition')?.setAttribute('aria-selected',String(activeTab==='tuition'));
+ if(activeTab==='curriculum'&&(curriculumDirty||prev!==activeTab)){curriculumDirty=false;renderCurriculum(prev!==activeTab&&persist)}
+ if(activeTab==='tuition'&&(tuitionDirty||prev!==activeTab)){tuitionDirty=false;renderTuition()}
  if(persist&&prev!==activeTab){
-  triggerPanelEnter(isCur?curEl:calcEl);
+  triggerPanelEnter(activeTab==='curriculum'?curEl:(activeTab==='tuition'?tuEl:calcEl));
   const targetY=savedScrollY[activeTab]||0;
   requestAnimationFrame(()=>window.scrollTo({top:targetY,behavior:'instant'}));
   if(!fromBack){
-   if(isCur)pushNavHash('curriculum','#curriculum');
-   else popNavHash('#curriculum');
+   if(activeTab==='calc'){
+    if(location.hash==='#curriculum'||location.hash==='#tuition')popNavHash(location.hash);
+   }else{
+    pushNavHash(activeTab,'#'+activeTab);
+   }
   }
  }
  if(persist)saveUiState();
@@ -1231,8 +1364,8 @@ $('cur-grid')?.addEventListener('click',e=>{
  }
 });
 function ensureInitialCurriculumHistory(){
- if(activeTab==='curriculum'&&location.hash!=='#curriculum'&&!location.hash.startsWith('#modal-')&&!location.hash.startsWith('#select-')){
-  pushNavHash('curriculum','#curriculum');
+ if((activeTab==='curriculum'||activeTab==='tuition')&&location.hash!=='#'+activeTab&&!location.hash.startsWith('#modal-')&&!location.hash.startsWith('#select-')){
+  pushNavHash(activeTab,'#'+activeTab);
  }
 }
 ['click','touchend','keydown'].forEach(ev=>window.addEventListener(ev,ensureInitialCurriculumHistory,{once:true,capture:true,passive:true}));
@@ -1254,7 +1387,7 @@ function handleAppBack(fromPop){
    else modal.close();
    return true;
   }
-  if(activeTab==='curriculum'){
+  if(activeTab==='curriculum'||activeTab==='tuition'){
    setActiveTab('calc',true,true);
    return true;
   }
@@ -1277,7 +1410,7 @@ window.addEventListener('touchend',e=>{
  const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=Math.abs(t.clientY-swipeStart.y),dt=Date.now()-swipeStart.at;
  swipeStart=null;
  if(dx>=64&&dy<55&&dt<600){
-  if(location.hash.startsWith('#modal-')||location.hash.startsWith('#select-')||location.hash==='#curriculum'){
+  if(location.hash.startsWith('#modal-')||location.hash.startsWith('#select-')||location.hash==='#curriculum'||location.hash==='#tuition'){
    history.back();
   }else{
    handleAppBack(false);
@@ -1303,12 +1436,225 @@ accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListe
  const act=btn.dataset.accAct;
  accountDialog.close();
  requestAnimationFrame(()=>{
-  if(act==='calc'||act==='curriculum')setActiveTab(act,true);
+  if(act==='calc'||act==='curriculum'||act==='tuition')setActiveTab(act,true);
   else if(act==='install')$('install-app')?.click();
   else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
   else if(act==='reset')$('reset')?.click();
  });
 }));
+const DEFAULT_PRACTICE_NAMES=new Set([
+ 'vat ly dai cuong','ky thuat lap trinh','lap trinh huong doi tuong','cau truc du lieu va giai thuat',
+ 'mang may tinh','tri tue nhan tao','quan tri he thong mang',
+ 'lap trinh .net / lap trinh java / lap trinh web bang php / lap trinh python co ban',
+ 'lap trinh mang','cong nghe truyen thong khong day','thiet ke va trien khai he thong mang',
+ 'an toan mang may tinh',
+ 'mang cam bien khong day / truyen thong da phuong tien / phat trien ung dung tren thiet bi di dong / quan tri mang tren he dieu hanh windows',
+ 'kiem thu va danh gia hieu nang mang','lap trinh nhung va iot'
+]);
+const TU_CAT_LABELS={
+ general:'Đại cương',
+ major:'Chuyên ngành',
+ lab:'Phòng máy (LT×1.5)',
+ lang:'Ngoại ngữ',
+ intern:'Thực tập',
+ project:'Đồ án / KLTN',
+ pe:'GDTC / QP-AN'
+};
+function tuitionCourseKey(semIdx,course){
+ return semIdx+'|'+normalizeName(String(course?.n||'').trim());
+}
+function detectTuitionCat(name){
+ const s=String(name||'');
+ if(/đồ\s*án|dự\s*án|khóa\s*luận|khoá\s*luận/i.test(s))return'project';
+ if(/thực\s*tập/i.test(s))return'intern';
+ if(/tiếng\s*anh|ngoại\s*ngữ/i.test(s))return'lang';
+ if(/thể\s*chất|quốc\s*phòng|an\s*ninh/i.test(s))return'pe';
+ if(/triết\s*học|kinh\s*tế\s*chính\s*trị|chủ\s*nghĩa\s*xã\s*hội|tư\s*tưởng\s*hồ\s*chí\s*minh|lịch\s*sử\s*đảng|pháp\s*luật\s*đại\s*cương|đại\s*số\s*tuyến\s*tính|giải\s*tích|xác\s*suất\s*thống\s*kê|toán\s*rời\s*rạc|vật\s*lý\s*đại\s*cương/i.test(s))return'general';
+ return'major';
+}
+function getCoursePracticeCr(course){
+ if(Number.isFinite(+course?.th)&&+course.th>0)return Math.min(+course.c||0,+course.th);
+ const norm=normalizeName(String(course?.n||'').trim());
+ return DEFAULT_PRACTICE_NAMES.has(norm)?Math.min(+course.c||0,1):0;
+}
+function computeCourseTuition(semIdx,course){
+ const key=tuitionCourseKey(semIdx,course);
+ const ov=tuitionState.overrides[key]||{};
+ const c=Math.max(0,+course.c||0);
+ const autoCat=detectTuitionCat(course.n);
+ const cat=ov.cat&&TU_CAT_LABELS[ov.cat]?ov.cat:autoCat;
+ const autoTh=getCoursePracticeCr(course);
+ const th=ov.th!==undefined&&Number.isFinite(+ov.th)?Math.min(c,Math.max(0,+ov.th)):autoTh;
+ const lt=Math.max(0,+(c-th).toFixed(2));
+ const rule=tuitionState.rule;
+ let tchp=0,formula='';
+ if(rule==='k20'){
+  if(cat==='pe'){tchp=c*1.0;formula=`${c}×1.0`}
+  else if(cat==='lang'||cat==='intern'||cat==='project'){tchp=c*1.5;formula=`${c}×1.5`}
+  else{
+   tchp=lt*1.0+th*2.5;
+   formula=th>0?`${lt}×1.0 + ${th}×2.5`:`${c}×1.0`;
+  }
+ }else{
+  if(cat==='pe'){tchp=c*1.0;formula=`${c}×1.0`}
+  else if(cat==='lang'||cat==='project'){tchp=c*1.5;formula=`${c}×1.5`}
+  else if(cat==='intern'){tchp=c*1.1;formula=`${c}×1.1`}
+  else if(cat==='general'){
+   tchp=lt*1.0+th*2.0;
+   formula=th>0?`${lt}×1.0 + ${th}×2.0`:`${c}×1.0`;
+  }else if(cat==='lab'){
+   tchp=lt*1.5+th*2.5;
+   formula=th>0?`${lt}×1.5 + ${th}×2.5`:`${c}×1.5`;
+  }else{
+   tchp=lt*1.1+th*2.5;
+   formula=th>0?`${lt}×1.1 + ${th}×2.5`:`${c}×1.1`;
+  }
+ }
+ tchp=Math.round(tchp*100)/100;
+ const amount=Math.round(tchp*tuitionState.hlhp*tuitionState.price);
+ return{key,cat,autoCat,c,lt,th,tchp,formula,amount,hasOverride:Boolean(ov.cat||ov.th!==undefined)};
+}
+function fmtVnd(n){return Math.round(n||0).toLocaleString('vi-VN')+' đ'}
+function fmtNum(n){return Number.isInteger(n)?String(n):String(Math.round(n*100)/100)}
+function syncTuitionPriceInputs(){
+ const pEl=$('tu-price'),hEl=$('tu-hlhp');
+ if(pEl&&document.activeElement!==pEl)pEl.value=Math.round(tuitionState.price).toLocaleString('vi-VN');
+ if(hEl&&document.activeElement!==hEl)hEl.value=String(tuitionState.hlhp);
+ document.querySelectorAll('[data-tu-rule]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tuRule===tuitionState.rule)));
+ document.querySelectorAll('[data-tu-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tuPreset)===tuitionState.price)));
+}
+function renderTuition(){
+ const listEl=$('tu-list'),railEl=$('tu-sem-rail'),cartEl=$('tu-cart');
+ if(!listEl||!railEl)return;
+ syncTuitionPriceInputs();
+ const selSet=new Set(tuitionState.selected);
+ let totalAmt=0,totalOrig=0,totalHp=0,selCount=0;
+ const selectedItems=[];
+ const semSelCounts=D.map(()=>0);
+ D.forEach((sem,sIdx)=>sem.forEach(course=>{
+  const info=computeCourseTuition(sIdx,course);
+  if(selSet.has(info.key)){
+   selCount++;semSelCounts[sIdx]++;
+   totalAmt+=info.amount;totalOrig+=info.c;totalHp+=info.tchp;
+   selectedItems.push({sIdx,course,info});
+  }
+ }));
+ totalHp=Math.round(totalHp*100)/100;
+ $('tu-total').textContent=fmtVnd(totalAmt);
+ $('tu-count').textContent=`${selCount} môn`;
+ $('tu-orig-cr').textContent=`${fmtNum(totalOrig)} TC`;
+ $('tu-hp-cr').textContent=`${fmtNum(totalHp)} TCHP`;
+ $('tu-rule-note').textContent=tuitionState.rule==='k20'
+  ?'Quy tắc HaUI K20 / Kỹ sư K3: Lý thuyết ×1.0 · Thực hành/Thí nghiệm ×2.5 · Ngoại ngữ, Thực tập, Đồ án/KLTN ×1.5 · GDTC/QP-AN ×1.0. Bấm ✎ trên từng môn để chỉnh riêng.'
+  :'Quy tắc HaUI K19 trở về trước: Đại cương LT×1.0/TH×2.0 · Chuyên ngành LT×1.1/TH×2.5 · Phòng máy LT×1.5/TH×2.5 · Ngoại ngữ & Đồ án ×1.5 · Thực tập ×1.1. Bấm ✎ để chỉnh riêng.';
+ railEl.innerHTML=D.map((sem,idx)=>{
+  const active=idx===tuitionState.sem;
+  const cnt=semSelCounts[idx];
+  return`<button type="button" class="tu-sem-pill" data-tu-sem="${idx}" aria-pressed="${active}"><span>Kỳ ${idx+1}</span><span class="tu-pill-cnt">${cnt}/${sem.length}</span></button>`;
+ }).join('');
+ const curSem=D[tuitionState.sem]||[];
+ listEl.innerHTML=curSem.map(course=>{
+  const info=computeCourseTuition(tuitionState.sem,course);
+  const checked=selSet.has(info.key);
+  const editing=tuitionState.editingKey===info.key;
+  const badgeCls=info.th>0?' is-th':(info.cat==='project'||info.cat==='intern'||info.cat==='lang'?' is-spec':'');
+  const badgeTxt=info.th>0?`${TU_CAT_LABELS[info.cat]} · TH ${fmtNum(info.th)} TC`:TU_CAT_LABELS[info.cat];
+  const catOpts=Object.entries(TU_CAT_LABELS).map(([k,lbl])=>`<option value="${k}"${info.cat===k?' selected':''}>${lbl}</option>`).join('');
+  return`<div class="tu-row${checked?' is-sel':''}" data-tu-key="${esc(info.key)}"><div class="tu-row-main" data-tu-toggle="${esc(info.key)}"><input type="checkbox" ${checked?'checked':''} aria-label="Chọn ${esc(course.n)}"><div class="tu-row-info"><div class="tu-row-name">${esc(course.n)}</div><div class="tu-row-meta"><span class="tu-cat-badge${badgeCls}">${badgeTxt}</span><span>${info.c} TC</span><span>·</span><span>${info.formula} = <b>${fmtNum(info.tchp)} TCHP</b></span></div></div><div class="tu-row-right"><div class="tu-row-money"><b>${fmtVnd(info.amount)}</b><span>${has(course)?'Đã có điểm':'Chưa học'}</span></div><button type="button" class="tu-edit-btn" data-tu-edit="${esc(info.key)}" aria-expanded="${editing}" title="Chỉnh loại môn & số TC thực hành">✎</button></div></div><div class="tu-editor"${editing?'':' hidden'}><label>Loại học phần<select data-tu-ov-cat="${esc(info.key)}">${catOpts}</select></label><label>TC thực hành<input type="number" min="0" max="${info.c}" step="0.5" value="${info.th}" data-tu-ov-th="${esc(info.key)}"></label></div></div>`;
+ }).join('')||'<div class="cur-empty">Học kỳ này chưa có môn học nào.</div>';
+ if(cartEl){
+  if(selectedItems.length){
+   cartEl.hidden=false;
+   cartEl.innerHTML=`<div class="tu-cart-head"><span>Đang tính tiền (${selectedItems.length} môn)</span><span>${fmtVnd(totalAmt)}</span></div><div class="tu-cart-list">${selectedItems.map(({sIdx,course,info})=>`<span class="tu-cart-chip"><span>K${sIdx+1}: ${esc(course.n)} (${fmtNum(info.tchp)})</span><button type="button" data-tu-rm="${esc(info.key)}" aria-label="Bỏ ${esc(course.n)}">✕</button></span>`).join('')}</div>`;
+  }else{
+   cartEl.hidden=true;cartEl.innerHTML='';
+  }
+ }
+}
+document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('click',()=>{
+ tuitionState.rule=btn.dataset.tuRule==='k19'?'k19':'k20';
+ saveUiState();renderTuition();
+}));
+document.querySelectorAll('[data-tu-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+ tuitionState.price=Number(btn.dataset.tuPreset)||700000;
+ $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
+ saveUiState();renderTuition();
+}));
+$('tu-price')?.addEventListener('input',e=>{
+ const digits=String(e.target.value||'').replace(/[^0-9]/g,'');
+ tuitionState.price=digits?Number(digits):0;
+ saveUiState();renderTuition();
+});
+$('tu-price')?.addEventListener('focus',e=>e.target.select());
+$('tu-price')?.addEventListener('blur',()=>{syncTuitionPriceInputs()});
+$('tu-hlhp')?.addEventListener('input',e=>{
+ const v=Number(String(e.target.value||'').replace(',','.'));
+ if(Number.isFinite(v)&&v>0&&v<=5){tuitionState.hlhp=v;saveUiState();renderTuition()}
+});
+$('tu-sem-rail')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-tu-sem]');
+ if(!btn)return;
+ tuitionState.sem=Number(btn.dataset.tuSem)||0;
+ saveUiState();renderTuition();
+});
+$('tu-sel-sem')?.addEventListener('click',()=>{
+ const set=new Set(tuitionState.selected);
+ (D[tuitionState.sem]||[]).forEach(c=>set.add(tuitionCourseKey(tuitionState.sem,c)));
+ tuitionState.selected=Array.from(set);saveUiState();renderTuition();
+});
+$('tu-unsel-sem')?.addEventListener('click',()=>{
+ const set=new Set(tuitionState.selected);
+ (D[tuitionState.sem]||[]).forEach(c=>set.delete(tuitionCourseKey(tuitionState.sem,c)));
+ tuitionState.selected=Array.from(set);saveUiState();renderTuition();
+});
+$('tu-sel-todo')?.addEventListener('click',()=>{
+ const set=new Set(tuitionState.selected);
+ (D[tuitionState.sem]||[]).forEach(c=>{
+  const k=tuitionCourseKey(tuitionState.sem,c);
+  if(!c.off&&!has(c))set.add(k);else set.delete(k);
+ });
+ tuitionState.selected=Array.from(set);saveUiState();renderTuition();
+});
+$('tu-clear-all')?.addEventListener('click',()=>{
+ tuitionState.selected=[];saveUiState();renderTuition();
+});
+$('tu-list')?.addEventListener('click',e=>{
+ const editBtn=e.target.closest('[data-tu-edit]');
+ if(editBtn){
+  const k=editBtn.dataset.tuEdit;
+  tuitionState.editingKey=tuitionState.editingKey===k?'':k;
+  renderTuition();return;
+ }
+ const rowMain=e.target.closest('[data-tu-toggle]');
+ if(!rowMain)return;
+ const k=rowMain.dataset.tuToggle;
+ const set=new Set(tuitionState.selected);
+ if(set.has(k))set.delete(k);else set.add(k);
+ tuitionState.selected=Array.from(set);
+ saveUiState();renderTuition();
+});
+$('tu-list')?.addEventListener('change',e=>{
+ const catKey=e.target.dataset?.tuOvCat;
+ if(catKey){
+  tuitionState.overrides[catKey]={...(tuitionState.overrides[catKey]||{}),cat:e.target.value};
+  saveUiState();renderTuition();return;
+ }
+ const thKey=e.target.dataset?.tuOvTh;
+ if(thKey){
+  const v=Number(e.target.value);
+  if(Number.isFinite(v)&&v>=0){
+   tuitionState.overrides[thKey]={...(tuitionState.overrides[thKey]||{}),th:v};
+   saveUiState();renderTuition();
+  }
+ }
+});
+$('tu-cart')?.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-tu-rm]');
+ if(!rm)return;
+ tuitionState.selected=tuitionState.selected.filter(k=>k!==rm.dataset.tuRm);
+ saveUiState();renderTuition();
+});
+
 syncCurFilterUI();
 setActiveTab(activeTab,false);
 
