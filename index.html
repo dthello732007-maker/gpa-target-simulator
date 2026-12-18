@@ -142,24 +142,31 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tu-input-row input{flex:1;min-width:0;height:38px;padding:0 11px;border-radius:10px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .tu-unit{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
 .tu-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.tu-preset{height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
-.tu-preset[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
-.tu-sem-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tu-preset{height:27px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
+.tu-preset:active{transform:scale(.93)}
+.tu-preset[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc);box-shadow:0 2px 8px -3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.tu-sem-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .tu-sem-rail::-webkit-scrollbar{display:none}
-.tu-sem-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);border:1px solid var(--line)}
-.tu-sem-pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.tu-sem-pill .tu-pill-cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums}
+.tu-sem-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:35px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);border:1px solid var(--line);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.tu-sem-pill:active{transform:scale(.94)}
+.tu-sem-pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tu-sem-pill .tu-pill-cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease}
 .tu-sem-pill[aria-pressed=true] .tu-pill-cnt{background:rgba(255,255,255,.22);color:var(--on-acc)}
 .tu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
-.tu-act-btn{height:32px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--ink)}
+.tu-act-btn{height:33px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--ink);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease}
+.tu-act-btn:active{transform:scale(.94)}
 .tu-act-btn.primary{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--ux-accent-soft)}
 .tu-act-btn.danger{color:var(--warn)}
 .tu-list-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);margin-bottom:12px}
-.tu-row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .16s ease}
+.tu-row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .2s ease}
+.tu-row.is-anim{animation:sem-in .26s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*22ms) both}
 .tu-row:last-child{border-bottom:0}
-.tu-row.is-sel{background:color-mix(in srgb,var(--acc) 4.5%,transparent)}
-.tu-row-main{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tu-row-main input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--acc);cursor:pointer;margin:0}
+.tu-row.is-sel{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.tu-row-main{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .14s ease}
+.tu-row-main:hover{background:color-mix(in srgb,var(--acc) 3.5%,transparent)}
+.tu-row-main:active{transform:scale(.99)}
+.tu-row-main input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--acc);cursor:pointer;margin:0;transition:transform .18s var(--ux-spring)}
+.tu-row.is-sel .tu-row-main input[type=checkbox]{transform:scale(1.06)}
 .tu-row-info{flex:1;min-width:0}
 .tu-row-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word}
 .tu-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -168,16 +175,19 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tu-cat-badge.is-spec{color:#8b3fd9;border-color:color-mix(in srgb,#8b3fd9 28%,var(--line));background:color-mix(in srgb,#8b3fd9 7%,var(--card))}
 .tu-row-right{flex:none;display:flex;align-items:center;gap:7px;text-align:right;font-variant-numeric:tabular-nums}
 .tu-row-money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
-.tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink);transition:color .2s ease}
 .tu-row.is-sel .tu-row-money b{color:var(--acc)}
 .tu-row-money span{font-size:11px;color:var(--mute)}
-.tu-edit-btn{flex:none;width:28px;height:28px;padding:0;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:13px}
+.tu-edit-btn{flex:none;width:29px;height:29px;padding:0;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:13px;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s ease}
+.tu-edit-btn:active{transform:scale(.9)}
 .tu-edit-btn[aria-expanded=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.tu-editor-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.tu-row.is-editing .tu-editor-wrap{grid-template-rows:1fr;opacity:1}
+.tu-editor-in{overflow:hidden}
 .tu-editor{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;padding:8px 12px 11px 40px;background:var(--soft);border-top:1px dashed var(--line)}
-.tu-editor[hidden]{display:none}
 .tu-editor label{font-size:11.5px;font-weight:600;color:var(--mute);gap:3px}
 .tu-editor select,.tu-editor input{height:32px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600}
-.tu-cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.tu-cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;animation:panel-enter .22s cubic-bezier(.22,1,.36,1) both}
 .tu-cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px;font-weight:800}
 .tu-cart-list{display:flex;flex-wrap:wrap;gap:6px}
 .tu-cart-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);max-width:100%}
@@ -194,20 +204,24 @@ button:active:not(:disabled){transform:scale(.975)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgba(11,102,216,.2);outline-offset:1px;border-color:var(--acc)}
 .actions #add{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;box-shadow:0 6px 20px rgba(20,32,58,.045)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;box-shadow:0 6px 20px rgba(20,32,58,.045)}
+#rows.is-swap{animation:rows-swap .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes rows-swap{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 .row{display:grid;grid-template-columns:18px minmax(200px,1fr) 56px 76px 68px 34px 74px 92px 26px;gap:8px;align-items:center;padding:4px 10px;border-bottom:1px solid var(--line);min-width:780px}
 .row>input,.row>select{width:100%;text-align:center;font-weight:700;padding:3px;border-radius:7px}
 .row input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
 .row.h{font-size:12px;color:var(--mute);text-align:center;padding:8px 10px;background:var(--soft);font-weight:700}
-.row:not(.h){transition:background-color .15s ease}
-.row:not(.h):hover{background:rgba(11,102,216,.035)}
+.row:not(.h){transition:background-color .18s ease,opacity .22s ease}
+.row:not(.h):hover{background:color-mix(in srgb,var(--acc) 3.8%,transparent)}
+.row:not(.h):focus-within{background:color-mix(in srgb,var(--acc) 6.5%,transparent)}
+.row.is-new{animation:panel-enter .26s cubic-bezier(.22,1,.36,1) both}
 .nm{display:flex;gap:6px;align-items:center;min-width:0}.row .name{flex:1;min-width:0;border:0;background:none;padding:2px 0;text-overflow:ellipsis}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .tag.e{color:#8b3fd9}.tag.s{color:#d11f7a}
 .off{opacity:.45}.row .x{padding:2px;border:0;color:var(--mute)}
 .g7{color:#0a8a55!important}.g6,.g5{color:var(--acc)!important}.g4,.g3{color:#b76b00!important}.g2,.g1,.g0{color:var(--warn)!important}
 .p{text-align:center;font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin:12px 0;align-items:stretch}.kpi{min-width:0;overflow:visible;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-top:3px solid var(--acc);background:linear-gradient(145deg,var(--card),rgba(11,102,216,.035))}.kpi:nth-child(2){border-top-color:#18a878}.kpi:nth-child(3){border-top-color:#8b5cf6}.kpi:nth-child(4){border-top-color:#f0a429}.kpi-label{display:block;font-size:13px;line-height:1.4;color:var(--ink)}.kpi input{width:100%;height:var(--digit-h);margin:0;padding:0 6px;border-radius:8px;font-size:var(--stat-size);font-weight:700;line-height:var(--digit-h);color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin:12px 0;align-items:stretch}.kpi{min-width:0;overflow:visible;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-top:3px solid var(--acc);background:linear-gradient(145deg,var(--card),rgba(11,102,216,.035));transition:border-color .2s ease,box-shadow .22s ease}.kpi:hover{box-shadow:0 10px 26px rgba(20,32,58,.07)}.kpi:nth-child(2){border-top-color:#18a878}.kpi:nth-child(3){border-top-color:#8b5cf6}.kpi:nth-child(4){border-top-color:#f0a429}.kpi-label{display:block;font-size:13px;line-height:1.4;color:var(--ink)}.kpi input{width:100%;height:var(--digit-h);margin:0;padding:0 6px;border-radius:8px;font-size:var(--stat-size);font-weight:700;line-height:var(--digit-h);color:var(--acc)}
 #msg{margin:0 0 6px;font-weight:500}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--soft);color:var(--mute);font-size:13px}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin:12px 0}
@@ -1071,11 +1085,11 @@ document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.da
  else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n]);calc()}
  else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
- else if(t.id=='ky'){saveUiState();draw()}else if(t.id==='target')return;else{if(t.id==='mode'||t.id==='plan'||t.id==='floor')saveUiState();calc()}});
+ else if(t.id=='ky'){saveUiState();draw();const r=$('rows');if(r){r.classList.remove('is-swap');void r.offsetWidth;r.classList.add('is-swap')}}else if(t.id==='target')return;else{if(t.id==='mode'||t.id==='plan'||t.id==='floor')saveUiState();calc()}});
 document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.dataset;
  if(q.del){userEditedInSession=true;removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
  else if(t.id=='tbl'){$('conv').hidden=!$('conv').hidden;saveUiState()}
- else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const a=document.querySelectorAll('input.name');a[a.length-1].select()}
+ else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const rows=document.querySelectorAll('#rows .row:not(.h)');const lastRow=rows[rows.length-1];if(lastRow)lastRow.classList.add('is-new');const a=document.querySelectorAll('input.name');a[a.length-1]?.select()}
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
  else if(t.id=='reset')openAppDialog($('reset-confirm'))
 });
@@ -1523,14 +1537,31 @@ function syncTuitionPriceInputs(){
  document.querySelectorAll('[data-tu-rule]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tuRule===tuitionState.rule)));
  document.querySelectorAll('[data-tu-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tuPreset)===tuitionState.price)));
 }
-function renderTuition(){
- const listEl=$('tu-list'),railEl=$('tu-sem-rail'),cartEl=$('tu-cart');
- if(!listEl||!railEl)return;
+let tuDisplayedTotal=0,tuAnimFrame=0,tuRenderedSem=-1;
+function animateTuitionTotal(target){
+ const el=$('tu-total');if(!el)return;
+ cancelAnimationFrame(tuAnimFrame);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(target-tuDisplayedTotal)<1){
+  tuDisplayedTotal=target;el.textContent=fmtVnd(target);return;
+ }
+ const from=tuDisplayedTotal,t0=performance.now(),dur=220;
+ const tick=now=>{
+  const u=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-u,3);
+  const val=from+(target-from)*ease;
+  tuDisplayedTotal=val;
+  el.textContent=fmtVnd(val);
+  if(u<1)tuAnimFrame=requestAnimationFrame(tick);
+  else{tuDisplayedTotal=target;el.textContent=fmtVnd(target)}
+ };
+ tuAnimFrame=requestAnimationFrame(tick);
+}
+function updateTuitionSummaryAndRail(){
+ const railEl=$('tu-sem-rail'),cartEl=$('tu-cart');
+ if(!railEl)return;
  syncTuitionPriceInputs();
  const selSet=new Set(tuitionState.selected);
  let totalAmt=0,totalOrig=0,totalHp=0,selCount=0;
- const selectedItems=[];
- const semSelCounts=D.map(()=>0);
+ const selectedItems=[],semSelCounts=D.map(()=>0);
  D.forEach((sem,sIdx)=>sem.forEach(course=>{
   const info=computeCourseTuition(sIdx,course);
   if(selSet.has(info.key)){
@@ -1540,28 +1571,23 @@ function renderTuition(){
   }
  }));
  totalHp=Math.round(totalHp*100)/100;
- $('tu-total').textContent=fmtVnd(totalAmt);
+ animateTuitionTotal(totalAmt);
  $('tu-count').textContent=`${selCount} môn`;
  $('tu-orig-cr').textContent=`${fmtNum(totalOrig)} TC`;
  $('tu-hp-cr').textContent=`${fmtNum(totalHp)} TCHP`;
  $('tu-rule-note').textContent=tuitionState.rule==='k20'
   ?'Quy tắc HaUI K20 / Kỹ sư K3: Lý thuyết ×1.0 · Thực hành/Thí nghiệm ×2.5 · Ngoại ngữ, Thực tập, Đồ án/KLTN ×1.5 · GDTC/QP-AN ×1.0. Bấm ✎ trên từng môn để chỉnh riêng.'
   :'Quy tắc HaUI K19 trở về trước: Đại cương LT×1.0/TH×2.0 · Chuyên ngành LT×1.1/TH×2.5 · Phòng máy LT×1.5/TH×2.5 · Ngoại ngữ & Đồ án ×1.5 · Thực tập ×1.1. Bấm ✎ để chỉnh riêng.';
- railEl.innerHTML=D.map((sem,idx)=>{
-  const active=idx===tuitionState.sem;
-  const cnt=semSelCounts[idx];
-  return`<button type="button" class="tu-sem-pill" data-tu-sem="${idx}" aria-pressed="${active}"><span>Kỳ ${idx+1}</span><span class="tu-pill-cnt">${cnt}/${sem.length}</span></button>`;
- }).join('');
- const curSem=D[tuitionState.sem]||[];
- listEl.innerHTML=curSem.map(course=>{
-  const info=computeCourseTuition(tuitionState.sem,course);
-  const checked=selSet.has(info.key);
-  const editing=tuitionState.editingKey===info.key;
-  const badgeCls=info.th>0?' is-th':(info.cat==='project'||info.cat==='intern'||info.cat==='lang'?' is-spec':'');
-  const badgeTxt=info.th>0?`${TU_CAT_LABELS[info.cat]} · TH ${fmtNum(info.th)} TC`:TU_CAT_LABELS[info.cat];
-  const catOpts=Object.entries(TU_CAT_LABELS).map(([k,lbl])=>`<option value="${k}"${info.cat===k?' selected':''}>${lbl}</option>`).join('');
-  return`<div class="tu-row${checked?' is-sel':''}" data-tu-key="${esc(info.key)}"><div class="tu-row-main" data-tu-toggle="${esc(info.key)}"><input type="checkbox" ${checked?'checked':''} aria-label="Chọn ${esc(course.n)}"><div class="tu-row-info"><div class="tu-row-name">${esc(course.n)}</div><div class="tu-row-meta"><span class="tu-cat-badge${badgeCls}">${badgeTxt}</span><span>${info.c} TC</span><span>·</span><span>${info.formula} = <b>${fmtNum(info.tchp)} TCHP</b></span></div></div><div class="tu-row-right"><div class="tu-row-money"><b>${fmtVnd(info.amount)}</b><span>${has(course)?'Đã có điểm':'Chưa học'}</span></div><button type="button" class="tu-edit-btn" data-tu-edit="${esc(info.key)}" aria-expanded="${editing}" title="Chỉnh loại môn & số TC thực hành">✎</button></div></div><div class="tu-editor"${editing?'':' hidden'}><label>Loại học phần<select data-tu-ov-cat="${esc(info.key)}">${catOpts}</select></label><label>TC thực hành<input type="number" min="0" max="${info.c}" step="0.5" value="${info.th}" data-tu-ov-th="${esc(info.key)}"></label></div></div>`;
- }).join('')||'<div class="cur-empty">Học kỳ này chưa có môn học nào.</div>';
+ const existingPills=railEl.querySelectorAll('[data-tu-sem]');
+ if(existingPills.length===D.length){
+  existingPills.forEach((pill,idx)=>{
+   pill.setAttribute('aria-pressed',String(idx===tuitionState.sem));
+   const cntEl=pill.querySelector('.tu-pill-cnt');
+   if(cntEl)cntEl.textContent=`${semSelCounts[idx]}/${D[idx].length}`;
+  });
+ }else{
+  railEl.innerHTML=D.map((sem,idx)=>`<button type="button" class="tu-sem-pill" data-tu-sem="${idx}" aria-pressed="${idx===tuitionState.sem}"><span>Kỳ ${idx+1}</span><span class="tu-pill-cnt">${semSelCounts[idx]}/${sem.length}</span></button>`).join('');
+ }
  if(cartEl){
   if(selectedItems.length){
    cartEl.hidden=false;
@@ -1570,6 +1596,24 @@ function renderTuition(){
    cartEl.hidden=true;cartEl.innerHTML='';
   }
  }
+}
+function renderTuition(animateRows=false){
+ const listEl=$('tu-list');
+ if(!listEl)return;
+ updateTuitionSummaryAndRail();
+ const selSet=new Set(tuitionState.selected);
+ const curSem=D[tuitionState.sem]||[];
+ const doAnim=animateRows||tuRenderedSem!==tuitionState.sem;
+ tuRenderedSem=tuitionState.sem;
+ listEl.innerHTML=curSem.map((course,idx)=>{
+  const info=computeCourseTuition(tuitionState.sem,course);
+  const checked=selSet.has(info.key);
+  const editing=tuitionState.editingKey===info.key;
+  const badgeCls=info.th>0?' is-th':(info.cat==='project'||info.cat==='intern'||info.cat==='lang'?' is-spec':'');
+  const badgeTxt=info.th>0?`${TU_CAT_LABELS[info.cat]} · TH ${fmtNum(info.th)} TC`:TU_CAT_LABELS[info.cat];
+  const catOpts=Object.entries(TU_CAT_LABELS).map(([k,lbl])=>`<option value="${k}"${info.cat===k?' selected':''}>${lbl}</option>`).join('');
+  return`<div class="tu-row${checked?' is-sel':''}${editing?' is-editing':''}${doAnim?' is-anim':''}" style="--i:${idx}" data-tu-key="${esc(info.key)}"><div class="tu-row-main" data-tu-toggle="${esc(info.key)}"><input type="checkbox" ${checked?'checked':''} aria-label="Chọn ${esc(course.n)}"><div class="tu-row-info"><div class="tu-row-name">${esc(course.n)}</div><div class="tu-row-meta"><span class="tu-cat-badge${badgeCls}">${badgeTxt}</span><span>${info.c} TC</span><span>·</span><span>${info.formula} = <b>${fmtNum(info.tchp)} TCHP</b></span></div></div><div class="tu-row-right"><div class="tu-row-money"><b>${fmtVnd(info.amount)}</b><span>${has(course)?'Đã có điểm':'Chưa học'}</span></div><button type="button" class="tu-edit-btn" data-tu-edit="${esc(info.key)}" aria-expanded="${editing}" title="Chỉnh loại môn & số TC thực hành">✎</button></div></div><div class="tu-editor-wrap"><div class="tu-editor-in"><div class="tu-editor"><label>Loại học phần<select data-tu-ov-cat="${esc(info.key)}">${catOpts}</select></label><label>TC thực hành<input type="number" min="0" max="${info.c}" step="0.5" value="${info.th}" data-tu-ov-th="${esc(info.key)}"></label></div></div></div></div>`;
+ }).join('')||'<div class="cur-empty">Học kỳ này chưa có môn học nào.</div>';
 }
 document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('click',()=>{
  tuitionState.rule=btn.dataset.tuRule==='k19'?'k19':'k20';
@@ -1600,7 +1644,8 @@ $('tu-sem-rail')?.addEventListener('click',e=>{
  const btn=e.target.closest('[data-tu-sem]');
  if(!btn)return;
  tuitionState.sem=Number(btn.dataset.tuSem)||0;
- saveUiState();renderTuition();
+ saveUiState();renderTuition(true);
+ btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 });
 $('tu-sel-sem')?.addEventListener('click',()=>{
  const set=new Set(tuitionState.selected);
@@ -1628,15 +1673,27 @@ $('tu-list')?.addEventListener('click',e=>{
  if(editBtn){
   const k=editBtn.dataset.tuEdit;
   tuitionState.editingKey=tuitionState.editingKey===k?'':k;
-  renderTuition();return;
+  $('tu-list').querySelectorAll('.tu-row').forEach(row=>{
+   const on=row.dataset.tuKey===tuitionState.editingKey;
+   row.classList.toggle('is-editing',on);
+   row.querySelector('[data-tu-edit]')?.setAttribute('aria-expanded',String(on));
+  });
+  return;
  }
  const rowMain=e.target.closest('[data-tu-toggle]');
  if(!rowMain)return;
  const k=rowMain.dataset.tuToggle;
  const set=new Set(tuitionState.selected);
- if(set.has(k))set.delete(k);else set.add(k);
+ const nowSel=!set.has(k);
+ if(nowSel)set.add(k);else set.delete(k);
  tuitionState.selected=Array.from(set);
- saveUiState();renderTuition();
+ const row=rowMain.closest('.tu-row');
+ if(row){
+  row.classList.toggle('is-sel',nowSel);
+  const cb=row.querySelector('input[type=checkbox]');
+  if(cb)cb.checked=nowSel;
+ }
+ saveUiState();updateTuitionSummaryAndRail();
 });
 $('tu-list')?.addEventListener('change',e=>{
  const catKey=e.target.dataset?.tuOvCat;

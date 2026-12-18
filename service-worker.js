@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gpa-simulator-v14';
+const CACHE_NAME = 'gpa-simulator-v15';
 const APP_SHELL = [
   './',
   './index.html',
