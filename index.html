@@ -609,8 +609,10 @@ function setupDropdown(selectId,label){
   if(options[active]){list.setAttribute('aria-activedescendant',options[active].id);options[active].scrollIntoView({block:'nearest'})}
  }
  function close(refocus){
+  const wasOpen=list.classList.contains('is-open');
   root.classList.remove('is-open','open-up');trigger.setAttribute('aria-expanded','false');list.classList.remove('is-open');
   if(openDropdown?.root===root)openDropdown=null;
+  if(wasOpen&&typeof popNavHash==='function')popNavHash('#select-'+selectId);
   if(refocus)setTimeout(()=>{if(!openDropdown)trigger.focus({preventScroll:true})},0);
  }
  function place(){
@@ -622,6 +624,7 @@ function setupDropdown(selectId,label){
   if(list.classList.contains('is-open'))return;
   active=select.selectedIndex;root.classList.add('is-open');list.classList.add('is-open');trigger.setAttribute('aria-expanded','true');mark();place();
   openDropdown={root,close,place};list.focus({preventScroll:true});
+  if(typeof pushNavHash==='function')pushNavHash('dropdown','#select-'+selectId);
  }
  function choose(i){
   const option=select.options[i];
@@ -947,7 +950,7 @@ document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.data
  else if(t.id=='tbl'){$('conv').hidden=!$('conv').hidden;saveUiState()}
  else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const a=document.querySelectorAll('input.name');a[a.length-1].select()}
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
- else if(t.id=='reset')$('reset-confirm').showModal()
+ else if(t.id=='reset')openAppDialog($('reset-confirm'))
 });
 const resetDialog=$('reset-confirm'),resetCancel=$('reset-cancel'),resetConfirm=$('reset-confirm-button'),resetStatus=$('reset-confirm-status');
 let resetBusy=false,resetTimers=[];
@@ -992,13 +995,13 @@ let installPrompt=null;
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 installButton.addEventListener('click',async()=>{
- if(!installPrompt){installDialog.showModal();return}
+ if(!installPrompt){openAppDialog(installDialog);return}
  const promptEvent=installPrompt;installPrompt=null;
  try{
   await promptEvent.prompt();
   const choice=await promptEvent.userChoice;
   if(choice.outcome==='accepted')installButton.hidden=true;
- }catch(e){console.error('Không thể mở lời nhắc cài đặt ứng dụng.',e);installDialog.showModal()}
+ }catch(e){console.error('Không thể mở lời nhắc cài đặt ứng dụng.',e);openAppDialog(installDialog)}
 });
 window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true});
 const syncConfirmDialog=$('sync-confirm');
@@ -1010,7 +1013,7 @@ $('sync-toggle').addEventListener('click',()=>{
 });
 $('sync-pull').addEventListener('click',()=>{
  if(sheetSyncing)return;
- if(hasLocalDraft())syncConfirmDialog.showModal();
+ if(hasLocalDraft())openAppDialog(syncConfirmDialog);
  else syncFromSheet({forceOverwrite:true});
 });
 $('sync-confirm-cancel').addEventListener('click',()=>syncConfirmDialog.close());
@@ -1121,6 +1124,31 @@ function triggerPanelEnter(el){
  void el.offsetWidth;
  el.classList.add('is-entering');
 }
+let ignorePopCount=0,closingFromPop=false;
+function pushNavHash(kind,hash){
+ try{
+  if(!history.state||!history.state.bigboss){
+   history.replaceState({bigboss:'home'},'',location.pathname+location.search+'#home');
+  }
+  if(location.hash!==hash){
+   history.pushState({bigboss:kind},'',location.pathname+location.search+hash);
+  }
+ }catch(e){}
+}
+function popNavHash(expectedHash){
+ if(closingFromPop)return;
+ try{
+  if(location.hash===expectedHash){
+   ignorePopCount++;
+   history.back();
+  }
+ }catch(e){}
+}
+function openAppDialog(dialog){
+ if(!dialog||dialog.open)return;
+ dialog.showModal();
+ pushNavHash('modal','#modal-'+dialog.id);
+}
 function setActiveTab(tab,persist=true,fromBack=false){
  const prev=activeTab;
  if(persist&&prev!==tab)savedScrollY[prev]=Math.max(0,Math.round(window.scrollY||0));
@@ -1137,6 +1165,10 @@ function setActiveTab(tab,persist=true,fromBack=false){
   triggerPanelEnter(isCur?curEl:calcEl);
   const targetY=savedScrollY[activeTab]||0;
   requestAnimationFrame(()=>window.scrollTo({top:targetY,behavior:'instant'}));
+  if(!fromBack){
+   if(isCur)pushNavHash('curriculum','#curriculum');
+   else popNavHash('#curriculum');
+  }
  }
  if(persist)saveUiState();
 }
@@ -1198,48 +1230,40 @@ $('cur-grid')?.addEventListener('click',e=>{
   saveUiState();
  }
 });
-let backGuardArmed=false,lastExitPrompt=0;
-function armBackGuard(){
- if(backGuardArmed)return;
- backGuardArmed=true;
- try{
-  if(!history.state||!history.state.bigboss){
-   history.replaceState({bigboss:'root'},'');
-   history.pushState({bigboss:'guard'},'');
-  }
- }catch(e){}
+function ensureInitialCurriculumHistory(){
+ if(activeTab==='curriculum'&&location.hash!=='#curriculum'&&!location.hash.startsWith('#modal-')&&!location.hash.startsWith('#select-')){
+  pushNavHash('curriculum','#curriculum');
+ }
 }
-['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,armBackGuard,{once:true,passive:true}));
+['click','touchend','keydown'].forEach(ev=>window.addEventListener(ev,ensureInitialCurriculumHistory,{once:true,capture:true,passive:true}));
+const accountDialog=$('account-dialog'),accountBtn=$('account-btn');
 function getOpenModal(){
  return [accountDialog,installDialog,syncConfirmDialog,resetDialog].find(d=>d&&d.open)||null;
 }
-function handleAppBack(isPopState){
- if(openDropdown){
-  openDropdown.close(false);
-  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
-  return true;
- }
- const modal=getOpenModal();
- if(modal){
-  if(modal===resetDialog)closeResetDialog();
-  else modal.close();
-  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
-  return true;
- }
- if(activeTab==='curriculum'){
-  setActiveTab('calc',true,true);
-  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
-  return true;
- }
- return false;
+[accountDialog,installDialog,syncConfirmDialog,resetDialog].forEach(d=>{
+ d?.addEventListener('close',()=>popNavHash('#modal-'+d.id));
+});
+function handleAppBack(fromPop){
+ const prevFlag=closingFromPop;
+ closingFromPop=fromPop;
+ try{
+  if(openDropdown){openDropdown.close(false);return true}
+  const modal=getOpenModal();
+  if(modal){
+   if(modal===resetDialog)closeResetDialog();
+   else modal.close();
+   return true;
+  }
+  if(activeTab==='curriculum'){
+   setActiveTab('calc',true,true);
+   return true;
+  }
+  return false;
+ }finally{closingFromPop=prevFlag}
 }
 window.addEventListener('popstate',()=>{
- if(handleAppBack(true))return;
- const now=Date.now();
- if(now-lastExitPrompt<2200)return;
- lastExitPrompt=now;
- showSaveToast('Bấm Back lần nữa để thoát');
- try{history.pushState({bigboss:'guard'},'')}catch(e){}
+ if(ignorePopCount>0){ignorePopCount--;return}
+ handleAppBack(true);
 });
 let swipeStart=null;
 window.addEventListener('touchstart',e=>{
@@ -1252,7 +1276,13 @@ window.addEventListener('touchend',e=>{
  if(!swipeStart||!e.changedTouches.length)return;
  const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=Math.abs(t.clientY-swipeStart.y),dt=Date.now()-swipeStart.at;
  swipeStart=null;
- if(dx>=64&&dy<55&&dt<600)handleAppBack(false);
+ if(dx>=64&&dy<55&&dt<600){
+  if(location.hash.startsWith('#modal-')||location.hash.startsWith('#select-')||location.hash==='#curriculum'){
+   history.back();
+  }else{
+   handleAppBack(false);
+  }
+ }
 },{passive:true});
 window.addEventListener('pagehide',()=>saveUiState());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveUiState()});
@@ -1261,11 +1291,10 @@ $('cur-grid')?.addEventListener('keydown',e=>{
  const head=e.target.closest('[data-toggle-sem]');
  if(head&&e.target===head){e.preventDefault();head.click()}
 });
-const accountDialog=$('account-dialog'),accountBtn=$('account-btn');
 accountBtn?.addEventListener('click',()=>{
  updateAccountSummary();
  accountBtn.setAttribute('aria-expanded','true');
- accountDialog.showModal();
+ openAppDialog(accountDialog);
 });
 $('account-close')?.addEventListener('click',()=>accountDialog.close());
 accountDialog?.addEventListener('close',()=>accountBtn?.setAttribute('aria-expanded','false'));
