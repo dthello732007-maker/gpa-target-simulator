@@ -46,8 +46,10 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .util-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .util-bar .bar{gap:7px}
 .util-bar button{padding:6px 11px;font-size:13px;font-weight:600}
-.account-dialog{width:min(400px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(10,18,34,.25)}
-.account-dialog::backdrop{background:rgba(10,18,34,.48);backdrop-filter:blur(4px)}
+.account-dialog{width:min(400px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);will-change:transform,opacity}
+.account-dialog[open]{animation:acc-pop .2s cubic-bezier(.22,1,.36,1) both}
+@keyframes acc-pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+.account-dialog::backdrop{background:rgba(10,18,34,.46)}
 .acc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .acc-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 6px 16px rgba(11,102,216,.18)}
 .acc-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
@@ -197,10 +199,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u436{position:fixed;inset:0;width:min(340px,calc(100vw - 24px));height:300px;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:transparent;color:var(--ux-ink);overflow:visible}
 .u436:not([open]){display:none}
 .u436[open]{display:grid;place-items:center}
-.u436::backdrop{background:rgba(10,18,34,.5);backdrop-filter:blur(3px)}
+.u436::backdrop{background:rgba(10,18,34,.48)}
 .u436,.u436 *,.u436 *::before,.u436 *::after{box-sizing:border-box}
 .u436-d{width:min(296px,calc(100vw - 40px));padding:22px 22px 20px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 28px 56px -24px var(--ux-shadow-strong),0 4px 12px -4px var(--ux-shadow);outline:none;transition:transform .55s cubic-bezier(.3,1.45,.5,1),opacity .3s var(--ux-ease)}
-.u436.is-gone .u436-d{transform:translateY(10px) scale(.92);opacity:0;transition:transform .32s cubic-bezier(.5,0,.75,0),opacity .26s var(--ux-ease)}
+.u436.is-gone .u436-d{transform:translateY(8px) scale(.94);opacity:0;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .18s ease}
 .u436.is-pre .u436-d{transform:translateY(14px) scale(.9);opacity:0;transition:none}
 .u436-ic{width:60px;height:60px;margin-bottom:16px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--ux-danger) 12%,transparent);color:var(--ux-danger)}
 .u436-ic svg{width:38px;height:38px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -320,15 +322,13 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .splash.is-peak .splash-gpa{color:var(--ux-mint);transform:scale(1.08)}
 .splash-sub{font-size:12.5px;font-weight:500;color:var(--mute)}
 .splash-word{position:relative;margin-top:14px;line-height:0}
-.splash-word svg{display:block;overflow:visible}
-.splash-word text{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;letter-spacing:-.02em}
-.splash-measure{visibility:hidden}
-.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,580ms) cubic-bezier(.33,1,.68,1) var(--delay,0ms) forwards}
-@keyframes splash-write{0%{stroke-dashoffset:var(--dash,420);fill-opacity:0;transform:translateY(5px)}62%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1;transform:translateY(0)}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0;transform:translateY(0)}}
+.splash-word svg{display:block;width:min(256px,72vw);height:auto;overflow:visible}
+.splash-stroke{fill:none;stroke:url(#splash-stroke-grad);stroke-width:6.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300);opacity:0;animation:splash-draw var(--dur,220ms) cubic-bezier(.42,0,.22,1) var(--delay,0ms) forwards}
+@keyframes splash-draw{0%{stroke-dashoffset:var(--len,300);opacity:1}100%{stroke-dashoffset:0;opacity:1}}
 </style>
 </head>
 <body class="has-splash">
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><div class="splash-ripple" id="splash-ripple" aria-hidden="true"></div><svg class="splash-ring" viewBox="0 0 116 116"><defs><linearGradient id="splash-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><div class="splash-ripple" id="splash-ripple" aria-hidden="true"></div><svg class="splash-ring" viewBox="0 0 116 116"><defs><linearGradient id="splash-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" viewBox="0 0 320 86" width="256" height="69" aria-hidden="true"><defs><linearGradient id="splash-stroke-grad" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="304" y2="0"><stop offset="0%" stop-color="var(--ink)"/><stop offset="55%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><path class="splash-stroke" d="M 20 64 L 20 18 L 40 18 C 54 18 54 39 38 40 L 20 40 L 42 40 C 58 40 58 64 40 64 L 20 64"/><path class="splash-stroke" d="M 72 36 L 72 64"/><path class="splash-stroke" d="M 72 22 L 72 23.5"/><path class="splash-stroke" d="M 118 42 C 118 33 108 35 100 35 C 90 35 88 43 88 50 C 88 59 94 64 102 64 C 110 64 118 59 118 49 L 118 36 L 118 68 C 118 78 106 81 94 78"/><path class="splash-stroke" d="M 140 64 L 140 18 L 160 18 C 174 18 174 39 158 40 L 140 40 L 162 40 C 178 40 178 64 160 64 L 140 64"/><path class="splash-stroke" d="M 204 35 C 193 35 188 42 188 50 C 188 58 193 64 204 64 C 215 64 220 58 220 50 C 220 42 215 35 204 35 Z"/><path class="splash-stroke" d="M 259 41 C 256 35 247 34 240 36 C 233 38 232 45 239 48 L 253 51 C 261 53 261 61 253 63 C 245 65 236 64 232 58"/><path class="splash-stroke" d="M 301 41 C 298 35 289 34 282 36 C 275 38 274 45 281 48 L 295 51 C 303 53 303 61 295 63 C 287 65 278 64 274 58"/></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
 <main>
 <header class="top-nav">
 <nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính"><span class="nav-indicator" aria-hidden="true"></span>
@@ -703,7 +703,7 @@ function calc(){
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
- updateSyncStatusUI();updateAccountSummary();renderCurriculum();
+ updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;
 }
 function parseSheetCsv(csv){
  const rows=[];let row=[],cell='',quoted=false;
@@ -933,9 +933,10 @@ function finishResetDialog(){
 function closeResetDialog(){
  if(resetBusy)return;
  resetBusy=true;lockResetDialog(true);resetDialog.classList.add('is-gone');
- resetLater(finishResetDialog,matchMedia('(prefers-reduced-motion: reduce)').matches?300:900);
+ resetLater(finishResetDialog,matchMedia('(prefers-reduced-motion: reduce)').matches?20:210);
 }
 resetCancel.addEventListener('click',closeResetDialog);
+resetDialog.addEventListener('click',e=>{if(e.target===resetDialog)closeResetDialog()});
 resetDialog.addEventListener('cancel',e=>{e.preventDefault();closeResetDialog()});
 resetDialog.addEventListener('keydown',e=>{
  if(e.key!=='Tab')return;
@@ -949,7 +950,7 @@ resetConfirm.addEventListener('click',()=>{
  resetLater(()=>{
   resetStatus.textContent='Đã khôi phục dữ liệu gốc.';
   resetDialog.classList.add('is-gone');
-  resetLater(finishResetDialog,matchMedia('(prefers-reduced-motion: reduce)').matches?300:900);
+  resetLater(finishResetDialog,matchMedia('(prefers-reduced-motion: reduce)').matches?20:220);
  },matchMedia('(prefers-reduced-motion: reduce)').matches?200:1350);
 });
 resetDialog.addEventListener('close',()=>{
@@ -1022,7 +1023,7 @@ function updateAccountSummary(){
    +`<div class="acc-stat"><span>Môn đã có điểm</span><b>${ov.doneCourses}/${ov.totalCourses} môn</b></div>`;
  }
 }
-const collapsedSems=new Set();
+const collapsedSems=new Set();let curriculumDirty=true;
 function updateCurToggleAllLabel(){
  const btn=$('cur-toggle-all');
  if(!btn)return;
@@ -1102,7 +1103,7 @@ function setActiveTab(tab,persist=true){
  $('nav-tabs')?.setAttribute('data-active',activeTab);
  $('nav-calc').setAttribute('aria-selected',String(!isCur));
  $('nav-curriculum').setAttribute('aria-selected',String(isCur));
- if(isCur)renderCurriculum(prev!==activeTab&&persist);
+ if(isCur&&(curriculumDirty||prev!==activeTab)){curriculumDirty=false;renderCurriculum(prev!==activeTab&&persist)}
  if(persist&&prev!==activeTab)triggerPanelEnter(isCur?curEl:calcEl);
  if(persist)saveUiState();
 }
@@ -1179,16 +1180,18 @@ accountDialog?.addEventListener('click',e=>{if(e.target===accountDialog)accountD
 accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListener('click',()=>{
  const act=btn.dataset.accAct;
  accountDialog.close();
- if(act==='calc'||act==='curriculum')setActiveTab(act,true);
- else if(act==='install')$('install-app')?.click();
- else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
- else if(act==='reset')$('reset')?.click();
+ requestAnimationFrame(()=>{
+  if(act==='calc'||act==='curriculum')setActiveTab(act,true);
+  else if(act==='install')$('install-app')?.click();
+  else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
+  else if(act==='reset')$('reset')?.click();
+ });
 }));
 syncCurFilterUI();
 setActiveTab(activeTab,false);
 
 function runIntroSplash(syncPromise){
- const splash=$('splash'),arc=$('splash-arc'),gpaEl=$('splash-gpa'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure');
+ const splash=$('splash'),arc=$('splash-arc'),gpaEl=$('splash-gpa'),wordSvg=$('splash-word-svg');
  if(!splash||!arc){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing');splash?.remove();return}
  let finished=false;
  const cleanup=()=>{
@@ -1198,41 +1201,31 @@ function runIntroSplash(syncPromise){
   splash.hidden=true;splash.remove();
  };
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden'){
-  releaseSplashDigits();splash.style.pointerEvents='none';splash.style.setProperty('--burst-ms','180ms');document.documentElement.style.setProperty('--burst-ms','180ms');
-  splash.classList.add('is-burst');document.body.classList.add('is-revealing');setTimeout(cleanup,200);return;
+  releaseSplashDigits();splash.style.pointerEvents='none';splash.style.setProperty('--burst-ms','160ms');document.documentElement.style.setProperty('--burst-ms','160ms');
+  splash.classList.add('is-burst');document.body.classList.add('is-revealing');setTimeout(cleanup,180);return;
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const baseSweepMs=seenInSession?640:1050,fastSplitMs=seenInSession?470:780,tailMs=baseSweepMs-fastSplitMs;
- const maxWaitMs=seenInSession?850:1350,compressMs=seenInSession?110:150,burstMs=seenInSession?380:500;
- const letterStaggerMs=seenInSession?46:78,letterWriteMs=seenInSession?360:580;
+ const baseSweepMs=seenInSession?600:920,fastSplitMs=seenInSession?440:680,tailMs=baseSweepMs-fastSplitMs;
+ const maxWaitMs=seenInSession?800:1150,compressMs=seenInSession?100:130,burstMs=seenInSession?340:450;
  splash.style.setProperty('--compress-ms',compressMs+'ms');
  splash.style.setProperty('--burst-ms',burstMs+'ms');
  document.documentElement.style.setProperty('--burst-ms',burstMs+'ms');
- if(wordSvg&&measureEl){
-  const label='BigBoss',ns='http://www.w3.org/2000/svg';
-  let totalW=210;
-  try{totalW=Math.max(120,measureEl.getComputedTextLength())}catch(e){}
-  const svgW=Math.ceil(totalW+12);
-  wordSvg.setAttribute('width',String(svgW));
-  wordSvg.setAttribute('viewBox',`0 0 ${svgW} 64`);
-  for(let idx=0;idx<label.length;idx++){
-   let x=4+idx*(totalW/label.length),chW=totalW/label.length;
-   try{
-    x=measureEl.getStartPositionOfChar(idx).x;
-    chW=measureEl.getExtentOfChar(idx).width||chW;
-   }catch(e){}
-   const t=document.createElementNS(ns,'text');
-   t.setAttribute('class','splash-letter');
-   t.setAttribute('x',x.toFixed(2));
-   t.setAttribute('y','48');
-   t.setAttribute('font-size','50');
-   t.style.setProperty('--dash',String(Math.round(Math.max(170,chW*9+140))));
-   t.style.setProperty('--delay',(idx*letterStaggerMs)+'ms');
-   t.style.setProperty('--write-ms',letterWriteMs+'ms');
-   t.textContent=label[idx];
-   wordSvg.appendChild(t);
-  }
+ if(wordSvg){
+  const strokes=Array.from(wordSvg.querySelectorAll('.splash-stroke'));
+  const lens=strokes.map(el=>{try{return Math.max(4,el.getTotalLength())}catch(e){return 120}});
+  const totalLen=lens.reduce((a,b)=>a+b,0)||1;
+  const drawTotalMs=Math.round(baseSweepMs*.94);
+  let acc=0;
+  strokes.forEach((el,i)=>{
+   const len=lens[i];
+   const dur=Math.max(45,Math.round((len/totalLen)*drawTotalMs*1.12));
+   const delay=Math.round((acc/totalLen)*drawTotalMs*.88);
+   el.style.setProperty('--len',len.toFixed(1));
+   el.style.setProperty('--dur',dur+'ms');
+   el.style.setProperty('--delay',delay+'ms');
+   acc+=len;
+  });
  }
  const CIRC=320.44,easeOut=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
  let syncDone=!autoSyncEnabled,finishStart=0,finishFrom=0.85;
