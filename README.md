@@ -1,1 +1,1 @@
-# gpa-simulator
+# BigBoss – GPA Target Simulator

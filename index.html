@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tính GPA mục tiêu</title>
+<title>BigBoss – Tính GPA mục tiêu</title>
 <meta name="theme-color" content="#0b66d8">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dog-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/dog-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#66728a;--line:#e4e8f0;--soft:#f1f4f9;--acc:#0b66d8;--warn:#d11f47;--on-acc:#fff;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
@@ -186,8 +186,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u435 .u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb 4.5s linear forwards}
 @keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
-/* Intro splash with circular GPA sweep + hero flight into .brand-icon */
-body.has-splash .brand-icon{opacity:0}
+/* Intro splash: GPA ring sweep + Threads-style handwritten "BigBoss" + hero flight into header */
+body.has-splash .brand-icon,body.has-splash .brand h1{opacity:0}
 .splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center}
 .splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(11,102,216,.13),transparent 52%),var(--bg);transition:opacity var(--fly-ms,420ms) cubic-bezier(.22,1,.36,1)}
 .splash.is-flying .splash-bg{opacity:0}
@@ -204,12 +204,19 @@ body.has-splash .brand-icon{opacity:0}
 .splash-sub{font-size:13px;font-weight:500;color:var(--mute)}
 .splash.is-hiding-ring .splash-ring{opacity:0;transform:rotate(-90deg) scale(.92)}
 .splash.is-hiding-ring .splash-meta{opacity:0;transform:translateY(6px)}
+.splash-word{position:relative;margin-top:14px;line-height:0;will-change:transform,opacity;transform-origin:0 50%}
+.splash-word svg{display:block;overflow:visible}
+.splash-word text{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;letter-spacing:-.02em}
+.splash-measure{visibility:hidden}
+.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,700ms) cubic-bezier(.45,.05,.25,1) var(--delay,0ms) forwards}
+@keyframes splash-write{0%{stroke-dashoffset:var(--dash,420);fill-opacity:0}68%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0}}
+.splash.is-flying .splash-word{transition:transform var(--fly-ms,420ms) cubic-bezier(.22,1.06,.36,1)}
 </style>
 </head>
 <body class="has-splash">
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><svg class="splash-ring" viewBox="0 0 116 116"><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><svg class="splash-ring" viewBox="0 0 116 116"><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
 <main>
-<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>GPA Simulator</h1><div class="mute" id="count"></div></div></div>
+<header><div class="brand"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><div><h1>BigBoss</h1><div class="mute" id="count"></div></div></div>
 <div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></header>
 <div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <div class="card" id="conv" hidden></div>
@@ -239,7 +246,7 @@ body.has-splash .brand-icon{opacity:0}
 <p class="mute" style="margin:0">Bỏ tích để không tính môn đó. Chọn điểm chữ sẽ điền điểm hệ 10 thấp nhất của mức đó. “Dễ, Vừa, Khó” dùng cho phần gợi ý.</p>
 </main>
 <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
-<h2 id="install-title">Cài GPA Simulator như ứng dụng</h2>
+<h2 id="install-title">Cài BigBoss như ứng dụng</h2>
 <p>Thao tác cài đặt tùy theo trình duyệt:</p>
 <ul>
 <li>iPhone/iPad: mở bằng Safari, chạm nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.</li>
@@ -300,6 +307,37 @@ try{
 }catch(e){}
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
+const UI_STATE_KEY='gpa-ui-v1';
+const isPageReload=(()=>{try{const n=performance.getEntriesByType('navigation')[0];return n?n.type==='reload':performance.navigation?.type===1}catch(e){return false}})();
+function saveUiState(){
+ try{
+  localStorage.setItem(UI_STATE_KEY,JSON.stringify({
+   ky:$('ky').value,
+   mode:$('mode').value,
+   plan:$('plan').value,
+   floor:$('floor').value,
+   target:String(lastValidTarget),
+   conv:!$('conv').hidden
+  }));
+ }catch(e){}
+}
+function restoreUiState(){
+ if(isPageReload){try{localStorage.removeItem(UI_STATE_KEY)}catch(e){}return}
+ try{
+  const ui=JSON.parse(localStorage.getItem(UI_STATE_KEY));
+  if(!ui||typeof ui!=='object')return;
+  ['ky','mode','plan','floor'].forEach(id=>{
+   const sel=$(id),val=ui[id];
+   if(sel&&val!==undefined&&Array.from(sel.options).some(o=>o.value===String(val)))sel.value=String(val);
+  });
+  if(ui.target!==undefined){
+   const num=Number(String(ui.target).replace(',','.'));
+   if(Number.isFinite(num)&&num>=0&&num<=4)$('target').value=String(num);
+  }
+  if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
+ }catch(e){}
+}
+restoreUiState();
 setupDropdown('ky','Học kỳ');setupDropdown('mode','Mục tiêu áp dụng cho');setupDropdown('plan','Cách gợi ý');setupDropdown('floor','Thấp nhất chấp nhận');
 const grade=d=>{let i=7;while(+d<MIN[i])i--;return i},has=x=>x.d!=='';
 const targetInput=$('target');
@@ -307,7 +345,7 @@ const targetNumber=()=>{const value=targetInput.value.trim().replace(',','.');re
 let lastValidTarget=targetNumber();
 function acceptTargetInput(){
  const value=targetNumber();
- if(Number.isFinite(value)&&value>=0&&value<=4){lastValidTarget=value;calc()}
+ if(Number.isFinite(value)&&value>=0&&value<=4){lastValidTarget=value;saveUiState();calc()}
  else targetInput.value=String(lastValidTarget);
 }
 targetInput.addEventListener('input',acceptTargetInput);
@@ -708,10 +746,10 @@ document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.da
  else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n]);calc()}
  else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
- else if(t.id=='ky')draw();else if(t.id==='target')return;else calc()});
+ else if(t.id=='ky'){saveUiState();draw()}else if(t.id==='target')return;else{if(t.id==='mode'||t.id==='plan'||t.id==='floor')saveUiState();calc()}});
 document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.dataset;
  if(q.del){userEditedInSession=true;removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
- else if(t.id=='tbl')$('conv').hidden=!$('conv').hidden;
+ else if(t.id=='tbl'){$('conv').hidden=!$('conv').hidden;saveUiState()}
  else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const a=document.querySelectorAll('input.name');a[a.length-1].select()}
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
  else if(t.id=='reset')$('reset-confirm').showModal()
@@ -786,7 +824,7 @@ $('rows').addEventListener('focusout',()=>{
 });
 $('save-toast-close').addEventListener('click',hideSaveToast);
 function runIntroSplash(syncPromise){
- const splash=$('splash'),arc=$('splash-arc'),hero=$('splash-hero'),gpaEl=$('splash-gpa'),brandIcon=document.querySelector('.brand-icon');
+ const splash=$('splash'),arc=$('splash-arc'),hero=$('splash-hero'),gpaEl=$('splash-gpa'),wordEl=$('splash-word'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure'),brandIcon=document.querySelector('.brand-icon'),brandTitle=document.querySelector('.brand h1');
  if(!splash||!arc||!hero||!brandIcon){releaseSplashDigits();document.body.classList.remove('has-splash');splash?.remove();return}
  let finished=false;
  const cleanup=()=>{
@@ -797,17 +835,43 @@ function runIntroSplash(syncPromise){
  };
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden'){
   releaseSplashDigits();splash.style.pointerEvents='none';splash.style.setProperty('--fly-ms','180ms');splash.classList.add('is-flying','is-hiding-ring');
-  document.body.classList.remove('has-splash');hero.style.opacity='0';setTimeout(cleanup,200);return;
+  document.body.classList.remove('has-splash');hero.style.opacity='0';if(wordEl)wordEl.style.opacity='0';setTimeout(cleanup,200);return;
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const baseSweepMs=seenInSession?450:650,fastSplitMs=seenInSession?340:500,tailMs=baseSweepMs-fastSplitMs;
- const maxWaitMs=seenInSession?650:900,holdMs=seenInSession?100:130,flyMs=seenInSession?300:420;
+ const baseSweepMs=seenInSession?700:1200,fastSplitMs=seenInSession?520:900,tailMs=baseSweepMs-fastSplitMs;
+ const maxWaitMs=seenInSession?950:1550,holdMs=seenInSession?160:260,flyMs=seenInSession?340:460;
+ const letterStaggerMs=seenInSession?55:95,letterWriteMs=seenInSession?420:680;
+ if(wordSvg&&measureEl){
+  const label='BigBoss',ns='http://www.w3.org/2000/svg';
+  let totalW=210;
+  try{totalW=Math.max(120,measureEl.getComputedTextLength())}catch(e){}
+  const svgW=Math.ceil(totalW+12);
+  wordSvg.setAttribute('width',String(svgW));
+  wordSvg.setAttribute('viewBox',`0 0 ${svgW} 64`);
+  for(let idx=0;idx<label.length;idx++){
+   let x=4+idx*(totalW/label.length),chW=totalW/label.length;
+   try{
+    x=measureEl.getStartPositionOfChar(idx).x;
+    chW=measureEl.getExtentOfChar(idx).width||chW;
+   }catch(e){}
+   const t=document.createElementNS(ns,'text');
+   t.setAttribute('class','splash-letter');
+   t.setAttribute('x',x.toFixed(2));
+   t.setAttribute('y','48');
+   t.setAttribute('font-size','50');
+   t.style.setProperty('--dash',String(Math.round(Math.max(170,chW*9+140))));
+   t.style.setProperty('--delay',(idx*letterStaggerMs)+'ms');
+   t.style.setProperty('--write-ms',letterWriteMs+'ms');
+   t.textContent=label[idx];
+   wordSvg.appendChild(t);
+  }
+ }
  const CIRC=320.44,easeOut=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
  let syncDone=!autoSyncEnabled,finishStart=0,finishFrom=0.85;
  Promise.resolve(syncPromise).finally(()=>{syncDone=true});
  const t0=performance.now();
- const failsafe=setTimeout(cleanup,maxWaitMs+holdMs+flyMs+600);
+ const failsafe=setTimeout(cleanup,maxWaitMs+holdMs+flyMs+800);
  function startFlight(){
   if(finished)return;
   splash.style.pointerEvents='none';
@@ -822,6 +886,16 @@ function runIntroSplash(syncPromise){
    hero.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
    hero.style.borderRadius=`${(targetBr/scale).toFixed(2)}px`;
    hero.style.boxShadow='0 5px 14px rgba(11,102,216,.18)';
+  }
+  if(wordEl&&brandTitle){
+   const wordRect=wordEl.getBoundingClientRect(),h1Rect=brandTitle.getBoundingClientRect();
+   if(wordRect.width>0&&h1Rect.width>0){
+    const h1Size=parseFloat(getComputedStyle(brandTitle).fontSize)||23;
+    const scale=h1Size/50;
+    const dx=h1Rect.left-wordRect.left-4*scale;
+    const dy=(h1Rect.top+h1Rect.height/2)-(wordRect.top+wordRect.height/2);
+    wordEl.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
+   }
   }
   splash.classList.add('is-flying');
   setTimeout(()=>{clearTimeout(failsafe);cleanup()},flyMs);

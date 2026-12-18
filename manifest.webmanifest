@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "GPA Simulator - Tính GPA",
-  "short_name": "Tính GPA",
+  "name": "BigBoss - Tính GPA mục tiêu",
+  "short_name": "BigBoss",
   "description": "Công cụ tính GPA theo học kỳ và tích lũy.",
   "lang": "vi",
   "display_override": ["standalone", "minimal-ui"],
