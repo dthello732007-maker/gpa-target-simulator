@@ -1182,7 +1182,7 @@ function tags(x,idx){
 }
 const cselectMenu=document.createElement('ul');
 cselectMenu.id='cselect-menu';cselectMenu.className='cselect-menu';cselectMenu.setAttribute('role','listbox');cselectMenu.tabIndex=-1;cselectMenu.hidden=true;
-let cselectActive=null,cselectOpenedAt=0;
+let cselectActive=null,cselectOpenedAt=0,cselectScrollY=0;
 function closeCustomSelectMenu(refocus=false){
  if(!cselectActive)return;
  const{btn}=cselectActive;
@@ -1237,6 +1237,7 @@ function openCustomSelectMenu(sel,btn){
  });
  cselectMenu.hidden=false;
  cselectOpenedAt=Date.now();
+ cselectScrollY=window.scrollY;
  btn.setAttribute('aria-expanded','true');
  const rect=btn.getBoundingClientRect();
  const minW=Math.max(rect.width,isGrade?84:128);
@@ -1286,7 +1287,7 @@ document.addEventListener('pointerdown',e=>{
  if(cselectActive&&!cselectMenu.contains(e.target)&&!cselectActive.btn.contains(e.target))closeCustomSelectMenu(false);
 });
 window.addEventListener('resize',()=>closeCustomSelectMenu(false));
-window.addEventListener('scroll',e=>{if(cselectActive&&e.target!==cselectMenu&&Date.now()-cselectOpenedAt>160)closeCustomSelectMenu(false)},true);
+window.addEventListener('scroll',e=>{if(cselectActive&&e.target!==cselectMenu&&!cselectMenu.contains(e.target)&&Date.now()-cselectOpenedAt>200&&Math.abs(window.scrollY-cselectScrollY)>24)closeCustomSelectMenu(false)},true);
 function enhanceCustomSelects(root=document){
  root.querySelectorAll('select[data-cselect]').forEach(sel=>{
   if(sel._cbtn&&sel._cbtn.isConnected){syncCustomSelect(sel);return}
@@ -1565,6 +1566,7 @@ async function syncFromSheet({forceOverwrite=false}={}){if(!canUseGoogleSheet())
  }finally{sheetSyncing=false;updateSyncStatusUI()}
 }
 document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.dataset;
+ if(t.closest('#view-tuition,#view-curriculum,dialog,#auth-screen'))return;
  if(q.j){userEditedInSession=true;c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
  else if(q.l){userEditedInSession=true;c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
  else if(q.on){c[q.on].off=!t.checked;draw()}
