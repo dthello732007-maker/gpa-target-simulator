@@ -250,9 +250,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
   .brand-icon{width:34px;height:34px}
   .account-avatar{width:34px;height:34px}
   button,select,input{padding:6px 8px;border-radius:8px}
-  .filters{grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
-  .dropdown-label{height:17px;margin-bottom:4px;font-size:12px;line-height:17px}
-  .dropdown-trigger{height:42px;padding:0 10px}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+  .dropdown-label{height:17px;margin-bottom:4px;font-size:11.5px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dropdown-trigger{height:42px;padding:0 9px;gap:6px}
   .dropdown-value{font-size:12px}
   .dropdown-option{min-height:34px;padding:6px 8px;font-size:12px}
   .kpis{gap:8px;margin:10px 0}
@@ -296,41 +296,39 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u435 .u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb 4.5s linear forwards}
 @keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 
-/* Intro splash: silky entrance + GPA ring sweep + Threads-style "BigBoss" stroke draw + seamless hero flight */
-body.has-splash .brand-icon,body.has-splash .brand-name{opacity:0}
-body.has-splash main{opacity:0;transform:translateY(8px)}
-body.has-splash.is-revealing main{opacity:1;transform:none;transition:opacity var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1)}
-body.has-splash.is-landing .brand-icon,body.has-splash.is-landing .brand-name{opacity:1}
-.splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center}
-.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(11,102,216,.13),transparent 54%),var(--bg);transition:opacity var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1);will-change:opacity}
-.splash.is-flying .splash-bg{opacity:0}
-.splash-center{position:relative;display:flex;flex-direction:column;align-items:center;animation:splash-in .38s cubic-bezier(.22,1,.36,1) both}
-@keyframes splash-in{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+/* Intro splash: Radial blur burst ("Tỏa sóng mờ & xuyên tâm") — 100% GPU transform + opacity */
+body.has-splash main{opacity:0;transform:scale(.98);transform-origin:50% 35%;will-change:transform,opacity}
+body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacity var(--burst-ms,500ms) cubic-bezier(.22,1,.36,1),transform var(--burst-ms,500ms) cubic-bezier(.22,1,.36,1)}
+.splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:hidden}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,rgba(11,102,216,.12),transparent 54%),var(--bg);transition:opacity var(--burst-ms,500ms) cubic-bezier(.22,1,.36,1);will-change:opacity}
+.splash.is-burst .splash-bg{opacity:0}
+.splash-center{position:relative;display:flex;flex-direction:column;align-items:center;animation:splash-in .32s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
+@keyframes splash-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.splash.is-compress .splash-center{animation:none;transform:scale(.96);transition:transform var(--compress-ms,150ms) cubic-bezier(.4,0,.2,1)}
+.splash.is-burst .splash-center{animation:none;transform:scale(1.15);opacity:0;transition:transform var(--burst-ms,500ms) cubic-bezier(.22,1,.36,1),opacity calc(var(--burst-ms,500ms) * .72) ease}
 .splash-stage{position:relative;width:116px;height:116px;display:grid;place-items:center}
-.splash-ring{position:absolute;inset:0;width:116px;height:116px;transform:rotate(-90deg);transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.splash-ripple{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ux-mint) 44%,var(--card)) 0%,color-mix(in srgb,var(--acc) 26%,transparent) 44%,transparent 72%);opacity:0;transform:scale(.85);pointer-events:none;will-change:transform,opacity}
+.splash.is-burst .splash-ripple{animation:splash-ripple-out var(--burst-ms,500ms) cubic-bezier(.22,1,.36,1) forwards}
+@keyframes splash-ripple-out{0%{opacity:.82;transform:scale(1)}45%{opacity:.52;transform:scale(8.5)}100%{opacity:0;transform:scale(14)}}
+.splash-ring{position:absolute;inset:0;width:116px;height:116px;transform:rotate(-90deg);will-change:transform,opacity}
 .splash-tr{fill:none;stroke:var(--line);stroke-width:4}
-.splash-arc{fill:none;stroke:url(#splash-ring-grad);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:320.44;stroke-dashoffset:320.44;transition:filter .26s ease}
-.splash.is-peak .splash-arc{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--ux-mint) 58%,transparent))}
-.splash-hero{position:relative;width:82px;height:82px;border:2.5px solid var(--card);border-radius:50%;object-fit:cover;box-shadow:0 12px 28px rgba(11,102,216,.22);will-change:transform,opacity;transform-origin:50% 50%}
-.splash.is-landing .splash-hero,.splash.is-landing .splash-word{opacity:0;transition:opacity .12s ease}
-.splash-meta{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .28s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
-.splash-gpa{font-size:15.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc);transition:color .22s ease,transform .28s cubic-bezier(.22,1,.36,1)}
+.splash-arc{fill:none;stroke:url(#splash-ring-grad);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:320.44;stroke-dashoffset:320.44;transition:filter .2s ease}
+.splash.is-peak .splash-arc{stroke:var(--ux-mint);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ux-mint) 62%,transparent))}
+.splash-hero{position:relative;width:82px;height:82px;border:2.5px solid var(--card);border-radius:50%;object-fit:cover;box-shadow:0 12px 28px rgba(11,102,216,.2)}
+.splash-meta{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px}
+.splash-gpa{font-size:15.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc);transition:color .18s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .splash.is-peak .splash-gpa{color:var(--ux-mint);transform:scale(1.08)}
 .splash-sub{font-size:12.5px;font-weight:500;color:var(--mute)}
-.splash.is-hiding-ring .splash-ring{opacity:0;transform:rotate(-90deg) scale(1.08)}
-.splash.is-hiding-ring .splash-meta{opacity:0;transform:translateY(8px)}
-.splash-word{position:relative;margin-top:14px;line-height:0;will-change:transform,opacity;transform-origin:0 50%}
+.splash-word{position:relative;margin-top:14px;line-height:0}
 .splash-word svg{display:block;overflow:visible}
 .splash-word text{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;letter-spacing:-.02em}
 .splash-measure{visibility:hidden}
-.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,680ms) cubic-bezier(.33,1,.68,1) var(--delay,0ms) forwards}
+.splash-letter{fill:var(--ink);fill-opacity:0;stroke:url(#splash-stroke-grad);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--dash,420);stroke-dashoffset:var(--dash,420);animation:splash-write var(--write-ms,580ms) cubic-bezier(.33,1,.68,1) var(--delay,0ms) forwards}
 @keyframes splash-write{0%{stroke-dashoffset:var(--dash,420);fill-opacity:0;transform:translateY(5px)}62%{stroke-dashoffset:0;fill-opacity:0;stroke-opacity:1;transform:translateY(0)}100%{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0;transform:translateY(0)}}
-.splash.is-flying .splash-word{transition:transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),opacity .12s ease}
-.splash.is-flying .splash-hero{transition:transform var(--fly-ms,480ms) cubic-bezier(.22,1,.36,1),opacity .12s ease}
 </style>
 </head>
 <body class="has-splash">
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><svg class="splash-ring" viewBox="0 0 116 116"><defs><linearGradient id="splash-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-center"><div class="splash-stage"><div class="splash-ripple" id="splash-ripple" aria-hidden="true"></div><svg class="splash-ring" viewBox="0 0 116 116"><defs><linearGradient id="splash-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><circle class="splash-tr" cx="58" cy="58" r="51"/><circle class="splash-arc" id="splash-arc" cx="58" cy="58" r="51"/></svg><img class="splash-hero" id="splash-hero" src="icons/dog-icon-180.png" alt=""></div><div class="splash-word" id="splash-word"><svg id="splash-word-svg" height="64" width="1"><defs><linearGradient id="splash-stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--acc)"/><stop offset="100%" stop-color="var(--ux-mint)"/></linearGradient></defs><text class="splash-measure" id="splash-measure" x="4" y="48" font-size="50">BigBoss</text></svg></div><div class="splash-meta"><b class="splash-gpa" id="splash-gpa">0.0</b><span class="splash-sub">Đang tải bảng điểm...</span></div></div></div>
 <main>
 <header class="top-nav">
 <nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính"><span class="nav-indicator" aria-hidden="true"></span>
@@ -1190,24 +1188,27 @@ syncCurFilterUI();
 setActiveTab(activeTab,false);
 
 function runIntroSplash(syncPromise){
- const splash=$('splash'),arc=$('splash-arc'),hero=$('splash-hero'),gpaEl=$('splash-gpa'),wordEl=$('splash-word'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure'),brandIcon=document.querySelector('.brand-icon'),brandTitle=document.querySelector('.brand-name');
- if(!splash||!arc||!hero||!brandIcon){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing','is-landing');splash?.remove();return}
+ const splash=$('splash'),arc=$('splash-arc'),gpaEl=$('splash-gpa'),wordSvg=$('splash-word-svg'),measureEl=$('splash-measure');
+ if(!splash||!arc){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing');splash?.remove();return}
  let finished=false;
  const cleanup=()=>{
   if(finished)return;
   finished=true;releaseSplashDigits();
-  document.body.classList.remove('has-splash','is-revealing','is-landing');
+  document.body.classList.remove('has-splash','is-revealing');
   splash.hidden=true;splash.remove();
  };
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.visibilityState==='hidden'){
-  releaseSplashDigits();splash.style.pointerEvents='none';splash.style.setProperty('--fly-ms','180ms');splash.classList.add('is-flying','is-hiding-ring');
-  document.body.classList.remove('has-splash');hero.style.opacity='0';if(wordEl)wordEl.style.opacity='0';setTimeout(cleanup,200);return;
+  releaseSplashDigits();splash.style.pointerEvents='none';splash.style.setProperty('--burst-ms','180ms');document.documentElement.style.setProperty('--burst-ms','180ms');
+  splash.classList.add('is-burst');document.body.classList.add('is-revealing');setTimeout(cleanup,200);return;
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const baseSweepMs=seenInSession?680:1180,fastSplitMs=seenInSession?500:880,tailMs=baseSweepMs-fastSplitMs;
- const maxWaitMs=seenInSession?920:1500,holdMs=seenInSession?170:250,flyMs=seenInSession?360:480;
- const letterStaggerMs=seenInSession?52:90,letterWriteMs=seenInSession?400:660;
+ const baseSweepMs=seenInSession?640:1050,fastSplitMs=seenInSession?470:780,tailMs=baseSweepMs-fastSplitMs;
+ const maxWaitMs=seenInSession?850:1350,compressMs=seenInSession?110:150,burstMs=seenInSession?380:500;
+ const letterStaggerMs=seenInSession?46:78,letterWriteMs=seenInSession?360:580;
+ splash.style.setProperty('--compress-ms',compressMs+'ms');
+ splash.style.setProperty('--burst-ms',burstMs+'ms');
+ document.documentElement.style.setProperty('--burst-ms',burstMs+'ms');
  if(wordSvg&&measureEl){
   const label='BigBoss',ns='http://www.w3.org/2000/svg';
   let totalW=210;
@@ -1237,45 +1238,23 @@ function runIntroSplash(syncPromise){
  let syncDone=!autoSyncEnabled,finishStart=0,finishFrom=0.85;
  Promise.resolve(syncPromise).finally(()=>{syncDone=true});
  const t0=performance.now();
- const failsafe=setTimeout(cleanup,maxWaitMs+holdMs+flyMs+800);
- function startFlight(){
+ const failsafe=setTimeout(cleanup,maxWaitMs+compressMs+burstMs+700);
+ function startBurst(){
   if(finished)return;
   splash.style.pointerEvents='none';
-  splash.style.setProperty('--fly-ms',flyMs+'ms');
-  document.documentElement.style.setProperty('--fly-ms',flyMs+'ms');
-  const heroRect=hero.getBoundingClientRect(),targetRect=brandIcon.getBoundingClientRect();
-  const wordRect=wordEl?wordEl.getBoundingClientRect():null,h1Rect=brandTitle?brandTitle.getBoundingClientRect():null;
   requestAnimationFrame(()=>{
    if(finished)return;
-   if(heroRect.width>0&&targetRect.width>0){
-    const dx=(targetRect.left+targetRect.width/2)-(heroRect.left+heroRect.width/2);
-    const dy=(targetRect.top+targetRect.height/2)-(heroRect.top+heroRect.height/2);
-    const scale=targetRect.width/heroRect.width;
-    hero.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
-   }
-   if(wordEl&&wordRect&&h1Rect&&wordRect.width>0&&h1Rect.width>0){
-    const h1Size=parseFloat(getComputedStyle(brandTitle).fontSize)||15;
-    const scale=h1Size/50;
-    const dx=h1Rect.left-wordRect.left-4*scale;
-    const dy=(h1Rect.top+h1Rect.height/2)-(wordRect.top+wordRect.height/2);
-    wordEl.style.transform=`translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${scale.toFixed(4)})`;
-   }
-   splash.classList.add('is-flying');
+   splash.classList.remove('is-compress');
+   splash.classList.add('is-burst');
    document.body.classList.add('is-revealing');
-   setTimeout(()=>{
-    if(finished)return;
-    document.body.classList.add('is-landing');
-    splash.classList.add('is-landing');
-   },Math.max(80,flyMs-120));
-   setTimeout(()=>{clearTimeout(failsafe);cleanup()},flyMs+30);
+   setTimeout(()=>{clearTimeout(failsafe);cleanup()},burstMs+30);
   });
  }
  function onPeakReached(){
   arc.style.strokeDashoffset='0';gpaEl.textContent='4.0';
-  splash.classList.add('is-peak');
+  splash.classList.add('is-peak','is-compress');
   releaseSplashDigits();
-  setTimeout(()=>splash.classList.add('is-hiding-ring'),Math.round(holdMs*.36));
-  setTimeout(startFlight,holdMs);
+  setTimeout(startBurst,compressMs);
  }
  function frame(now){
   if(finished)return;
