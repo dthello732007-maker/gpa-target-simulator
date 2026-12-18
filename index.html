@@ -704,7 +704,7 @@ const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wd
 let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
 let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
 const AUTH_SESSION_KEY='gpa-auth-session',AUTH_USERS_KEY='gpa-users-v1',OWNER_USER='bigboss';
-const SUPABASE_CONFIG={url:'',anonKey:''};
+const SUPABASE_CONFIG={url:'https://tleflryeesxditsxsrvv.supabase.co',anonKey:'sb_publishable_JuSuzOntpu0wES9K7-omxg_QKygOXZL'};
 function getCloudCfg(){
  const c=window.__SUPABASE_CONFIG__||SUPABASE_CONFIG;
  const url=String(c?.url||'').trim().replace(/\/+$/,'');
