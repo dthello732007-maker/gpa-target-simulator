@@ -220,6 +220,27 @@ label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
 .nm{display:flex;gap:6px;align-items:center;min-width:0}.row .name{flex:1;min-width:0;border:0;background:none;padding:2px 0;text-overflow:ellipsis}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .tag.e{color:var(--tag-e)}.tag.s{color:var(--tag-s)}
+.tag-btn{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);cursor:pointer;font-weight:700;transition:border-color .16s ease,background-color .16s ease,transform .12s ease}
+.tag-btn:hover{border-color:var(--acc);box-shadow:none;transform:none}
+.tag-btn:active{transform:scale(.94)}
+.add-dialog{width:min(440px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.28)}
+.add-dialog[open]{animation:acc-pop .2s cubic-bezier(.22,1,.36,1) both}
+.add-dialog::backdrop{background:rgba(10,18,34,.5)}
+.add-dialog h2{margin:0 0 12px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.add-form{display:flex;flex-direction:column;gap:10px}
+.add-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.add-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.add-field label{font-size:12px;font-weight:700;color:var(--mute)}
+.add-field input,.add-field select{width:100%;height:39px;padding:0 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink)}
+.add-field input:focus,.add-field select:focus{background:var(--card);border-color:var(--acc)}
+.add-tag-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.add-tag-opt{height:33px;padding:0 6px;border-radius:9px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.add-tag-opt[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.add-tag-opt:hover{color:var(--ink);box-shadow:none;transform:none}
+.add-err{min-height:16px;font-size:12px;font-weight:600;color:var(--warn)}
+.add-btns{display:flex;gap:8px;margin-top:4px}
+.add-btns button{flex:1;height:41px;border-radius:11px;font-size:13.5px;font-weight:700}
+.add-btn-ok{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .off{opacity:.45}.row .x{padding:2px;border:0;color:var(--mute)}
 .g7{color:var(--grade-a)!important}.g6,.g5{color:var(--acc)!important}.g4,.g3{color:var(--grade-c)!important}.g2,.g1,.g0{color:var(--warn)!important}
 .p{text-align:center;font-weight:700}
@@ -661,6 +682,41 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </div>
 <button type="button" class="acc-close" id="account-close">Đóng</button>
 </dialog>
+<dialog class="add-dialog" id="add-course-dialog" aria-labelledby="add-course-title">
+<h2 id="add-course-title">Thêm môn học mới</h2>
+<form class="add-form" id="add-course-form" novalidate>
+<div class="add-field"><label for="add-name">Tên môn học</label><input id="add-name" type="text" maxlength="90" placeholder="Ví dụ: Lập trình Web…" required></div>
+<div class="add-row-2">
+<div class="add-field"><label for="add-sem">Học kỳ</label><select id="add-sem"></select></div>
+<div class="add-field"><label for="add-cat">Nhóm học phần</label><select id="add-cat">
+<option value="foundation">Cơ sở ngành</option>
+<option value="major">Chuyên ngành</option>
+<option value="general">Đại cương (LLCT / Toán / Lý)</option>
+<option value="lab">Phòng máy (LT×1.5)</option>
+<option value="project">Đồ án / Dự án / KLTN</option>
+<option value="intern">Thực tập</option>
+<option value="lang">Ngoại ngữ</option>
+<option value="pe">GDTC / QP-AN</option>
+</select></div>
+</div>
+<div class="add-row-2">
+<div class="add-field"><label for="add-cr">Số tín chỉ</label><input id="add-cr" type="number" min="1" max="15" step="1" value="3" required></div>
+<div class="add-field"><label for="add-th">TC thực hành</label><input id="add-th" type="number" min="0" max="15" step="1" value="0"></div>
+</div>
+<div class="add-field"><label>Nhãn môn học</label><div class="add-tag-seg" id="add-tag-seg" role="group" aria-label="Chọn nhãn môn học">
+<button type="button" class="add-tag-opt" data-add-tag="Bắt buộc" aria-pressed="true">Bắt buộc</button>
+<button type="button" class="add-tag-opt" data-add-tag="Tự chọn" aria-pressed="false">Tự chọn</button>
+<button type="button" class="add-tag-opt" data-add-tag="Kỳ xuân" aria-pressed="false">Kỳ xuân</button>
+<button type="button" class="add-tag-opt" data-add-tag="Kỳ hè" aria-pressed="false">Kỳ hè</button>
+</div></div>
+<div class="add-row-2">
+<div class="add-field"><label for="add-diff">Độ khó (gợi ý GPA)</label><select id="add-diff"><option value="0">Dễ</option><option value="1" selected>Vừa</option><option value="2">Khó</option></select></div>
+<div class="add-field"><label for="add-score">Điểm hệ 10 (tùy chọn)</label><input id="add-score" type="number" min="0" max="10" step="0.1" placeholder="Chưa có điểm"></div>
+</div>
+<div class="add-err" id="add-course-err" role="alert"></div>
+<div class="add-btns"><button type="button" id="add-course-cancel">Hủy</button><button type="submit" class="add-btn-ok">Thêm môn học</button></div>
+</form>
+</dialog>
 <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
 <h2 id="install-title">Cài BigBoss như ứng dụng</h2>
 <p>Thao tác cài đặt tùy theo trình duyệt:</p>
@@ -758,7 +814,7 @@ function saveRegisteredUsers(list){
 }
 let currentSession=loadStoredSession();
 function canUseGoogleSheet(){return currentSession?.role==='owner'}
-function isCloudSession(){return !!(currentSession?.role==='user'&&currentSession?.cloud?.userId&&getCloudCfg())}
+function isCloudSession(){return !!((currentSession?.role==='user'||currentSession?.role==='owner')&&currentSession?.cloud?.userId&&getCloudCfg())}
 function getStorageScope(){
  if(!currentSession)return null;
  if(currentSession.role==='owner')return{store:localStorage,dataKey:'gpa-v2',uiKey:'gpa-ui-v1',allowSheet:true};
@@ -1059,7 +1115,8 @@ function setupDropdown(selectId,label){
 }
 function formatTagInfo(raw){
  const clean=String(raw||'').replace(/\s+/g,' ').trim(),norm=normalizeName(clean);
- if(!norm||norm==='bat buoc')return null;
+ if(!norm)return null;
+ if(norm==='bat buoc')return['Bắt buộc',''];
  if(/(?:^|\s)(?:k[ỳì]\s*)?xuân(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?xuan$/.test(norm))return['Kỳ xuân','s'];
  if(/(?:^|\s)(?:k[ỳì]\s*)?hè(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?he$/.test(norm))return['Kỳ hè','s'];
  if(/(?:^|\s)(?:k[ỳì]\s*)?thu(?:\s|$)/i.test(clean)||/^(?:k[yi]\s*)?thu$/.test(norm))return['Kỳ thu','s'];
@@ -1080,14 +1137,15 @@ function getCourseTag(x){
  }
  return tag;
 }
-function tags(x){
+function tags(x,idx){
  const tag=getCourseTag(x);
+ if(idx!==undefined)return `<button type="button" class="tag tag-btn${tag[1]?' '+tag[1]:''}" data-tag-idx="${idx}" title="Bấm để đổi nhãn (Bắt buộc / Kỳ xuân / Kỳ hè / Tự chọn)" aria-label="Nhãn ${esc(tag[0])}, bấm để đổi">${esc(tag[0])}</button>`;
  return `<span class="tag${tag[1]?' '+tag[1]:''}">${esc(tag[0])}</span>`;
 }
 function draw(){
  const _curRows=D[$('ky').value]||[];$('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+(_curRows.length?_curRows.map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
 <input type="checkbox" data-on="${j}" ${x.off?'':'checked'} aria-label="Tính môn này">
-<div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x)}</div>
+<div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x,j)}</div>
 <input type="number" min="1" value="${x.c}" data-c="${j}" ${z} aria-label="Tín chỉ">
 <input type="number" min="0" max="10" step="0.1" value="${x.d}" data-j="${j}" ${z} aria-label="Điểm hệ 10">
 <select data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
@@ -1233,17 +1291,19 @@ function takeCourseMatch(list,used,name){
  }
  return null;
 }
-function withCourseMeta(base,prev){
+function withCourseMeta(base,prev,keepUserTag=true){
  if(!prev)return{...base,k:'1'};
  const merged={...base,k:prev.k??'1'};
  if(prev.off)merged.off=true;
+ if(prev.cat)merged.cat=prev.cat;
+ if(keepUserTag&&prev.tUser&&prev.t){merged.t=prev.t;merged.tUser=1}
  return merged;
 }
 function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
  if(forceOverwrite){
   const next=imported.map((semester,i)=>{
    const usedCur=new Set();
-   return semester.map(course=>withCourseMeta(course,takeCourseMatch(D[i]||[],usedCur,course.n)));
+   return semester.map(course=>withCourseMeta(course,takeCourseMatch(D[i]||[],usedCur,course.n),false));
   });
   return{next,reason:'forced'};
  }
@@ -1326,6 +1386,7 @@ async function syncFromSheet({forceOverwrite=false}={}){if(!canUseGoogleSheet())
     if(forceOverwrite){removed=null;$('undo').hidden=true;userEditedInSession=false}
     suppressSaveToast=true;
     try{draw()}finally{suppressSaveToast=false}
+    if(typeof scheduleCloudSave==='function')scheduleCloudSave();
     if(forceOverwrite)showSaveToast('Đã lấy lại dữ liệu từ Sheet');
     else if(reason==='sheet-updated')showSaveToast('Đã cập nhật dữ liệu mới từ Sheet');
    }else if(forceOverwrite){
@@ -1343,16 +1404,75 @@ document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.da
  if(q.j){userEditedInSession=true;c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
  else if(q.l){userEditedInSession=true;c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
  else if(q.on){c[q.on].off=!t.checked;draw()}
- else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n]);calc()}
+ else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n],+q.n);calc()}
  else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
  else if(t.id=='ky'){saveUiState();draw();const r=$('rows');if(r){r.classList.remove('is-swap');void r.offsetWidth;r.classList.add('is-swap')}}else if(t.id==='target')return;else{if(t.id==='mode'||t.id==='plan'||t.id==='floor')saveUiState();calc()}});
+const TAG_CYCLE=['Bắt buộc','Kỳ xuân','Kỳ hè','Tự chọn'];
 document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.dataset;
  if(q.del){userEditedInSession=true;removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
+ else if(q.tagIdx!==undefined){
+  const idx=+q.tagIdx,course=D[i]?.[idx];
+  if(course){
+   userEditedInSession=true;
+   const curLabel=getCourseTag(course)[0];
+   const curPos=TAG_CYCLE.indexOf(curLabel);
+   course.t=TAG_CYCLE[(curPos+1)%TAG_CYCLE.length];
+   course.tUser=1;
+   t.outerHTML=tags(course,idx);
+   calc();
+  }
+ }
  else if(t.id=='tbl'){$('conv').hidden=!$('conv').hidden;saveUiState()}
- else if(t.id=='add'){userEditedInSession=true;D[i].push({n:'Môn mới',c:3,d:'',k:'1'});draw();const rows=document.querySelectorAll('#rows .row:not(.h)');const lastRow=rows[rows.length-1];if(lastRow)lastRow.classList.add('is-new');const a=document.querySelectorAll('input.name');a[a.length-1]?.select()}
+ else if(t.id=='add'){openAddCourseDialog()}
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
  else if(t.id=='reset')openAppDialog($('reset-confirm'))
+});
+const addDialog=$('add-course-dialog'),addForm=$('add-course-form'),addSemSel=$('add-sem'),addErr=$('add-course-err');
+let addSelectedTag='Bắt buộc';
+if(addSemSel)D.forEach((_,idx)=>addSemSel.add(new Option('Kỳ '+(idx+1),idx)));
+function setAddTagChoice(tag){
+ addSelectedTag=tag;
+ document.querySelectorAll('[data-add-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.addTag===tag)));
+}
+document.querySelectorAll('[data-add-tag]').forEach(b=>b.addEventListener('click',()=>setAddTagChoice(b.dataset.addTag)));
+function openAddCourseDialog(){
+ if(!addDialog||!addForm)return;
+ addForm.reset();
+ if(addSemSel)addSemSel.value=$('ky').value;
+ $('add-cr').value='3';$('add-th').value='0';$('add-cat').value='foundation';$('add-diff').value='1';$('add-score').value='';
+ setAddTagChoice('Bắt buộc');
+ if(addErr)addErr.textContent='';
+ openAppDialog(addDialog);
+ setTimeout(()=>$('add-name')?.focus(),40);
+}
+$('add-course-cancel')?.addEventListener('click',()=>addDialog?.close());
+addDialog?.addEventListener('click',e=>{if(e.target===addDialog)addDialog.close()});
+addForm?.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=($('add-name').value||'').trim();
+ if(!name){if(addErr)addErr.textContent='Vui lòng nhập tên môn học.';$('add-name')?.focus();return}
+ const semIdx=Math.min(D.length-1,Math.max(0,+$('add-sem').value||0));
+ const c=Math.min(15,Math.max(1,Math.round(+$('add-cr').value)||3));
+ const th=Math.min(c,Math.max(0,Math.round(+$('add-th').value)||0));
+ const cat=$('add-cat').value||'foundation';
+ const k=$('add-diff').value||'1';
+ const rawScore=($('add-score').value||'').trim().replace(',','.');
+ let d='';
+ if(rawScore!==''){
+  const num=Number(rawScore);
+  if(!Number.isFinite(num)||num<0||num>10){if(addErr)addErr.textContent='Điểm hệ 10 phải từ 0 đến 10.';$('add-score')?.focus();return}
+  d=String(Math.round(num*10)/10);
+ }
+ userEditedInSession=true;
+ D[semIdx].push({n:name,c,th,d,k,t:addSelectedTag,cat});
+ addDialog.close();
+ if(+$('ky').value!==semIdx){$('ky').value=String(semIdx);syncAllDropdownLabels();saveUiState()}
+ draw();
+ const rows=document.querySelectorAll('#rows .row:not(.h)');
+ const lastRow=rows[rows.length-1];
+ if(lastRow){lastRow.classList.add('is-new');lastRow.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ showSaveToast(`Đã thêm "${name}" vào Kỳ ${semIdx+1}`);
 });
 const resetDialog=$('reset-confirm'),resetCancel=$('reset-cancel'),resetConfirm=$('reset-confirm-button'),resetStatus=$('reset-confirm-status');
 let resetBusy=false,resetTimers=[];
@@ -1729,6 +1849,7 @@ const DEFAULT_PRACTICE_NAMES=new Set([
 ]);
 const TU_CAT_LABELS={
  general:'Đại cương',
+ foundation:'Cơ sở ngành',
  major:'Chuyên ngành',
  lab:'Phòng máy (LT×1.5)',
  lang:'Ngoại ngữ',
@@ -1749,7 +1870,7 @@ function detectTuitionCat(name){
  return'major';
 }
 function getCoursePracticeCr(course){
- if(Number.isFinite(+course?.th)&&+course.th>0)return Math.min(+course.c||0,+course.th);
+ if(course?.th!==undefined&&course?.th!==''&&Number.isFinite(+course.th)&&+course.th>=0)return Math.min(+course.c||0,+course.th);
  const norm=normalizeName(String(course?.n||'').trim());
  return DEFAULT_PRACTICE_NAMES.has(norm)?Math.min(+course.c||0,1):0;
 }
@@ -1757,7 +1878,7 @@ function computeCourseTuition(semIdx,course){
  const key=tuitionCourseKey(semIdx,course);
  const ov=tuitionState.overrides[key]||{};
  const c=Math.max(0,+course.c||0);
- const autoCat=detectTuitionCat(course.n);
+ const autoCat=(course?.cat&&TU_CAT_LABELS[course.cat])?course.cat:detectTuitionCat(course.n);
  const cat=ov.cat&&TU_CAT_LABELS[ov.cat]?ov.cat:autoCat;
  const autoTh=getCoursePracticeCr(course);
  const th=ov.th!==undefined&&Number.isFinite(+ov.th)?Math.min(c,Math.max(0,+ov.th)):autoTh;
@@ -2006,7 +2127,13 @@ applyTheme(getSavedTheme(),false);
 function updateCloudBadgeUI(){
  const rb=$('acc-role-badge');
  if(!rb||!currentSession)return;
- if(currentSession.role==='owner'){rb.textContent='Tài khoản chính · Đồng bộ Sheet';return}
+ if(currentSession.role==='owner'){
+  if(isCloudSession()){
+   const map={syncing:'Tài khoản chính · Đang đồng bộ…',ok:'Tài khoản chính · Đám mây & Sheet',offline:'Tài khoản chính · Ngoại tuyến',err:'Tài khoản chính · Sheet (lỗi cloud)'};
+   rb.textContent=map[cloudSyncState]||'Tài khoản chính · Đám mây & Sheet';
+  }else rb.textContent='Tài khoản chính · Đồng bộ Sheet';
+  return;
+ }
  if(currentSession.role==='guest'){rb.textContent='Chế độ Khách · Tạm thời';return}
  if(isCloudSession()){
   const map={syncing:'Đang đồng bộ đám mây…',ok:'Tài khoản đám mây · Đã đồng bộ',offline:'Đám mây · Đang ngoại tuyến',err:'Đám mây · Lỗi đồng bộ'};
@@ -2038,6 +2165,27 @@ async function cloudAuthReq(path,body,token){
  let data={};try{data=await res.json()}catch(e){}
  if(!res.ok)throw new Error(mapCloudAuthErr(data.msg||data.error_description||data.message||`HTTP ${res.status}`));
  return data;
+}
+async function connectOwnerCloud(pw){
+ if(!getCloudCfg())return null;
+ const email=usernameToEmail(OWNER_USER);
+ try{
+  let data;
+  try{
+   data=await cloudAuthReq('token?grant_type=password',{email,password:pw});
+  }catch(e){
+   data=await cloudAuthReq('signup',{email,password:pw,data:{username:OWNER_USER,display_name:'BigBoss'}});
+  }
+  if(data?.access_token&&data?.user?.id){
+   return{
+    userId:data.user.id,
+    accessToken:data.access_token,
+    refreshToken:data.refresh_token,
+    expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000
+   };
+  }
+ }catch(err){console.error('Không thể kết nối đám mây cho BigBoss (vẫn dùng cục bộ & Sheet).',err)}
+ return null;
 }
 async function ensureCloudToken(){
  if(!isCloudSession())return null;
@@ -2123,6 +2271,7 @@ async function pullCloudWorkspace({silent=true,isInitial=false}={}){
    const scope=getStorageScope();
    if(Array.isArray(row.courses_json)&&row.courses_json.length===D.length){
     D.splice(0,D.length,...row.courses_json);
+    hadSavedLocal=true;
     if(scope)try{scope.store.setItem(scope.dataKey,JSON.stringify(D))}catch(e){}
    }
    if(row.ui_state_json&&typeof row.ui_state_json==='object'){
@@ -2276,8 +2425,11 @@ function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}
    authEl.hidden=true;authEl.classList.remove('is-leaving','is-entering');
    document.body.classList.remove('is-auth');
    triggerPanelEnter($('view-calc'));
-   if(canUseGoogleSheet())syncFromSheet();
-   else if(pushCloud&&isCloudSession())pushCloudWorkspace();
+   if(canUseGoogleSheet()){
+    if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true}).finally(()=>syncFromSheet());
+    else if(pushCloud&&isCloudSession())pushCloudWorkspace().finally(()=>syncFromSheet());
+    else syncFromSheet();
+   }else if(pushCloud&&isCloudSession())pushCloudWorkspace();
    else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true});
   },220);
  }else{
@@ -2333,7 +2485,12 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
  if(!u||!pw){showAuthErr('auth-login-err','Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');return}
  if(u===OWNER_USER){
   if(hashPass(pw)===OWNER_HASH){
-   enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss'},true);
+   let cloud=null;
+   if(getCloudCfg()){
+    setAuthBusy('auth-login-btn',true,'Đang đồng bộ BigBoss…','Đăng nhập');
+    try{cloud=await connectOwnerCloud(pw)}finally{setAuthBusy('auth-login-btn',false,'Đang đồng bộ BigBoss…','Đăng nhập')}
+   }
+   enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss',...(cloud?{cloud}:{})},true,{pullCloud:!!cloud});
    return;
   }
   showAuthErr('auth-login-err','Sai mật khẩu cho tài khoản bigboss.');return;
@@ -2471,7 +2628,9 @@ if(currentSession){
  draw();
  if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));
  toastReady=true;
- const initialSyncPromise=canUseGoogleSheet()?syncFromSheet():(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
+ const initialSyncPromise=canUseGoogleSheet()
+  ?(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}).finally(()=>syncFromSheet()):syncFromSheet())
+  :(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
  runIntroSplash(initialSyncPromise);
 }else{
  showAuthScreen(false);
