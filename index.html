@@ -125,77 +125,111 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sem-tc{font-size:12px;color:var(--mute);white-space:nowrap}
 .sem-score{font-size:12px;font-weight:700;padding:2px 8px;border-radius:7px;background:var(--soft);white-space:nowrap}
 .cur-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px}
-.tu-hero{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:0 8px 24px rgba(11,102,216,.07);margin-bottom:12px}
-.tu-hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.tu-hero-label{display:block;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
-.tu-total{font-size:clamp(26px,6.2vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--acc);font-variant-numeric:tabular-nums}
-.tu-rule-seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--soft);border:1px solid var(--line);gap:3px}
-.tu-rule-btn{height:30px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
+.tu-hero{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:0 8px 24px rgba(11,102,216,.07);margin-bottom:10px}
+.tu-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tu-hero-label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:1px}
+.tu-total{font-size:clamp(26px,6.4vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.12;color:var(--acc);font-variant-numeric:tabular-nums}
+.tu-stat-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.tu-stat-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 75%,var(--soft));border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tu-stat-pill span{font-weight:600;color:var(--mute)}
+.tu-bar{display:flex;height:7px;border-radius:999px;background:var(--soft);overflow:hidden;gap:2px;margin-bottom:10px}
+.tu-bar[hidden]{display:none}
+.tu-bar-seg{height:100%;border-radius:999px;transition:width .3s cubic-bezier(.22,1,.36,1)}
+.tu-bar-lt{background:var(--acc)}
+.tu-bar-th{background:var(--tag-s)}
+.tu-bar-sp{background:var(--tag-e)}
+.tu-cfg-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.tu-cfg-sum{font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tu-cfg-toggle{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:9px;font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.tu-cfg-toggle[aria-expanded=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
+.tu-cfg-toggle svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s ease}
+.tu-cfg-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.tu-cfg-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+.tu-hero.is-cfg-open .tu-cfg-wrap{grid-template-rows:1fr;opacity:1}
+.tu-cfg-in{overflow:hidden}
+.tu-config{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:10px;padding-top:11px;margin-top:9px;border-top:1px dashed var(--line)}
+.tu-rule-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line);gap:3px}
+.tu-rule-btn{height:28px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;transition:background-color .18s ease,color .18s ease}
 .tu-rule-btn[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:0 2px 6px rgba(20,32,58,.08)}
 .tu-rule-btn:hover{color:var(--ink);box-shadow:none}
-.tu-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tu-kpi{padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--card) 82%,var(--soft));border:1px solid var(--line)}
-.tu-kpi span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
-.tu-kpi b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.tu-config{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
 .tu-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.tu-field label{font-size:12px;font-weight:700;color:var(--mute)}
+.tu-field label{font-size:11.5px;font-weight:700;color:var(--mute)}
 .tu-input-row{display:flex;align-items:center;gap:6px}
-.tu-input-row input{flex:1;min-width:0;height:38px;padding:0 11px;border-radius:10px;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
-.tu-unit{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tu-input-row input{flex:1;min-width:0;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.tu-unit{font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
 .tu-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.tu-preset{height:27px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
+.tu-preset{height:26px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
 .tu-preset:active{transform:scale(.93)}
 .tu-preset[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc);box-shadow:0 2px 8px -3px color-mix(in srgb,var(--acc) 45%,transparent)}
-.tu-sem-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.tu-sem-rail{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .tu-sem-rail::-webkit-scrollbar{display:none}
-.tu-sem-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:35px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);border:1px solid var(--line);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.tu-sem-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);border:1px solid var(--line);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
 .tu-sem-pill:active{transform:scale(.94)}
 .tu-sem-pill[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--acc) 55%,transparent)}
 .tu-sem-pill .tu-pill-cnt{font-size:11px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease}
 .tu-sem-pill[aria-pressed=true] .tu-pill-cnt{background:rgba(255,255,255,.22);color:var(--on-acc)}
-.tu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
-.tu-act-btn{height:33px;padding:0 11px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--ink);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease}
+.tu-actions{display:flex;align-items:center;gap:6px;margin-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.tu-actions::-webkit-scrollbar{display:none}
+.tu-act-btn{flex:none;height:31px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--card);color:var(--ink);transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .14s ease}
 .tu-act-btn:active{transform:scale(.94)}
 .tu-act-btn.primary{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--ux-accent-soft)}
 .tu-act-btn.danger{color:var(--warn)}
-.tu-list-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);margin-bottom:12px}
+.tu-act-btn[hidden]{display:none!important}
+.tu-list-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);margin-bottom:10px}
 .tu-row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .2s ease}
 .tu-row.is-anim{animation:sem-in .26s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*22ms) both}
 .tu-row:last-child{border-bottom:0}
-.tu-row.is-sel{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.tu-row.is-sel{background:color-mix(in srgb,var(--acc) 6%,transparent)}
 .tu-row-main{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .14s ease}
 .tu-row-main:hover{background:color-mix(in srgb,var(--acc) 3.5%,transparent)}
 .tu-row-main:active{transform:scale(.99)}
 .tu-row-main input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--acc);cursor:pointer;margin:0;transition:transform .18s var(--ux-spring)}
 .tu-row.is-sel .tu-row-main input[type=checkbox]{transform:scale(1.06)}
 .tu-row-info{flex:1;min-width:0}
-.tu-row-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word}
+.tu-row-name{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.3;word-break:break-word}
 .tu-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tu-cat-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.tu-cat-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--soft);color:var(--mute);border:1px solid var(--line)}
 .tu-cat-badge.is-th{color:var(--tag-s);border-color:color-mix(in srgb,var(--tag-s) 36%,var(--line));background:color-mix(in srgb,var(--tag-s) 11%,var(--card))}
 .tu-cat-badge.is-spec{color:var(--tag-e);border-color:color-mix(in srgb,var(--tag-e) 36%,var(--line));background:color-mix(in srgb,var(--tag-e) 11%,var(--card))}
 .tu-row-right{flex:none;display:flex;align-items:center;gap:7px;text-align:right;font-variant-numeric:tabular-nums}
-.tu-row-money{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
-.tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink);transition:color .2s ease}
+.tu-row-money b{font-size:13.5px;font-weight:800;color:var(--ink);transition:color .2s ease;white-space:nowrap}
 .tu-row.is-sel .tu-row-money b{color:var(--acc)}
-.tu-row-money span{font-size:11px;color:var(--mute)}
-.tu-edit-btn{flex:none;width:29px;height:29px;padding:0;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:13px;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s ease}
+.tu-edit-btn{flex:none;width:28px;height:28px;padding:0;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:12.5px;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s ease}
 .tu-edit-btn:active{transform:scale(.9)}
 .tu-edit-btn[aria-expanded=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc)}
 .tu-editor-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1),opacity .2s ease}
 .tu-row.is-editing .tu-editor-wrap{grid-template-rows:1fr;opacity:1}
 .tu-editor-in{overflow:hidden}
-.tu-editor{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;padding:8px 12px 11px 40px;background:var(--soft);border-top:1px dashed var(--line)}
+.tu-editor{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;padding:8px 12px 11px 40px;background:var(--soft);border-top:1px dashed var(--line)}
 .tu-editor label{font-size:11.5px;font-weight:600;color:var(--mute);gap:3px}
-.tu-editor select,.tu-editor input{height:32px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600}
-.tu-cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;animation:panel-enter .22s cubic-bezier(.22,1,.36,1) both}
-.tu-cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px;font-weight:800}
-.tu-cart-list{display:flex;flex-wrap:wrap;gap:6px}
-.tu-cart-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink);max-width:100%}
+.tu-editor input{height:32px;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600}
+.tu-editor-formula{grid-column:1/-1;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.tu-cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;animation:panel-enter .22s cubic-bezier(.22,1,.36,1) both}
+.tu-cart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12.5px;font-weight:800}
+.tu-cart-list{display:flex;flex-wrap:wrap;gap:5px}
+.tu-cart-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink);max-width:100%}
 .tu-cart-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tu-cart-chip button{padding:0 2px;border:0;background:transparent;color:var(--mute);font-size:13px;line-height:1;box-shadow:none}
-.tu-note{font-size:12px;color:var(--mute);line-height:1.5;margin:0}
+.tu-cart-chip button{padding:0 2px;border:0;background:transparent;color:var(--mute);font-size:12.5px;line-height:1;box-shadow:none}
+.tu-rule-details{border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 12px;font-size:12px;color:var(--mute)}
+.tu-rule-details summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.tu-rule-details summary::-webkit-details-marker{display:none}
+.tu-rule-details p{margin:7px 0 0;line-height:1.5;color:var(--mute)}
+.cselect-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-width:0;height:39px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:700;text-align:left;transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.cselect-btn:hover,.cselect-btn[aria-expanded=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft);transform:none}
+.cselect-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.cselect-val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cselect-car{flex:none;width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s var(--ux-ease)}
+.cselect-btn[aria-expanded=true] .cselect-car{transform:rotate(180deg)}
+.cselect-btn.is-compact{height:30px;padding:0 6px 0 8px;border-radius:7px;background:var(--card);font-size:13px}
+.cselect-btn.is-tu{height:32px;padding:0 8px;border-radius:8px;background:var(--card);font-size:12.5px}
+.cselect-menu{position:fixed;z-index:6000;max-height:min(244px,calc(100vh - 24px));overflow-y:auto;overscroll-behavior:contain;margin:0;padding:5px;list-style:none;border:1px solid var(--ux-line);border-radius:13px;background:var(--ux-surface);box-shadow:0 18px 44px -16px var(--ux-shadow-strong),0 0 0 1px var(--ux-glass-line);outline:none;animation:cselect-in .16s var(--ux-spring) both}
+.cselect-menu[hidden]{display:none!important}
+@keyframes cselect-in{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+.cselect-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ux-ink)}
+.cselect-opt:hover,.cselect-opt.is-active{background:var(--ux-surface-2)}
+.cselect-opt[aria-selected=true]{font-weight:800;color:var(--acc)}
+.cselect-chk{flex:none;width:15px;height:15px;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.cselect-opt[aria-selected=true] .cselect-chk{opacity:1}
 .mute{color:var(--mute);font-size:13px}.bad{color:var(--warn)}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button{cursor:pointer}.on{color:var(--acc);font-weight:700;border-color:var(--acc)}#reset{color:var(--warn);background:linear-gradient(135deg,var(--card),rgba(209,31,71,.045))}
@@ -223,7 +257,7 @@ label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
 .tag-btn{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);cursor:pointer;font-weight:700;transition:border-color .16s ease,background-color .16s ease,transform .12s ease}
 .tag-btn:hover{border-color:var(--acc);box-shadow:none;transform:none}
 .tag-btn:active{transform:scale(.94)}
-.add-dialog{width:min(440px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.28)}
+.add-dialog{width:min(440px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.28);overflow:visible}
 .add-dialog[open]{animation:acc-pop .2s cubic-bezier(.22,1,.36,1) both}
 .add-dialog::backdrop{background:rgba(10,18,34,.5)}
 .add-dialog h2{margin:0 0 12px;font-size:18px;font-weight:800;letter-spacing:-.02em}
@@ -624,47 +658,51 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="cur-grid" id="cur-grid"></div>
 </section>
 <section id="view-tuition" class="tab-panel" role="tabpanel" aria-labelledby="nav-tuition" hidden>
-<div class="tu-hero">
+<div class="tu-hero" id="tu-hero">
 <div class="tu-hero-top">
-<div><span class="tu-hero-label">Học phí dự kiến (HP = N_TCHP × H_LHP × ĐG)</span><div class="tu-total" id="tu-total">0 đ</div></div>
+<div><span class="tu-hero-label">Học phí dự kiến</span><div class="tu-total" id="tu-total">0 đ</div></div>
 <div class="tu-rule-seg" role="group" aria-label="Quy tắc tính tín chỉ học phí theo khóa">
-<button type="button" class="tu-rule-btn" data-tu-rule="k20" aria-pressed="true">K20 trở đi</button>
-<button type="button" class="tu-rule-btn" data-tu-rule="k19" aria-pressed="false">K19 trở về trước</button>
+<button type="button" class="tu-rule-btn" data-tu-rule="k20" aria-pressed="true">K20+</button>
+<button type="button" class="tu-rule-btn" data-tu-rule="k19" aria-pressed="false">≤ K19</button>
 </div>
 </div>
-<div class="tu-kpis">
-<div class="tu-kpi"><span>Môn đã chọn</span><b id="tu-count">0 môn</b></div>
-<div class="tu-kpi"><span>Tổng TC gốc</span><b id="tu-orig-cr">0 TC</b></div>
-<div class="tu-kpi"><span>Tổng TC học phí</span><b id="tu-hp-cr">0 TCHP</b></div>
+<div class="tu-stat-pills">
+<span class="tu-stat-pill"><b id="tu-count">0 môn</b></span>
+<span class="tu-stat-pill"><b id="tu-orig-cr">0 TC</b></span>
+<span class="tu-stat-pill"><b id="tu-hp-cr">0 TCHP</b></span>
 </div>
+<div class="tu-bar" id="tu-bar" hidden aria-hidden="true"><span class="tu-bar-seg tu-bar-lt" id="tu-bar-lt"></span><span class="tu-bar-seg tu-bar-th" id="tu-bar-th"></span><span class="tu-bar-seg tu-bar-sp" id="tu-bar-sp"></span></div>
+<div class="tu-cfg-bar">
+<span class="tu-cfg-sum" id="tu-cfg-sum">770.000 đ/TCHP · K20+ · H=1</span>
+<button type="button" class="tu-cfg-toggle" id="tu-cfg-toggle" aria-expanded="false"><span>Tùy chỉnh</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg></button>
 </div>
-<div class="tu-config">
+<div class="tu-cfg-wrap"><div class="tu-cfg-in"><div class="tu-config">
 <div class="tu-field">
-<label for="tu-price">Đơn giá / 1 tín chỉ học phí (nhập lại khi đổi theo năm)</label>
-<div class="tu-input-row"><input id="tu-price" type="text" inputmode="numeric" autocomplete="off" value="770.000"><span class="tu-unit">đ / TCHP</span></div>
+<label for="tu-price">Đơn giá (đ/TCHP)</label>
+<div class="tu-input-row"><input id="tu-price" type="text" inputmode="numeric" autocomplete="off" value="770.000"><span class="tu-unit">đ</span></div>
 <div class="tu-presets" aria-label="Mức thu theo lộ trình +10% mỗi năm từ 770k">
-<button type="button" class="tu-preset" data-tu-preset="770000">770k (Năm 1)</button>
-<button type="button" class="tu-preset" data-tu-preset="847000">847k (Năm 2)</button>
-<button type="button" class="tu-preset" data-tu-preset="931700">931,7k (Năm 3)</button>
-<button type="button" class="tu-preset" data-tu-preset="1024870">1.025k (Năm 4)</button>
+<button type="button" class="tu-preset" data-tu-preset="770000">770k</button>
+<button type="button" class="tu-preset" data-tu-preset="847000">847k</button>
+<button type="button" class="tu-preset" data-tu-preset="931700">932k</button>
+<button type="button" class="tu-preset" data-tu-preset="1024870">1.025k</button>
 <button type="button" class="tu-preset" id="tu-plus-10" title="Tăng thêm 10% từ đơn giá hiện tại">+10%</button>
 </div>
 </div>
 <div class="tu-field">
-<label for="tu-hlhp">Hệ số lớp (H_LHP)</label>
+<label for="tu-hlhp">Hệ số lớp</label>
 <div class="tu-input-row"><input id="tu-hlhp" type="number" step="0.1" min="0.5" max="3" value="1.0"></div>
 </div>
+</div></div></div>
 </div>
 <div class="tu-sem-rail" id="tu-sem-rail" role="group" aria-label="Chọn học kỳ để thêm môn tính học phí"></div>
 <div class="tu-actions">
 <button type="button" class="tu-act-btn primary" id="tu-sel-sem">Chọn cả kỳ</button>
-<button type="button" class="tu-act-btn" id="tu-unsel-sem">Bỏ chọn kỳ</button>
-<button type="button" class="tu-act-btn" id="tu-sel-todo">Chỉ môn chưa học</button>
-<button type="button" class="tu-act-btn danger" id="tu-clear-all">Xóa hết</button>
+<button type="button" class="tu-act-btn" id="tu-sel-todo">Chưa học</button>
+<button type="button" class="tu-act-btn danger" id="tu-clear-all" hidden>Xóa hết</button>
 </div>
 <div class="tu-list-card" id="tu-list"></div>
 <div class="tu-cart" id="tu-cart" hidden></div>
-<p class="tu-note" id="tu-rule-note"></p>
+<details class="tu-rule-details"><summary><span>Quy tắc tính học phí HaUI</span><span>▾</span></summary><p id="tu-rule-note"></p></details>
 </section>
 </main>
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
@@ -687,8 +725,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <form class="add-form" id="add-course-form" novalidate>
 <div class="add-field"><label for="add-name">Tên môn học</label><input id="add-name" type="text" maxlength="90" placeholder="Ví dụ: Lập trình Web…" required></div>
 <div class="add-row-2">
-<div class="add-field"><label for="add-sem">Học kỳ</label><select id="add-sem"></select></div>
-<div class="add-field"><label for="add-cat">Nhóm học phần</label><select id="add-cat">
+<div class="add-field"><label for="add-sem">Học kỳ</label><select class="dropdown-native" data-cselect="dialog" id="add-sem"></select></div>
+<div class="add-field"><label for="add-cat">Nhóm học phần</label><select class="dropdown-native" data-cselect="dialog" id="add-cat">
 <option value="foundation">Cơ sở ngành</option>
 <option value="major">Chuyên ngành</option>
 <option value="general">Đại cương (LLCT / Toán / Lý)</option>
@@ -710,7 +748,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="add-tag-opt" data-add-tag="Kỳ hè" aria-pressed="false">Kỳ hè</button>
 </div></div>
 <div class="add-row-2">
-<div class="add-field"><label for="add-diff">Độ khó (gợi ý GPA)</label><select id="add-diff"><option value="0">Dễ</option><option value="1" selected>Vừa</option><option value="2">Khó</option></select></div>
+<div class="add-field"><label for="add-diff">Độ khó (gợi ý GPA)</label><select class="dropdown-native" data-cselect="dialog" id="add-diff"><option value="0">Dễ</option><option value="1" selected>Vừa</option><option value="2">Khó</option></select></div>
 <div class="add-field"><label for="add-score">Điểm hệ 10 (tùy chọn)</label><input id="add-score" type="number" min="0" max="10" step="0.1" placeholder="Chưa có điểm"></div>
 </div>
 <div class="add-err" id="add-course-err" role="alert"></div>
@@ -1142,16 +1180,142 @@ function tags(x,idx){
  if(idx!==undefined)return `<button type="button" class="tag tag-btn${tag[1]?' '+tag[1]:''}" data-tag-idx="${idx}" title="Bấm để đổi nhãn (Bắt buộc / Kỳ xuân / Kỳ hè / Tự chọn)" aria-label="Nhãn ${esc(tag[0])}, bấm để đổi">${esc(tag[0])}</button>`;
  return `<span class="tag${tag[1]?' '+tag[1]:''}">${esc(tag[0])}</span>`;
 }
+const cselectMenu=document.createElement('ul');
+cselectMenu.id='cselect-menu';cselectMenu.className='cselect-menu';cselectMenu.setAttribute('role','listbox');cselectMenu.tabIndex=-1;cselectMenu.hidden=true;
+let cselectActive=null,cselectOpenedAt=0;
+function closeCustomSelectMenu(refocus=false){
+ if(!cselectActive)return;
+ const{btn}=cselectActive;
+ cselectActive=null;
+ cselectMenu.hidden=true;
+ cselectMenu.innerHTML='';
+ if(btn){btn.setAttribute('aria-expanded','false');if(refocus)btn.focus({preventScroll:true})}
+}
+function syncCustomSelect(sel){
+ const btn=sel?._cbtn;
+ if(!btn)return;
+ const opt=sel.options[sel.selectedIndex];
+ const valEl=btn.querySelector('.cselect-val');
+ if(valEl)valEl.textContent=opt?opt.textContent:'';
+ btn.disabled=!!sel.disabled;
+ if(sel.dataset.l!==undefined){
+  const gCls=sel.value===''?'':'g'+sel.value;
+  btn.className='cselect-btn is-compact'+(gCls?' '+gCls:'');
+ }
+}
+function openCustomSelectMenu(sel,btn){
+ if(sel.disabled)return;
+ if(cselectActive&&cselectActive.sel===sel){closeCustomSelectMenu(true);return}
+ if(openDropdown)openDropdown.close(false);
+ closeCustomSelectMenu(false);
+ const hostDlg=btn.closest('dialog[open]');
+ const mount=hostDlg||document.body;
+ if(cselectMenu.parentNode!==mount)mount.appendChild(cselectMenu);
+ const isGrade=sel.dataset.l!==undefined;
+ let activeIdx=Math.max(0,sel.selectedIndex);
+ cselectMenu.innerHTML='';
+ Array.from(sel.options).forEach((opt,idx)=>{
+  const li=document.createElement('li');
+  const gCls=isGrade&&opt.value!==''?(' g'+opt.value):'';
+  li.className='cselect-opt'+(idx===activeIdx?' is-active':'')+gCls;
+  li.setAttribute('role','option');
+  li.setAttribute('aria-selected',String(idx===sel.selectedIndex));
+  li.innerHTML=`<span>${esc(opt.textContent)}</span><svg class="cselect-chk" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9.5l3.5 3.5L14 6"/></svg>`;
+  li.addEventListener('pointerenter',()=>{
+   activeIdx=idx;
+   cselectMenu.querySelectorAll('.cselect-opt').forEach((n,k)=>n.classList.toggle('is-active',k===idx));
+  });
+  li.addEventListener('click',ev=>{
+   ev.stopPropagation();
+   sel.value=opt.value;
+   syncCustomSelect(sel);
+   closeCustomSelectMenu(true);
+   sel.dispatchEvent(new Event('input',{bubbles:true}));
+   sel.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  cselectMenu.appendChild(li);
+ });
+ cselectMenu.hidden=false;
+ cselectOpenedAt=Date.now();
+ btn.setAttribute('aria-expanded','true');
+ const rect=btn.getBoundingClientRect();
+ const minW=Math.max(rect.width,isGrade?84:128);
+ const w=Math.min(window.innerWidth-16,minW);
+ const absLeft=Math.min(window.innerWidth-w-8,Math.max(8,rect.left));
+ const mh=Math.min(244,cselectMenu.scrollHeight||180);
+ const below=window.innerHeight-rect.bottom,above=rect.top;
+ const absTop=(below<mh+12&&above>below)?Math.max(8,rect.top-mh-6):Math.min(window.innerHeight-mh-8,rect.bottom+6);
+ if(hostDlg){
+  const dr=hostDlg.getBoundingClientRect();
+  cselectMenu.style.position='absolute';
+  cselectMenu.style.width=w+'px';
+  cselectMenu.style.left=(absLeft-dr.left)+'px';
+  cselectMenu.style.top=(absTop-dr.top)+'px';
+ }else{
+  cselectMenu.style.position='fixed';
+  cselectMenu.style.width=w+'px';
+  cselectMenu.style.left=absLeft+'px';
+  cselectMenu.style.top=absTop+'px';
+ }
+ cselectActive={sel,btn,getActive:()=>activeIdx,setActive:v=>{
+  activeIdx=v;
+  const items=cselectMenu.querySelectorAll('.cselect-opt');
+  items.forEach((n,k)=>n.classList.toggle('is-active',k===activeIdx));
+  const cur=items[activeIdx];
+  if(cur){
+   const top=cur.offsetTop,bot=top+cur.offsetHeight;
+   if(top<cselectMenu.scrollTop)cselectMenu.scrollTop=top;
+   else if(bot>cselectMenu.scrollTop+cselectMenu.clientHeight)cselectMenu.scrollTop=bot-cselectMenu.clientHeight;
+  }
+ }};
+ cselectMenu.focus({preventScroll:true});
+ const actEl=cselectMenu.querySelector('.cselect-opt.is-active');
+ if(actEl)cselectMenu.scrollTop=Math.max(0,actEl.offsetTop-60);
+}
+cselectMenu.addEventListener('keydown',e=>{
+ if(!cselectActive)return;
+ const items=cselectMenu.querySelectorAll('.cselect-opt');
+ if(!items.length)return;
+ if(e.key==='ArrowDown'){e.preventDefault();cselectActive.setActive(Math.min(items.length-1,cselectActive.getActive()+1))}
+ else if(e.key==='ArrowUp'){e.preventDefault();cselectActive.setActive(Math.max(0,cselectActive.getActive()-1))}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();items[cselectActive.getActive()]?.click()}
+ else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCustomSelectMenu(true)}
+ else if(e.key==='Tab')closeCustomSelectMenu(false);
+});
+document.addEventListener('pointerdown',e=>{
+ if(cselectActive&&!cselectMenu.contains(e.target)&&!cselectActive.btn.contains(e.target))closeCustomSelectMenu(false);
+});
+window.addEventListener('resize',()=>closeCustomSelectMenu(false));
+window.addEventListener('scroll',e=>{if(cselectActive&&e.target!==cselectMenu&&Date.now()-cselectOpenedAt>160)closeCustomSelectMenu(false)},true);
+function enhanceCustomSelects(root=document){
+ root.querySelectorAll('select[data-cselect]').forEach(sel=>{
+  if(sel._cbtn&&sel._cbtn.isConnected){syncCustomSelect(sel);return}
+  const mode=sel.dataset.cselect;
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='cselect-btn'+(mode==='compact'?' is-compact':(mode==='tu'?' is-tu':''));
+  btn.setAttribute('aria-haspopup','listbox');
+  btn.setAttribute('aria-expanded','false');
+  if(sel.getAttribute('aria-label'))btn.setAttribute('aria-label',sel.getAttribute('aria-label'));
+  btn.innerHTML='<span class="cselect-val"></span><svg class="cselect-car" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg>';
+  btn.addEventListener('click',ev=>{ev.stopPropagation();openCustomSelectMenu(sel,btn)});
+  btn.addEventListener('keydown',ev=>{if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();openCustomSelectMenu(sel,btn)}});
+  sel.insertAdjacentElement('afterend',btn);
+  sel._cbtn=btn;
+  syncCustomSelect(sel);
+ });
+}
 function draw(){
  const _curRows=D[$('ky').value]||[];$('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+(_curRows.length?_curRows.map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
 <input type="checkbox" data-on="${j}" ${x.off?'':'checked'} aria-label="Tính môn này">
 <div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x,j)}</div>
 <input type="number" min="1" value="${x.c}" data-c="${j}" ${z} aria-label="Tín chỉ">
 <input type="number" min="0" max="10" step="0.1" value="${x.d}" data-j="${j}" ${z} aria-label="Điểm hệ 10">
-<select data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
+<select class="dropdown-native" data-cselect="compact" data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
 <span class="p" id="p${j}"></span>
-<select data-k="${j}" aria-label="Độ khó">${['Dễ','Vừa','Khó'].map((t,i)=>`<option value="${i}" ${x.k==i?'selected':''}>${t}</option>`).join('')}</select>
+<select class="dropdown-native" data-cselect="compact" data-k="${j}" aria-label="Độ khó">${['Dễ','Vừa','Khó'].map((t,i)=>`<option value="${i}" ${x.k==i?'selected':''}>${t}</option>`).join('')}</select>
 <span class="p" id="r${j}"></span><button class="x" data-del="${j}" aria-label="Xóa môn">×</button></div>`}).join(''):'<div class="rows-empty">Kỳ này chưa có môn học nào. Bấm <b>Thêm môn</b> bên dưới để bắt đầu.</div>');
+ enhanceCustomSelects($('rows'));
  calc();
 }
 function solve(open,need,floor,cost){
@@ -1163,7 +1327,7 @@ function solve(open,need,floor,cost){
 }
 function calc(){
  const k=+$('ky').value,cur=D[k],T=targetNumber(),floor=+$('floor').value;
- cur.forEach((x,j)=>{const g=has(x)?grade(x.d):'';$('l'+j).value=g;$('l'+j).className=g===''?'':'g'+g;$('p'+j).textContent=g===''?'--':P[g]});
+ cur.forEach((x,j)=>{const g=has(x)?grade(x.d):'';const lEl=$('l'+j);lEl.value=g;lEl.className='dropdown-native'+(g===''?'':' g'+g);syncCustomSelect(lEl);$('p'+j).textContent=g===''?'--':P[g]});
  const every=D.flat().filter(x=>!x.off);
  $('count').textContent=`${every.length} môn học, ${every.reduce((a,x)=>a+x.c,0)} tín chỉ, lưu tự động`;
  $('conv').innerHTML=`<table><tr><th>Điểm chữ</th><th>Hệ 10 từ</th><th>Hệ 4</th></tr>${L.map((l,i)=>`<tr><td>${l}</td><td>${MIN[i]}</td><td>${P[i]}</td></tr>`).reverse().join('')}</table>`;
@@ -1431,6 +1595,7 @@ document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.data
 const addDialog=$('add-course-dialog'),addForm=$('add-course-form'),addSemSel=$('add-sem'),addErr=$('add-course-err');
 let addSelectedTag='Bắt buộc';
 if(addSemSel)D.forEach((_,idx)=>addSemSel.add(new Option('Kỳ '+(idx+1),idx)));
+if(addDialog)enhanceCustomSelects(addDialog);
 function setAddTagChoice(tag){
  addSelectedTag=tag;
  document.querySelectorAll('[data-add-tag]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.addTag===tag)));
@@ -1441,11 +1606,13 @@ function openAddCourseDialog(){
  addForm.reset();
  if(addSemSel)addSemSel.value=$('ky').value;
  $('add-cr').value='3';$('add-th').value='0';$('add-cat').value='foundation';$('add-diff').value='1';$('add-score').value='';
+ ['add-sem','add-cat','add-diff'].forEach(id=>syncCustomSelect($(id)));
  setAddTagChoice('Bắt buộc');
  if(addErr)addErr.textContent='';
  openAppDialog(addDialog);
  setTimeout(()=>$('add-name')?.focus(),40);
 }
+addDialog?.addEventListener('close',()=>closeCustomSelectMenu(false));
 $('add-course-cancel')?.addEventListener('click',()=>addDialog?.close());
 addDialog?.addEventListener('click',e=>{if(e.target===addDialog)addDialog.close()});
 addForm?.addEventListener('submit',e=>{
@@ -1943,13 +2110,18 @@ function updateTuitionSummaryAndRail(){
  if(!railEl)return;
  syncTuitionPriceInputs();
  const selSet=new Set(tuitionState.selected);
- let totalAmt=0,totalOrig=0,totalHp=0,selCount=0;
+ let totalAmt=0,totalOrig=0,totalHp=0,selCount=0,ltHp=0,thHp=0,spHp=0;
  const selectedItems=[],semSelCounts=D.map(()=>0);
  D.forEach((sem,sIdx)=>sem.forEach(course=>{
   const info=computeCourseTuition(sIdx,course);
   if(selSet.has(info.key)){
    selCount++;semSelCounts[sIdx]++;
    totalAmt+=info.amount;totalOrig+=info.c;totalHp+=info.tchp;
+   if(info.cat==='project'||info.cat==='intern'||info.cat==='lang')spHp+=info.tchp;
+   else if(info.th>0){
+    const thPart=info.th*(tuitionState.rule==='k19'&&info.cat==='general'?2:2.5);
+    thHp+=thPart;ltHp+=Math.max(0,info.tchp-thPart);
+   }else ltHp+=info.tchp;
    selectedItems.push({sIdx,course,info});
   }
  }));
@@ -1958,9 +2130,26 @@ function updateTuitionSummaryAndRail(){
  $('tu-count').textContent=`${selCount} môn`;
  $('tu-orig-cr').textContent=`${fmtNum(totalOrig)} TC`;
  $('tu-hp-cr').textContent=`${fmtNum(totalHp)} TCHP`;
+ const cfgSum=$('tu-cfg-sum');
+ if(cfgSum)cfgSum.textContent=`${Math.round(tuitionState.price).toLocaleString('vi-VN')} đ/TCHP · ${tuitionState.rule==='k20'?'K20+':'≤ K19'} · H=${fmtNum(tuitionState.hlhp)}`;
+ const barEl=$('tu-bar');
+ if(barEl){
+  if(totalHp>0){
+   barEl.hidden=false;
+   $('tu-bar-lt').style.width=(ltHp/totalHp*100).toFixed(1)+'%';
+   $('tu-bar-th').style.width=(thHp/totalHp*100).toFixed(1)+'%';
+   $('tu-bar-sp').style.width=(spHp/totalHp*100).toFixed(1)+'%';
+  }else barEl.hidden=true;
+ }
+ const curSem=D[tuitionState.sem]||[];
+ const allCurSel=curSem.length>0&&semSelCounts[tuitionState.sem]===curSem.length;
+ const selSemBtn=$('tu-sel-sem');
+ if(selSemBtn)selSemBtn.textContent=allCurSel?'Bỏ chọn kỳ':'Chọn cả kỳ';
+ const clearBtn=$('tu-clear-all');
+ if(clearBtn)clearBtn.hidden=selCount===0;
  $('tu-rule-note').textContent=tuitionState.rule==='k20'
-  ?'Quy tắc HaUI K20 / Kỹ sư K3: Lý thuyết ×1.0 · Thực hành/Thí nghiệm ×2.5 · Ngoại ngữ, Thực tập, Đồ án/KLTN ×1.5 · GDTC/QP-AN ×1.0. Bấm ✎ trên từng môn để chỉnh riêng.'
-  :'Quy tắc HaUI K19 trở về trước: Đại cương LT×1.0/TH×2.0 · Chuyên ngành LT×1.1/TH×2.5 · Phòng máy LT×1.5/TH×2.5 · Ngoại ngữ & Đồ án ×1.5 · Thực tập ×1.1. Bấm ✎ để chỉnh riêng.';
+  ?'HaUI K20+: Lý thuyết ×1.0 · Thực hành ×2.5 · Ngoại ngữ, Thực tập, Đồ án ×1.5 · GDTC/QP-AN ×1.0. Bấm ✎ trên từng môn để chỉnh riêng.'
+  :'HaUI ≤ K19: Đại cương LT×1.0/TH×2.0 · Chuyên ngành LT×1.1/TH×2.5 · Phòng máy LT×1.5/TH×2.5 · Ngoại ngữ & Đồ án ×1.5 · Thực tập ×1.1.';
  const existingPills=railEl.querySelectorAll('[data-tu-sem]');
  if(existingPills.length===D.length){
   existingPills.forEach((pill,idx)=>{
@@ -1974,7 +2163,7 @@ function updateTuitionSummaryAndRail(){
  if(cartEl){
   if(selectedItems.length){
    cartEl.hidden=false;
-   cartEl.innerHTML=`<div class="tu-cart-head"><span>Đang tính tiền (${selectedItems.length} môn)</span><span>${fmtVnd(totalAmt)}</span></div><div class="tu-cart-list">${selectedItems.map(({sIdx,course,info})=>`<span class="tu-cart-chip"><span>K${sIdx+1}: ${esc(course.n)} (${fmtNum(info.tchp)})</span><button type="button" data-tu-rm="${esc(info.key)}" aria-label="Bỏ ${esc(course.n)}">✕</button></span>`).join('')}</div>`;
+   cartEl.innerHTML=`<div class="tu-cart-head"><span>Giỏ học phần (${selectedItems.length} môn)</span><span>${fmtVnd(totalAmt)}</span></div><div class="tu-cart-list">${selectedItems.map(({sIdx,course,info})=>`<span class="tu-cart-chip"><span>K${sIdx+1} · ${esc(course.n)}</span><button type="button" data-tu-rm="${esc(info.key)}" aria-label="Bỏ ${esc(course.n)}">✕</button></span>`).join('')}</div>`;
   }else{
    cartEl.hidden=true;cartEl.innerHTML='';
   }
@@ -1992,12 +2181,22 @@ function renderTuition(animateRows=false){
   const info=computeCourseTuition(tuitionState.sem,course);
   const checked=selSet.has(info.key);
   const editing=tuitionState.editingKey===info.key;
-  const badgeCls=info.th>0?' is-th':(info.cat==='project'||info.cat==='intern'||info.cat==='lang'?' is-spec':'');
-  const badgeTxt=info.th>0?`${TU_CAT_LABELS[info.cat]} · TH ${fmtNum(info.th)} TC`:TU_CAT_LABELS[info.cat];
+  const isSpec=info.cat==='project'||info.cat==='intern'||info.cat==='lang'||info.cat==='lab';
+  const badgeCls=info.th>0?' is-th':(isSpec?' is-spec':'');
+  const badgeTxt=info.th>0?`TH ${fmtNum(info.th)} TC`:(isSpec||info.cat==='foundation'||info.cat==='general'?TU_CAT_LABELS[info.cat]:'');
+  const badgeHtml=badgeTxt?`<span class="tu-cat-badge${badgeCls}">${badgeTxt}</span>`:'';
   const catOpts=Object.entries(TU_CAT_LABELS).map(([k,lbl])=>`<option value="${k}"${info.cat===k?' selected':''}>${lbl}</option>`).join('');
-  return`<div class="tu-row${checked?' is-sel':''}${editing?' is-editing':''}${doAnim?' is-anim':''}" style="--i:${idx}" data-tu-key="${esc(info.key)}"><div class="tu-row-main" data-tu-toggle="${esc(info.key)}"><input type="checkbox" ${checked?'checked':''} aria-label="Chọn ${esc(course.n)}"><div class="tu-row-info"><div class="tu-row-name">${esc(course.n)}</div><div class="tu-row-meta"><span class="tu-cat-badge${badgeCls}">${badgeTxt}</span><span>${info.c} TC</span><span>·</span><span>${info.formula} = <b>${fmtNum(info.tchp)} TCHP</b></span></div></div><div class="tu-row-right"><div class="tu-row-money"><b>${fmtVnd(info.amount)}</b><span>${has(course)?'Đã có điểm':'Chưa học'}</span></div><button type="button" class="tu-edit-btn" data-tu-edit="${esc(info.key)}" aria-expanded="${editing}" title="Chỉnh loại môn & số TC thực hành">✎</button></div></div><div class="tu-editor-wrap"><div class="tu-editor-in"><div class="tu-editor"><label>Loại học phần<select data-tu-ov-cat="${esc(info.key)}">${catOpts}</select></label><label>TC thực hành<input type="number" min="0" max="${info.c}" step="0.5" value="${info.th}" data-tu-ov-th="${esc(info.key)}"></label></div></div></div></div>`;
+  return`<div class="tu-row${checked?' is-sel':''}${editing?' is-editing':''}${doAnim?' is-anim':''}" style="--i:${idx}" data-tu-key="${esc(info.key)}"><div class="tu-row-main" data-tu-toggle="${esc(info.key)}"><input type="checkbox" ${checked?'checked':''} aria-label="Chọn ${esc(course.n)}"><div class="tu-row-info"><div class="tu-row-name">${esc(course.n)}</div><div class="tu-row-meta">${badgeHtml}<span>${info.c} TC → <b>${fmtNum(info.tchp)} TCHP</b></span></div></div><div class="tu-row-right"><div class="tu-row-money"><b>${fmtVnd(info.amount)}</b></div><button type="button" class="tu-edit-btn" data-tu-edit="${esc(info.key)}" aria-expanded="${editing}" title="Chỉnh loại môn & số TC thực hành">✎</button></div></div><div class="tu-editor-wrap"><div class="tu-editor-in"><div class="tu-editor"><div class="tu-field"><label>Loại học phần</label><select class="dropdown-native" data-cselect="tu" data-tu-ov-cat="${esc(info.key)}">${catOpts}</select></div><div class="tu-field"><label>TC thực hành</label><input type="number" min="0" max="${info.c}" step="0.5" value="${info.th}" data-tu-ov-th="${esc(info.key)}"></div><div class="tu-editor-formula">Công thức: ${info.formula} = <b>${fmtNum(info.tchp)} TCHP</b></div></div></div></div></div>`;
  }).join('')||'<div class="cur-empty">Học kỳ này chưa có môn học nào.</div>';
+ if(typeof enhanceCustomSelects==='function')enhanceCustomSelects(listEl);
 }
+$('tu-cfg-toggle')?.addEventListener('click',()=>{
+ const hero=$('tu-hero'),btn=$('tu-cfg-toggle');
+ if(!hero||!btn)return;
+ const open=!hero.classList.contains('is-cfg-open');
+ hero.classList.toggle('is-cfg-open',open);
+ btn.setAttribute('aria-expanded',String(open));
+});
 document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('click',()=>{
  tuitionState.rule=btn.dataset.tuRule==='k19'?'k19':'k20';
  saveUiState();renderTuition();
@@ -2032,12 +2231,9 @@ $('tu-sem-rail')?.addEventListener('click',e=>{
 });
 $('tu-sel-sem')?.addEventListener('click',()=>{
  const set=new Set(tuitionState.selected);
- (D[tuitionState.sem]||[]).forEach(c=>set.add(tuitionCourseKey(tuitionState.sem,c)));
- tuitionState.selected=Array.from(set);saveUiState();renderTuition();
-});
-$('tu-unsel-sem')?.addEventListener('click',()=>{
- const set=new Set(tuitionState.selected);
- (D[tuitionState.sem]||[]).forEach(c=>set.delete(tuitionCourseKey(tuitionState.sem,c)));
+ const curSem=D[tuitionState.sem]||[];
+ const allSel=curSem.length>0&&curSem.every(c=>set.has(tuitionCourseKey(tuitionState.sem,c)));
+ curSem.forEach(c=>{const k=tuitionCourseKey(tuitionState.sem,c);if(allSel)set.delete(k);else set.add(k)});
  tuitionState.selected=Array.from(set);saveUiState();renderTuition();
 });
 $('tu-sel-todo')?.addEventListener('click',()=>{
