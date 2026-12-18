@@ -268,6 +268,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .install-dialog li+li{margin-top:7px}
 .install-dialog form{display:flex;justify-content:flex-end}
 .sync-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:7px 11px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 3px 12px rgba(20,32,58,.035)}
+.sync-bar[hidden]{display:none!important}
 .sync-info{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}
 .sync-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--mute);transition:background-color .25s,box-shadow .25s}
 .sync-dot[data-state=ok]{background:var(--ux-mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--ux-mint) 18%,transparent)}
@@ -410,6 +411,56 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 :root{--sp-bg:#fff;--sp-ink:#000;--sp-sub:#888}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0f1626;--sp-ink:#f5f7ff;--sp-sub:#8e9bb6}}
 :root[data-theme=dark]{--sp-bg:#0f1626;--sp-ink:#f5f7ff;--sp-sub:#8e9bb6}
+
+.avatar-initial{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--ux-mint));color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;border:2px solid var(--card);box-shadow:0 3px 10px rgba(11,102,216,.18);user-select:none}
+.avatar-initial[hidden],.brand-icon[hidden],.account-dot[hidden]{display:none!important}
+.acc-head .avatar-initial{width:54px;height:54px;font-size:20px;border:2px solid var(--acc);box-shadow:0 6px 16px rgba(11,102,216,.18)}
+.acc-role{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ux-accent-soft);color:var(--acc)}
+.rows-empty{padding:26px 16px;text-align:center;color:var(--mute);font-size:13.5px}
+body.is-auth main{display:none!important}
+body.has-splash .auth-screen{opacity:0;transform:scale(.975)}
+body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1)}
+.auth-screen{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:18px;overflow-y:auto;background:radial-gradient(ellipse at 18% 8%,rgba(11,102,216,.11),transparent 42%),radial-gradient(ellipse at 85% 92%,rgba(24,168,120,.09),transparent 44%),var(--bg);transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .26s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.auth-screen[hidden]{display:none!important}
+.auth-screen.is-leaving{opacity:0;transform:scale(1.03);pointer-events:none}
+.auth-screen.is-entering{animation:auth-enter .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes auth-enter{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.auth-card{width:min(400px,100%);padding:26px 24px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 22px 54px -20px rgba(20,32,58,.18),0 2px 8px rgba(20,32,58,.05)}
+.auth-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
+.auth-logo-row{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
+.auth-dog{width:38px;height:38px;overflow:visible}
+.auth-dog path{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.auth-dog .is-eye{stroke-width:4.2}
+.auth-title{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-style:italic;font-size:27px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.auth-sub{font-size:13px;color:var(--mute)}
+.auth-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px;isolation:isolate}
+.auth-tab-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--card);box-shadow:0 2px 8px rgba(20,32,58,.08);transition:transform .28s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none}
+.auth-tabs[data-mode=register] .auth-tab-ind{transform:translateX(100%)}
+.auth-tab{position:relative;z-index:1;height:35px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;transition:color .18s ease}
+.auth-tab[aria-selected=true]{color:var(--acc)}
+.auth-tab:hover{color:var(--ink);box-shadow:none}
+.auth-form{display:flex;flex-direction:column;gap:11px}
+.auth-form[hidden]{display:none}
+.auth-field{display:flex;flex-direction:column;gap:4px}
+.auth-field label{font-size:12px;font-weight:700;color:var(--mute)}
+.auth-inp-wrap{position:relative;display:flex;align-items:center}
+.auth-inp-wrap input{width:100%;height:42px;padding:0 12px;border-radius:11px;font-size:14px;background:var(--soft);border:1px solid var(--line)}
+.auth-inp-wrap input:focus{background:var(--card);border-color:var(--acc)}
+.auth-inp-wrap.has-eye input{padding-right:40px}
+.auth-eye{position:absolute;right:5px;width:32px;height:32px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;background:transparent;color:var(--mute);box-shadow:none}
+.auth-eye:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
+.auth-eye svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-err{min-height:18px;font-size:12.5px;font-weight:600;color:var(--warn);line-height:1.35}
+.auth-card.is-shake{animation:auth-shake .36s cubic-bezier(.36,.07,.19,.97)}
+@keyframes auth-shake{15%,45%,75%{transform:translateX(-6px)}30%,60%,90%{transform:translateX(6px)}100%{transform:none}}
+.auth-submit{width:100%;height:44px;border-radius:12px;border:0;background:var(--acc);color:var(--on-acc);font-size:14.5px;font-weight:700;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 70%,transparent);transition:filter .16s ease,transform .14s ease}
+.auth-submit:hover{filter:brightness(1.06);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
+.auth-or{display:flex;align-items:center;gap:10px;margin:14px 0 12px;font-size:12px;color:var(--mute)}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-guest{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700}
+.auth-guest span{font-size:11.5px;font-weight:500;color:var(--mute)}
+.auth-guest:hover{background:var(--card);border-color:var(--acc)}
+
 body.has-splash main{opacity:0;transform:scale(.985);transform-origin:50% 35%;will-change:transform,opacity}
 body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1)}
 .splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:hidden}
@@ -439,6 +490,34 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </head>
 <body class="has-splash">
 <div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-lockup" id="splash-lockup"><div class="splash-dog-wrap" id="splash-dog-wrap"><svg class="splash-dog" id="splash-dog" viewBox="0 0 80 80" aria-hidden="true"><path class="sp-line is-ring" data-order="3" d="M 40 7 A 33 33 0 1 1 39.99 7"/><path class="sp-line" data-order="2" d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="sp-line is-eye" data-order="1" d="M 31 40 L 31 41.5"/><path class="sp-line is-eye" data-order="1" d="M 49 40 L 49 41.5"/><path class="sp-line" data-order="0" d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path class="sp-line" data-order="0" d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="splash-dot" id="splash-dot" aria-hidden="true"></span></div><div class="splash-brand" id="splash-brand" aria-label="BigBoss"><span class="sp-ch">B</span><span class="sp-ch">i</span><span class="sp-ch">g</span><span class="sp-ch">B</span><span class="sp-ch">o</span><span class="sp-ch">s</span><span class="sp-ch">s</span></div></div><div class="splash-footer"><span class="splash-from">from</span><span class="splash-org">BigBoss GPA</span></div></div>
+<section class="auth-screen" id="auth-screen" aria-label="Đăng nhập" hidden>
+<div class="auth-card" id="auth-card">
+<div class="auth-brand">
+<div class="auth-logo-row"><svg class="auth-dog" viewBox="0 0 80 80" aria-hidden="true"><path d="M 40 7 A 33 33 0 1 1 39.99 7"/><path d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="is-eye" d="M 31 40 L 31 41.5"/><path class="is-eye" d="M 49 40 L 49 41.5"/><path d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="auth-title">BigBoss</span></div>
+<div class="auth-sub">Mô phỏng GPA &amp; Học phí cá nhân</div>
+</div>
+<div class="auth-tabs" id="auth-tabs" data-mode="login" role="tablist">
+<span class="auth-tab-ind" aria-hidden="true"></span>
+<button type="button" class="auth-tab" id="auth-tab-login" role="tab" data-auth-mode="login" aria-selected="true">Đăng nhập</button>
+<button type="button" class="auth-tab" id="auth-tab-reg" role="tab" data-auth-mode="register" aria-selected="false">Tạo tài khoản</button>
+</div>
+<form class="auth-form" id="auth-login-form" autocomplete="on" novalidate>
+<div class="auth-field"><label for="auth-user">Tên đăng nhập</label><div class="auth-inp-wrap"><input id="auth-user" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập…" required></div></div>
+<div class="auth-field"><label for="auth-pass">Mật khẩu</label><div class="auth-inp-wrap has-eye"><input id="auth-pass" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu…" required><button type="button" class="auth-eye" data-toggle-pass="auth-pass" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
+<div class="auth-err" id="auth-login-err" role="alert"></div>
+<button type="submit" class="auth-submit">Đăng nhập</button>
+</form>
+<form class="auth-form" id="auth-reg-form" autocomplete="off" novalidate hidden>
+<div class="auth-field"><label for="reg-name">Tên hiển thị (thay cho BigBoss)</label><div class="auth-inp-wrap"><input id="reg-name" type="text" maxlength="28" placeholder="Ví dụ: Minh Anh…" required></div></div>
+<div class="auth-field"><label for="reg-user">Tên đăng nhập</label><div class="auth-inp-wrap"><input id="reg-user" type="text" autocomplete="username" placeholder="Viết liền không dấu…" required></div></div>
+<div class="auth-field"><label for="reg-pass">Mật khẩu (tối thiểu 4 ký tự)</label><div class="auth-inp-wrap has-eye"><input id="reg-pass" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu…" required><button type="button" class="auth-eye" data-toggle-pass="reg-pass" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
+<div class="auth-err" id="auth-reg-err" role="alert"></div>
+<button type="submit" class="auth-submit">Tạo tài khoản &amp; Bắt đầu</button>
+</form>
+<div class="auth-or">hoặc</div>
+<button type="button" class="auth-guest" id="auth-guest-btn">Tiếp tục với tư cách Khách<span>Không có dữ liệu sẵn · Dùng tạm trong phiên</span></button>
+</div>
+</section>
 <main>
 <header class="top-nav">
 <nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính"><span class="nav-indicator" aria-hidden="true"></span>
@@ -447,7 +526,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
 </nav>
 <button type="button" class="account-chip" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
-<span class="account-avatar"><img class="brand-icon" src="icons/dog-icon-180.png" alt=""><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
+<span class="account-avatar"><img class="brand-icon" id="nav-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="nav-avatar-init" hidden>BB</span><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
 <span class="account-meta"><h1 class="brand-name">BigBoss</h1><span class="account-sub" id="account-sub">Đang tải…</span></span>
 <svg class="account-chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7.5l4 4 4-4"/></svg>
 </button>
@@ -544,7 +623,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </section>
 </main>
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
-<div class="acc-head"><img src="icons/dog-icon-180.png" alt=""><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div></div></div>
+<div class="acc-head"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div><span class="acc-role" id="acc-role-badge">Tài khoản chính</span></div></div>
 <div class="acc-stats" id="acc-stats"></div>
 <div class="acc-actions">
 <button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
@@ -553,6 +632,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
 <button type="button" data-acc-act="tbl"><span>Bật / tắt Bảng quy đổi</span><span>≡</span></button>
 <button type="button" data-acc-act="reset" class="bad"><span>Khôi phục dữ liệu gốc</span><span>↺</span></button>
+<button type="button" data-acc-act="logout" class="bad"><span id="acc-logout-label">Đăng xuất</span><span>⎋</span></button>
 </div>
 <button type="button" class="acc-close" id="account-close">Đóng</button>
 </dialog>
@@ -608,29 +688,89 @@ let removed=null,toastReady=false,toastSaveTimer=0,toastHideTimer=0,suppressSave
 const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wdisnMRKUHdkrZarXqEUdBFvlBUMTocxqoqh0Cg4KY1yK6YmPWJ9mjrgioVDA3OPRTueTt/pub?gid=0&single=true&output=csv';
 let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
 let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
-try{
- const s=JSON.parse(localStorage.getItem('gpa-v2'));
- if(Array.isArray(s)){hadSavedLocal=true;s.forEach((a,i)=>{if(D[i]&&Array.isArray(a)){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}
- const savedSheet=JSON.parse(localStorage.getItem('gpa-sheet-v1'));
- if(Array.isArray(savedSheet)&&savedSheet.length===D.length)lastSheet=savedSheet;
- lastSyncTime=localStorage.getItem('gpa-sheet-time')||'';
- autoSyncEnabled=localStorage.getItem('gpa-sheet-auto')!=='0';
-}catch(e){}
+const AUTH_SESSION_KEY='gpa-auth-session',AUTH_USERS_KEY='gpa-users-v1',OWNER_USER='bigboss';
+function hashPass(raw){
+ let h1=0x811c9dc5,h2=0x9e3779b9,str='bb::'+String(raw||'');
+ for(let i=0;i<str.length;i++){
+  const ch=str.charCodeAt(i);
+  h1=Math.imul(h1^ch,0x01000193)>>>0;
+  h2=Math.imul(h2^(ch+i),0x85ebca6b)>>>0;
+ }
+ return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
+}
+const OWNER_HASH=hashPass('thinhdoan');
+function emptySemesters(){return Array.from({length:ORIG_D.length},()=>[])}
+function loadStoredSession(){
+ try{
+  const raw=localStorage.getItem(AUTH_SESSION_KEY)||sessionStorage.getItem(AUTH_SESSION_KEY);
+  const parsed=raw?JSON.parse(raw):null;
+  if(parsed&&(parsed.role==='owner'||parsed.role==='user'||parsed.role==='guest')&&typeof parsed.displayName==='string'&&parsed.displayName.trim()){
+   return parsed;
+  }
+ }catch(e){}
+ return null;
+}
+function loadRegisteredUsers(){
+ try{
+  const list=JSON.parse(localStorage.getItem(AUTH_USERS_KEY));
+  return Array.isArray(list)?list:[];
+ }catch(e){return[]}
+}
+function saveRegisteredUsers(list){
+ try{localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(list))}catch(e){}
+}
+let currentSession=loadStoredSession();
+function canUseGoogleSheet(){return currentSession?.role==='owner'}
+function getStorageScope(){
+ if(!currentSession)return null;
+ if(currentSession.role==='owner')return{store:localStorage,dataKey:'gpa-v2',uiKey:'gpa-ui-v1',allowSheet:true};
+ if(currentSession.role==='user')return{store:localStorage,dataKey:'gpa-data:'+currentSession.username,uiKey:'gpa-ui:'+currentSession.username,allowSheet:false};
+ return{store:sessionStorage,dataKey:'gpa-guest-data',uiKey:'gpa-guest-ui',allowSheet:false};
+}
+function persistSession(session){
+ currentSession=session;
+ try{
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  if(session){
+   const target=session.role==='guest'?sessionStorage:localStorage;
+   target.setItem(AUTH_SESSION_KEY,JSON.stringify(session));
+  }
+ }catch(e){}
+}
+function getUserInitials(name){
+ const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+ if(!parts.length)return'U';
+ if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+ return(parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
-const UI_STATE_KEY='gpa-ui-v1';
 let activeTab='calc',curFilter='all',curSearchText='';
 const collapsedSems=new Set();
 let curriculumDirty=true;
 const savedScrollY={calc:0,curriculum:0,tuition:0};
 let tuitionDirty=true;
 const tuitionState={rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''};
+let lastValidTarget=3.6;
+function resetUiDefaults(){
+ $('ky').value='2';$('mode').value='ky';$('plan').value='1';$('floor').value='5';
+ $('target').value='3.6';lastValidTarget=3.6;
+ $('conv').hidden=true;
+ activeTab='calc';curFilter='all';curSearchText='';
+ if($('cur-search'))$('cur-search').value='';
+ collapsedSems.clear();curriculumDirty=true;tuitionDirty=true;
+ savedScrollY.calc=0;savedScrollY.curriculum=0;savedScrollY.tuition=0;
+ Object.assign(tuitionState,{rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''});
+}
 function saveUiState(){
+ const scope=getStorageScope();
+ if(!scope)return;
  try{
   const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
   const searchVal=$('cur-search')?$('cur-search').value:curSearchText;
   savedScrollY[activeTab]=Math.max(0,Math.round(window.scrollY||0));
-  localStorage.setItem(UI_STATE_KEY,JSON.stringify({
+  scope.store.setItem(scope.uiKey,JSON.stringify({
    ky:$('ky').value,
    mode:$('mode').value,
    plan:$('plan').value,
@@ -647,8 +787,11 @@ function saveUiState(){
  }catch(e){}
 }
 function restoreUiState(){
+ resetUiDefaults();
+ const scope=getStorageScope();
+ if(!scope)return;
  try{
-  const ui=JSON.parse(localStorage.getItem(UI_STATE_KEY));
+  const ui=JSON.parse(scope.store.getItem(scope.uiKey));
   if(!ui||typeof ui!=='object')return;
   ['ky','mode','plan','floor'].forEach(id=>{
    const sel=$(id),val=ui[id];
@@ -656,7 +799,7 @@ function restoreUiState(){
   });
   if(ui.target!==undefined){
    const num=Number(String(ui.target).replace(',','.'));
-   if(Number.isFinite(num)&&num>=0&&num<=4)$('target').value=String(num);
+   if(Number.isFinite(num)&&num>=0&&num<=4){$('target').value=String(num);if(typeof lastValidTarget!=='undefined')lastValidTarget=num}
   }
   if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
   if(ui.tab==='calc'||ui.tab==='curriculum'||ui.tab==='tuition')activeTab=ui.tab;
@@ -686,12 +829,40 @@ function restoreUiState(){
   }
  }catch(e){}
 }
+function loadCourseDataForSession(){
+ hadSavedLocal=false;userEditedInSession=false;removed=null;$('undo').hidden=true;
+ lastSheet=null;lastSyncTime='';lastSyncError='';pendingAutoSync=false;
+ const scope=getStorageScope();
+ if(!scope){D.splice(0,D.length,...emptySemesters());return}
+ if(scope.allowSheet){
+  D.splice(0,D.length,...JSON.parse(ORIG));
+  try{
+   const s=JSON.parse(localStorage.getItem('gpa-v2'));
+   if(Array.isArray(s)){hadSavedLocal=true;s.forEach((a,i)=>{if(D[i]&&Array.isArray(a)){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}
+   const savedSheet=JSON.parse(localStorage.getItem('gpa-sheet-v1'));
+   if(Array.isArray(savedSheet)&&savedSheet.length===D.length)lastSheet=savedSheet;
+   lastSyncTime=localStorage.getItem('gpa-sheet-time')||'';
+   autoSyncEnabled=localStorage.getItem('gpa-sheet-auto')!=='0';
+  }catch(e){}
+ }else{
+  D.splice(0,D.length,...emptySemesters());
+  autoSyncEnabled=false;
+  try{
+   const s=JSON.parse(scope.store.getItem(scope.dataKey));
+   if(Array.isArray(s)&&s.length===D.length){
+    hadSavedLocal=true;
+    s.forEach((a,i)=>{D[i]=Array.isArray(a)?a:[]});
+   }
+  }catch(e){}
+ }
+}
+loadCourseDataForSession();
 restoreUiState();
 setupDropdown('ky','Học kỳ');setupDropdown('mode','Mục tiêu áp dụng cho');setupDropdown('plan','Cách gợi ý');setupDropdown('floor','Thấp nhất chấp nhận');
 const grade=d=>{let i=7;while(+d<MIN[i])i--;return i},has=x=>x.d!=='';
 const targetInput=$('target');
 const targetNumber=()=>{const value=targetInput.value.trim().replace(',','.');return value===''?NaN:Number(value)};
-let lastValidTarget=targetNumber();
+lastValidTarget=targetNumber();
 function acceptTargetInput(){
  const value=targetNumber();
  if(Number.isFinite(value)&&value>=0&&value<=4){lastValidTarget=value;saveUiState();calc()}
@@ -847,7 +1018,7 @@ function tags(x){
  return `<span class="tag${tag[1]?' '+tag[1]:''}">${esc(tag[0])}</span>`;
 }
 function draw(){
- $('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+D[$('ky').value].map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
+ const _curRows=D[$('ky').value]||[];$('rows').innerHTML='<div class="row h"><span></span><span>Môn học</span><span>Tín chỉ</span><span>Hệ 10</span><span>Điểm chữ</span><span>Hệ 4</span><span>Độ khó</span><span>Cần đạt</span><span></span></div>'+(_curRows.length?_curRows.map((x,j)=>{const z=x.off?'disabled':'';return `<div class="row ${x.off?'off':''}">
 <input type="checkbox" data-on="${j}" ${x.off?'':'checked'} aria-label="Tính môn này">
 <div class="nm"><input class="name" value="${esc(x.n)}" title="${esc(x.n)}" data-n="${j}" aria-label="Tên môn">${tags(x)}</div>
 <input type="number" min="1" value="${x.c}" data-c="${j}" ${z} aria-label="Tín chỉ">
@@ -855,7 +1026,7 @@ function draw(){
 <select data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
 <span class="p" id="p${j}"></span>
 <select data-k="${j}" aria-label="Độ khó">${['Dễ','Vừa','Khó'].map((t,i)=>`<option value="${i}" ${x.k==i?'selected':''}>${t}</option>`).join('')}</select>
-<span class="p" id="r${j}"></span><button class="x" data-del="${j}" aria-label="Xóa môn">×</button></div>`}).join('');
+<span class="p" id="r${j}"></span><button class="x" data-del="${j}" aria-label="Xóa môn">×</button></div>`}).join(''):'<div class="rows-empty">Kỳ này chưa có môn học nào. Bấm <b>Thêm môn</b> bên dưới để bắt đầu.</div>');
  calc();
 }
 function solve(open,need,floor,cost){
@@ -894,7 +1065,7 @@ function calc(){
  if(miss)msg+=` <span class="bad">${miss} môn kỳ trước chưa có điểm nên không được tính.</span>`;
  renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
- try{localStorage.setItem('gpa-v2',JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}
+ const _sc=getStorageScope();if(_sc){try{_sc.store.setItem(_sc.dataKey,JSON.stringify(D));scheduleSaveToast()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}}
  updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
 }
 function parseSheetCsv(csv){
@@ -1065,7 +1236,7 @@ function mergeSheetSemesters(imported,{forceOverwrite=false}={}){
  });
  return{next,reason:'sheet-updated'};
 }
-async function syncFromSheet({forceOverwrite=false}={}){
+async function syncFromSheet({forceOverwrite=false}={}){if(!canUseGoogleSheet())return;
  if(!forceOverwrite&&!autoSyncEnabled){updateSyncStatusUI();return}
  if(!forceOverwrite&&isEditingCourseField()){pendingAutoSync=true;return}
  if(sheetSyncing)return;
@@ -1141,7 +1312,7 @@ resetDialog.addEventListener('keydown',e=>{
 resetConfirm.addEventListener('click',()=>{
  if(resetBusy)return;
  resetBusy=true;lockResetDialog(true);resetDialog.classList.add('is-del');
- JSON.parse(ORIG).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
+ (canUseGoogleSheet()?JSON.parse(ORIG):emptySemesters()).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
  resetLater(()=>{
   resetStatus.textContent='Đã khôi phục dữ liệu gốc.';
   resetDialog.classList.add('is-gone');
@@ -1476,6 +1647,7 @@ accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListe
   else if(act==='install')$('install-app')?.click();
   else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
   else if(act==='reset')$('reset')?.click();
+  else if(act==='logout')logoutUser();
  });
 }));
 const DEFAULT_PRACTICE_NAMES=new Set([
@@ -1742,6 +1914,143 @@ $('tu-cart')?.addEventListener('click',e=>{
 syncCurFilterUI();
 setActiveTab(activeTab,false);
 
+function applyUserBranding(){
+ const name=currentSession?.displayName||'BigBoss';
+ const isOwner=currentSession?.role==='owner';
+ const isGuest=currentSession?.role==='guest';
+ const init=getUserInitials(name);
+ document.title=`${name} – Tính GPA mục tiêu`;
+ const bn=document.querySelector('.brand-name');if(bn)bn.textContent=name;
+ const at=$('account-dialog-title');if(at)at.textContent=name;
+ const ab=$('account-btn');if(ab)ab.title=`Mở trang tài khoản ${name}`;
+ const it=$('install-title');if(it)it.textContent=`Cài ${name} như ứng dụng`;
+ const ia=document.querySelector('[data-acc-act="install"] span');if(ia)ia.textContent=`Cài ${name} như ứng dụng`;
+ const rb=$('acc-role-badge');if(rb)rb.textContent=isOwner?'Tài khoản chính · Đồng bộ Sheet':(isGuest?'Chế độ Khách · Tạm thời':'Tài khoản cá nhân · Lưu trên máy');
+ const ll=$('acc-logout-label');if(ll)ll.textContent=isGuest?'Đăng nhập / Tạo tài khoản':'Đăng xuất';
+ const navImg=$('nav-avatar-img'),navInit=$('nav-avatar-init'),navDot=$('account-dot');
+ const accImg=$('acc-avatar-img'),accInit=$('acc-avatar-init');
+ if(navImg)navImg.hidden=!isOwner;
+ if(navInit){navInit.hidden=isOwner;navInit.textContent=init}
+ if(navDot)navDot.hidden=!isOwner;
+ if(accImg)accImg.hidden=!isOwner;
+ if(accInit){accInit.hidden=isOwner;accInit.textContent=init}
+ const syncBar=document.querySelector('.sync-bar');
+ if(syncBar)syncBar.hidden=!isOwner;
+}
+function syncAllDropdownLabels(){
+ ['ky','mode','plan','floor'].forEach(id=>{
+  const sel=$(id),valEl=$(id+'-value'),listEl=$(id+'-list');
+  if(!sel||!valEl||!listEl)return;
+  const idx=sel.selectedIndex;
+  valEl.textContent=sel.options[idx]?.textContent||'';
+  listEl.querySelectorAll('[role=option]').forEach((opt,k)=>opt.setAttribute('aria-selected',String(k===idx)));
+ });
+}
+function showAuthErr(elId,msg){
+ const el=$(elId);if(el)el.textContent=msg||'';
+ if(msg){
+  const card=$('auth-card');
+  if(card){card.classList.remove('is-shake');void card.offsetWidth;card.classList.add('is-shake')}
+ }
+}
+function enterWorkspace(session,fromAuth=false){
+ persistSession(session);
+ loadCourseDataForSession();
+ restoreUiState();
+ if(fromAuth)activeTab='calc';
+ syncAllDropdownLabels();
+ syncCurFilterUI();
+ applyUserBranding();
+ suppressSaveToast=true;
+ try{
+  setActiveTab(activeTab,false);
+  draw();
+  if(activeTab==='tuition')renderTuition();
+ }finally{suppressSaveToast=false}
+ const authEl=$('auth-screen');
+ if(fromAuth&&authEl){
+  authEl.classList.add('is-leaving');
+  setTimeout(()=>{
+   authEl.hidden=true;authEl.classList.remove('is-leaving','is-entering');
+   document.body.classList.remove('is-auth');
+   triggerPanelEnter($('view-calc'));
+   if(canUseGoogleSheet())syncFromSheet();
+  },220);
+ }else{
+  if(authEl)authEl.hidden=true;
+  document.body.classList.remove('is-auth');
+ }
+}
+function showAuthScreen(animate=true){
+ const authEl=$('auth-screen');
+ if(!authEl)return;
+ document.body.classList.add('is-auth');
+ authEl.hidden=false;authEl.classList.remove('is-leaving');
+ if(animate){authEl.classList.remove('is-entering');void authEl.offsetWidth;authEl.classList.add('is-entering')}
+ showAuthErr('auth-login-err','');showAuthErr('auth-reg-err','');
+ $('auth-login-form')?.reset();$('auth-reg-form')?.reset();
+ setAuthMode('login');
+ try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+}
+function logoutUser(){
+ persistSession(null);
+ try{sessionStorage.removeItem('gpa-guest-data');sessionStorage.removeItem('gpa-guest-ui')}catch(e){}
+ D.splice(0,D.length,...emptySemesters());
+ showAuthScreen(true);
+}
+function setAuthMode(mode){
+ const isReg=mode==='register';
+ $('auth-tabs')?.setAttribute('data-mode',isReg?'register':'login');
+ $('auth-tab-login')?.setAttribute('aria-selected',String(!isReg));
+ $('auth-tab-reg')?.setAttribute('aria-selected',String(isReg));
+ $('auth-login-form').hidden=isReg;
+ $('auth-reg-form').hidden=!isReg;
+ showAuthErr('auth-login-err','');showAuthErr('auth-reg-err','');
+}
+document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
+document.querySelectorAll('[data-toggle-pass]').forEach(btn=>btn.addEventListener('click',()=>{
+ const inp=$(btn.dataset.togglePass);if(!inp)return;
+ const show=inp.type==='password';
+ inp.type=show?'text':'password';
+ btn.setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');
+}));
+$('auth-login-form')?.addEventListener('submit',e=>{
+ e.preventDefault();
+ const u=($('auth-user').value||'').trim().toLowerCase();
+ const pw=$('auth-pass').value||'';
+ if(!u||!pw){showAuthErr('auth-login-err','Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');return}
+ if(u===OWNER_USER){
+  if(hashPass(pw)===OWNER_HASH){
+   enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss'},true);
+   return;
+  }
+  showAuthErr('auth-login-err','Sai mật khẩu cho tài khoản bigboss.');return;
+ }
+ const found=loadRegisteredUsers().find(x=>x.u===u);
+ if(!found||found.h!==hashPass(pw)){
+  showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return;
+ }
+ enterWorkspace({role:'user',username:found.u,displayName:found.name},true);
+});
+$('auth-reg-form')?.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=($('reg-name').value||'').trim();
+ const u=($('reg-user').value||'').trim().toLowerCase();
+ const pw=$('reg-pass').value||'';
+ if(!name){showAuthErr('auth-reg-err','Vui lòng nhập tên hiển thị của bạn.');return}
+ if(!/^[a-z0-9._-]{3,24}$/.test(u)){showAuthErr('auth-reg-err','Tên đăng nhập gồm 3–24 ký tự chữ/số không dấu (không khoảng trắng).');return}
+ if(u===OWNER_USER||u==='guest'||u==='khach'){showAuthErr('auth-reg-err','Tên đăng nhập này đã được dành riêng, hãy chọn tên khác.');return}
+ if(pw.length<4){showAuthErr('auth-reg-err','Mật khẩu cần tối thiểu 4 ký tự.');return}
+ const users=loadRegisteredUsers();
+ if(users.some(x=>x.u===u)){showAuthErr('auth-reg-err','Tên đăng nhập này đã tồn tại trên máy.');return}
+ users.push({u,name,h:hashPass(pw)});
+ saveRegisteredUsers(users);
+ enterWorkspace({role:'user',username:u,displayName:name},true);
+});
+$('auth-guest-btn')?.addEventListener('click',()=>{
+ enterWorkspace({role:'guest',username:'guest',displayName:'Khách'},true);
+});
+
 function runIntroSplash(syncPromise){
  const splash=$('splash'),dogWrap=$('splash-dog-wrap'),dogSvg=$('splash-dog'),brand=$('splash-brand');
  if(!splash||!dogWrap||!dogSvg||!brand){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing');splash?.remove();return}
@@ -1810,7 +2119,19 @@ function runIntroSplash(syncPromise){
  requestAnimationFrame(waitHold);
 }
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
-draw();if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));toastReady=true;const initialSyncPromise=syncFromSheet();runIntroSplash(initialSyncPromise);setInterval(()=>syncFromSheet(),60000);
+if(currentSession){
+ applyUserBranding();
+ draw();
+ if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));
+ toastReady=true;
+ const initialSyncPromise=canUseGoogleSheet()?syncFromSheet():Promise.resolve();
+ runIntroSplash(initialSyncPromise);
+}else{
+ showAuthScreen(false);
+ toastReady=true;
+ runIntroSplash(Promise.resolve());
+}
+setInterval(()=>syncFromSheet(),60000);
 window.addEventListener('focus',()=>syncFromSheet());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFromSheet()});
 </script>
