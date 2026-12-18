@@ -481,13 +481,13 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="tu-config">
 <div class="tu-field">
 <label for="tu-price">Đơn giá / 1 tín chỉ học phí (nhập lại khi đổi theo năm)</label>
-<div class="tu-input-row"><input id="tu-price" type="text" inputmode="numeric" autocomplete="off" value="700.000"><span class="tu-unit">đ / TCHP</span></div>
-<div class="tu-presets" aria-label="Mức thu nhanh HaUI">
-<button type="button" class="tu-preset" data-tu-preset="495000">495k</button>
-<button type="button" class="tu-preset" data-tu-preset="550000">550k</button>
-<button type="button" class="tu-preset" data-tu-preset="700000">700k (K20)</button>
-<button type="button" class="tu-preset" data-tu-preset="750000">750k</button>
-<button type="button" class="tu-preset" data-tu-preset="1000000">1tr (TA)</button>
+<div class="tu-input-row"><input id="tu-price" type="text" inputmode="numeric" autocomplete="off" value="770.000"><span class="tu-unit">đ / TCHP</span></div>
+<div class="tu-presets" aria-label="Mức thu theo lộ trình +10% mỗi năm từ 770k">
+<button type="button" class="tu-preset" data-tu-preset="770000">770k (Năm 1)</button>
+<button type="button" class="tu-preset" data-tu-preset="847000">847k (Năm 2)</button>
+<button type="button" class="tu-preset" data-tu-preset="931700">931,7k (Năm 3)</button>
+<button type="button" class="tu-preset" data-tu-preset="1024870">1.025k (Năm 4)</button>
+<button type="button" class="tu-preset" id="tu-plus-10" title="Tăng thêm 10% từ đơn giá hiện tại">+10%</button>
 </div>
 </div>
 <div class="tu-field">
@@ -588,7 +588,7 @@ const collapsedSems=new Set();
 let curriculumDirty=true;
 const savedScrollY={calc:0,curriculum:0,tuition:0};
 let tuitionDirty=true;
-const tuitionState={rule:'k20',price:700000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''};
+const tuitionState={rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''};
 function saveUiState(){
  try{
   const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
@@ -606,7 +606,7 @@ function saveUiState(){
    curSearch:searchVal,
    collapsedSems:Array.from(collapsedSems),
    scrollY:savedScrollY,
-   tuition:{rule:tuitionState.rule,price:tuitionState.price,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
+   tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
   }));
  }catch(e){}
 }
@@ -642,7 +642,7 @@ function restoreUiState(){
   }
   if(ui.tuition&&typeof ui.tuition==='object'){
    if(ui.tuition.rule==='k19'||ui.tuition.rule==='k20')tuitionState.rule=ui.tuition.rule;
-   if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=Math.round(+ui.tuition.price);
+   if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=(ui.tuition.priceVer!==2&&Math.round(+ui.tuition.price)===700000)?770000:Math.round(+ui.tuition.price);
    if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
    if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
    if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
@@ -1576,13 +1576,18 @@ document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('c
  saveUiState();renderTuition();
 }));
 document.querySelectorAll('[data-tu-preset]').forEach(btn=>btn.addEventListener('click',()=>{
- tuitionState.price=Number(btn.dataset.tuPreset)||700000;
+ tuitionState.price=Number(btn.dataset.tuPreset)||770000;
  $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
  saveUiState();renderTuition();
 }));
 $('tu-price')?.addEventListener('input',e=>{
  const digits=String(e.target.value||'').replace(/[^0-9]/g,'');
  tuitionState.price=digits?Number(digits):0;
+ saveUiState();renderTuition();
+});
+$('tu-plus-10')?.addEventListener('click',()=>{
+ tuitionState.price=Math.round((tuitionState.price||770000)*1.1);
+ $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
  saveUiState();renderTuition();
 });
 $('tu-price')?.addEventListener('focus',e=>e.target.select());
