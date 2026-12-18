@@ -231,7 +231,7 @@ const r2=v=>(Math.round((v+1e-9)*100)/100).toFixed(2);
 const $=id=>document.getElementById(id),ORIG=JSON.stringify(D),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const normalizeName=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[đĐ]/g,'d').toLowerCase();
 let removed=null,toastReady=false,toastSaveTimer=0,toastHideTimer=0;
-const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wdisnMRKUHdkrZarXqEUdBFvlBUMTocxqoqh0Cg4KY1yK6YmPWJ9mjrgioVDA3OPRTueTt/pub?output=csv&gid=0';
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wdisnMRKUHdkrZarXqEUdBFvlBUMTocxqoqh0Cg4KY1yK6YmPWJ9mjrgioVDA3OPRTueTt/pub?gid=0&single=true&output=csv';
 let sheetSyncing=false;
 try{const s=JSON.parse(localStorage.getItem('gpa-v2'));s&&s.forEach((a,i)=>{if(D[i]){a.forEach((x,j)=>{if(D[i][j]&&normalizeName(x.n)===normalizeName(D[i][j].n))x.n=D[i][j].n});D[i]=a}})}catch(e){}
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
