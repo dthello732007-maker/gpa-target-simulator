@@ -89,7 +89,7 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cur-chip-cnt{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease}
 .cur-chip[aria-pressed=true] .cur-chip-cnt{background:var(--acc);color:var(--on-acc)}
 .cur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.sem-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);transition:border-color .2s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.sem-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);content-visibility:auto;contain-intrinsic-size:220px;transition:border-color .2s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .sem-card:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 10px 26px rgba(20,32,58,.07)}
 .sem-card.is-anim{animation:sem-in .32s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*32ms) both}
 @keyframes sem-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
@@ -125,7 +125,9 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button{cursor:pointer}.on{color:var(--acc);font-weight:700;border-color:var(--acc)}#reset{color:var(--warn);background:linear-gradient(135deg,var(--card),rgba(209,31,71,.045))}
 #install-app{color:var(--acc);border-color:var(--acc)}
-button:hover{border-color:var(--acc);box-shadow:0 4px 12px rgba(11,102,216,.12);transform:translateY(-1px)}
+button:hover{border-color:var(--acc);box-shadow:0 4px 12px rgba(11,102,216,.11)}
+button:active:not(:disabled){transform:scale(.975)}
+#conv:not([hidden]){animation:panel-enter .22s cubic-bezier(.22,1,.36,1) both}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgba(11,102,216,.2);outline-offset:1px;border-color:var(--acc)}
 .actions #add{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
@@ -234,6 +236,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u436-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.u436,.u436 *,.u436 *::before,.u436 *::after,.nav-indicator,.tab-panel,.sem-card,.sem-body,.sem-chev{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:640px){
+  .top-nav{position:sticky;top:10px;z-index:1500;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+}
 @media(max-width:639px){
   main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .top-nav{padding:6px 8px;margin-bottom:10px}
@@ -464,10 +469,15 @@ try{
 D.forEach((_,i)=>$('ky').add(new Option('Kỳ '+(i+1),i)));$('ky').value=2;
 [3,4,5,6].forEach(i=>$('floor').add(new Option(L[i],i)));$('floor').value=5;
 const UI_STATE_KEY='gpa-ui-v1';
-let activeTab='calc',curFilter='all';
+let activeTab='calc',curFilter='all',curSearchText='';
+const collapsedSems=new Set();
+let curriculumDirty=true;
+const savedScrollY={calc:0,curriculum:0};
 function saveUiState(){
  try{
   const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):$('target').value;
+  const searchVal=$('cur-search')?$('cur-search').value:curSearchText;
+  savedScrollY[activeTab]=Math.max(0,Math.round(window.scrollY||0));
   localStorage.setItem(UI_STATE_KEY,JSON.stringify({
    ky:$('ky').value,
    mode:$('mode').value,
@@ -476,7 +486,10 @@ function saveUiState(){
    target:tVal,
    conv:!$('conv').hidden,
    tab:activeTab,
-   curFilter
+   curFilter,
+   curSearch:searchVal,
+   collapsedSems:Array.from(collapsedSems),
+   scrollY:savedScrollY
   }));
  }catch(e){}
 }
@@ -495,6 +508,20 @@ function restoreUiState(){
   if(typeof ui.conv==='boolean')$('conv').hidden=!ui.conv;
   if(ui.tab==='calc'||ui.tab==='curriculum')activeTab=ui.tab;
   if(['all','done','todo','req','opt','season'].includes(ui.curFilter))curFilter=ui.curFilter;
+  if(typeof ui.curSearch==='string'){
+   curSearchText=ui.curSearch;
+   if($('cur-search'))$('cur-search').value=curSearchText;
+  }
+  if(Array.isArray(ui.collapsedSems)){
+   ui.collapsedSems.forEach(idx=>{
+    const n=Number(idx);
+    if(Number.isInteger(n)&&n>=0&&n<D.length)collapsedSems.add(n);
+   });
+  }
+  if(ui.scrollY&&typeof ui.scrollY==='object'){
+   if(Number.isFinite(+ui.scrollY.calc))savedScrollY.calc=Math.max(0,+ui.scrollY.calc);
+   if(Number.isFinite(+ui.scrollY.curriculum))savedScrollY.curriculum=Math.max(0,+ui.scrollY.curriculum);
+  }
  }catch(e){}
 }
 restoreUiState();
@@ -1023,7 +1050,6 @@ function updateAccountSummary(){
    +`<div class="acc-stat"><span>Môn đã có điểm</span><b>${ov.doneCourses}/${ov.totalCourses} môn</b></div>`;
  }
 }
-const collapsedSems=new Set();let curriculumDirty=true;
 function updateCurToggleAllLabel(){
  const btn=$('cur-toggle-all');
  if(!btn)return;
@@ -1093,8 +1119,9 @@ function triggerPanelEnter(el){
  void el.offsetWidth;
  el.classList.add('is-entering');
 }
-function setActiveTab(tab,persist=true){
+function setActiveTab(tab,persist=true,fromBack=false){
  const prev=activeTab;
+ if(persist&&prev!==tab)savedScrollY[prev]=Math.max(0,Math.round(window.scrollY||0));
  activeTab=tab==='curriculum'?'curriculum':'calc';
  const isCur=activeTab==='curriculum';
  const calcEl=$('view-calc'),curEl=$('view-curriculum');
@@ -1104,17 +1131,21 @@ function setActiveTab(tab,persist=true){
  $('nav-calc').setAttribute('aria-selected',String(!isCur));
  $('nav-curriculum').setAttribute('aria-selected',String(isCur));
  if(isCur&&(curriculumDirty||prev!==activeTab)){curriculumDirty=false;renderCurriculum(prev!==activeTab&&persist)}
- if(persist&&prev!==activeTab)triggerPanelEnter(isCur?curEl:calcEl);
+ if(persist&&prev!==activeTab){
+  triggerPanelEnter(isCur?curEl:calcEl);
+  const targetY=savedScrollY[activeTab]||0;
+  requestAnimationFrame(()=>window.scrollTo({top:targetY,behavior:'instant'}));
+ }
  if(persist)saveUiState();
 }
 function syncCurFilterUI(){
  document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.curFilter===curFilter)));
 }
 document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>setActiveTab(btn.dataset.tab,true)));
-$('cur-search')?.addEventListener('input',()=>renderCurriculum(false));
+$('cur-search')?.addEventListener('input',e=>{curSearchText=e.target.value;saveUiState();renderCurriculum(false)});
 $('cur-search-clear')?.addEventListener('click',()=>{
  const inp=$('cur-search');if(!inp)return;
- inp.value='';inp.focus();renderCurriculum(true);
+ inp.value='';curSearchText='';inp.focus();saveUiState();renderCurriculum(true);
 });
 $('cur-toggle-all')?.addEventListener('click',()=>{
  const expand=collapsedSems.size>0;
@@ -1126,6 +1157,7 @@ $('cur-toggle-all')?.addEventListener('click',()=>{
   card.querySelector('[data-toggle-sem]')?.setAttribute('aria-expanded',String(!collapsed));
  });
  updateCurToggleAllLabel();
+ saveUiState();
 });
 document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.addEventListener('click',()=>{
  curFilter=btn.dataset.curFilter||'all';
@@ -1161,8 +1193,67 @@ $('cur-grid')?.addEventListener('click',e=>{
   card?.classList.toggle('is-collapsed',collapsed);
   head.setAttribute('aria-expanded',String(!collapsed));
   updateCurToggleAllLabel();
+  saveUiState();
  }
 });
+let backGuardArmed=false,lastExitPrompt=0;
+function armBackGuard(){
+ if(backGuardArmed)return;
+ backGuardArmed=true;
+ try{
+  if(!history.state||!history.state.bigboss){
+   history.replaceState({bigboss:'root'},'');
+   history.pushState({bigboss:'guard'},'');
+  }
+ }catch(e){}
+}
+['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,armBackGuard,{once:true,passive:true}));
+function getOpenModal(){
+ return [accountDialog,installDialog,syncConfirmDialog,resetDialog].find(d=>d&&d.open)||null;
+}
+function handleAppBack(isPopState){
+ if(openDropdown){
+  openDropdown.close(false);
+  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
+  return true;
+ }
+ const modal=getOpenModal();
+ if(modal){
+  if(modal===resetDialog)closeResetDialog();
+  else modal.close();
+  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
+  return true;
+ }
+ if(activeTab==='curriculum'){
+  setActiveTab('calc',true,true);
+  if(isPopState)try{history.pushState({bigboss:'guard'},'')}catch(e){}
+  return true;
+ }
+ return false;
+}
+window.addEventListener('popstate',()=>{
+ if(handleAppBack(true))return;
+ const now=Date.now();
+ if(now-lastExitPrompt<2200)return;
+ lastExitPrompt=now;
+ showSaveToast('Bấm Back lần nữa để thoát');
+ try{history.pushState({bigboss:'guard'},'')}catch(e){}
+});
+let swipeStart=null;
+window.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1)return;
+ const t=e.touches[0];
+ if(t.clientX<=28)swipeStart={x:t.clientX,y:t.clientY,at:Date.now()};
+ else swipeStart=null;
+},{passive:true});
+window.addEventListener('touchend',e=>{
+ if(!swipeStart||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=Math.abs(t.clientY-swipeStart.y),dt=Date.now()-swipeStart.at;
+ swipeStart=null;
+ if(dx>=64&&dy<55&&dt<600)handleAppBack(false);
+},{passive:true});
+window.addEventListener('pagehide',()=>saveUiState());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveUiState()});
 $('cur-grid')?.addEventListener('keydown',e=>{
  if(e.key!=='Enter'&&e.key!==' ')return;
  const head=e.target.closest('[data-toggle-sem]');
@@ -1275,7 +1366,7 @@ function runIntroSplash(syncPromise){
  requestAnimationFrame(frame);
 }
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
-draw();toastReady=true;const initialSyncPromise=syncFromSheet();runIntroSplash(initialSyncPromise);setInterval(()=>syncFromSheet(),60000);
+draw();if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));toastReady=true;const initialSyncPromise=syncFromSheet();runIntroSplash(initialSyncPromise);setInterval(()=>syncFromSheet(),60000);
 window.addEventListener('focus',()=>syncFromSheet());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncFromSheet()});
 </script>
