@@ -79,20 +79,28 @@ function normalizeCourseItem(raw: Record<string, unknown>) {
 
 async function getQuotaState(admin: ReturnType<typeof createClient>, userId: string) {
   const cutoffIso = new Date(Date.now() - WINDOW_MS).toISOString();
-  const { data, error } = await admin
-    .from('ai_parse_usage')
-    .select('created_at')
-    .eq('user_id', userId)
-    .gt('created_at', cutoffIso)
-    .order('created_at', { ascending: true });
+  const [{ data, error }, { data: wallet }] = await Promise.all([
+    admin
+      .from('ai_parse_usage')
+      .select('created_at')
+      .eq('user_id', userId)
+      .gt('created_at', cutoffIso)
+      .order('created_at', { ascending: true }),
+    admin
+      .from('ai_credit_wallets')
+      .select('bonus_credits')
+      .eq('user_id', userId)
+      .maybeSingle(),
+  ]);
 
   if (error) throw new Error(`Không kiểm tra được hạn mức AI: ${error.message}`);
   const rows = data || [];
   const used = rows.length;
   const remaining = Math.max(0, LIMIT_PER_24H - used);
+  const bonus_credits = Math.max(0, Number(wallet?.bonus_credits || 0));
   const oldestAt = rows[0]?.created_at ? new Date(rows[0].created_at).getTime() : 0;
   const reset_at = remaining === 0 && oldestAt ? new Date(oldestAt + WINDOW_MS).toISOString() : null;
-  return { used, remaining, limit: LIMIT_PER_24H, reset_at };
+  return { used, remaining, bonus_credits, total_available: remaining + bonus_credits, limit: LIMIT_PER_24H, reset_at };
 }
 
 Deno.serve(async (req: Request) => {
@@ -147,17 +155,19 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  // 3. Kiểm tra hạn mức 3 lượt / 24h rolling trước khi gọi Gemini
+  // 3. Kiểm tra hạn mức (3 lượt miễn phí / 24h + lượt đã nạp/tặng) trước khi gọi Gemini
   let quota;
   try {
     quota = await getQuotaState(admin, userId);
   } catch (e) {
     return jsonResp({ error: (e as Error).message }, 500, origin);
   }
-  if (quota.remaining <= 0) {
+  if (quota.total_available <= 0) {
     return jsonResp({
-      error: 'Bạn đã dùng hết 3 lượt quét ảnh AI trong 24 giờ gần nhất. Hãy thử lại sau hoặc dùng nút Copy Prompt cho ChatGPT miễn phí.',
+      error: 'Bạn đã dùng hết 3 lượt miễn phí trong 24h và hết lượt nạp. Hãy nạp thêm (3.000đ = +8 lượt) hoặc dùng nút Copy Prompt cho ChatGPT.',
       remaining: 0,
+      bonus_credits: 0,
+      total_available: 0,
       limit: LIMIT_PER_24H,
       reset_at: quota.reset_at,
     }, 429, origin);
@@ -236,21 +246,45 @@ Deno.serve(async (req: Request) => {
     return jsonResp({
       error: 'Không tìm thấy môn học rõ ràng trong ảnh (không trừ lượt). Hãy cắt gọn vùng bảng môn rõ nét hơn.',
       remaining: quota.remaining,
+      bonus_credits: quota.bonus_credits,
+      total_available: quota.total_available,
       limit: LIMIT_PER_24H,
       reset_at: quota.reset_at,
     }, 422, origin);
   }
 
-  // 6. Chỉ trừ lượt SAU KHI đọc thành công danh sách môn
-  await admin.from('ai_parse_usage').insert({
-    user_id: userId,
-    image_count: rawImages.length,
-  });
+  // 6. Trừ lượt SAU KHI đọc thành công: ưu tiên 3 lượt miễn phí / 24h trước, hết mới trừ lượt nạp
+  let usedBonus = false;
+  if (quota.remaining > 0) {
+    await admin.from('ai_parse_usage').insert({
+      user_id: userId,
+      image_count: rawImages.length,
+    });
+  } else {
+    const { data: balAfter, error: cErr } = await admin.rpc('consume_bonus_credit', {
+      p_user_id: userId,
+      p_note: `Quét ${rawImages.length} ảnh AI`,
+    });
+    if (cErr || balAfter === -1) {
+      return jsonResp({
+        error: 'Hết lượt nạp khả dụng. Vui lòng nạp thêm hoặc đợi reset sau 24h.',
+        remaining: 0,
+        bonus_credits: 0,
+        total_available: 0,
+        limit: LIMIT_PER_24H,
+        reset_at: quota.reset_at,
+      }, 429, origin);
+    }
+    usedBonus = true;
+  }
 
   const updated = await getQuotaState(admin, userId);
   return jsonResp({
     items,
+    used_bonus: usedBonus,
     remaining: updated.remaining,
+    bonus_credits: updated.bonus_credits,
+    total_available: updated.total_available,
     limit: LIMIT_PER_24H,
     reset_at: updated.reset_at,
   }, 200, origin);

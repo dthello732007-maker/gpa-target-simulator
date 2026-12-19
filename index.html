@@ -541,6 +541,43 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .ai-scan-submit:hover:not(:disabled){filter:brightness(1.04);box-shadow:0 3px 0 var(--cta-deep)}
 .ai-scan-submit:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--cta-deep)}
 .ai-scan-submit:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.ai-quota-wrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ai-topup-btn{height:24px;padding:0 9px;border:1.5px solid color-mix(in srgb,var(--cta) 45%,var(--line));border-bottom:2px solid var(--cta-deep);border-radius:999px;background:color-mix(in srgb,var(--cta) 11%,var(--card));color:var(--cta);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.ai-topup-btn:hover{background:var(--cta);color:#fff;box-shadow:none;transform:none}
+.ai-topup-btn:active{transform:translateY(1px)}
+.ai-topup-btn[hidden]{display:none!important}
+.topup-pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.topup-pkg{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 13px;border-radius:16px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:transform .12s ease,border-color .16s ease,background-color .16s ease}
+.topup-pkg:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:none}
+.topup-pkg:active{transform:translateY(2px)}
+.topup-pkg.is-hot{border-color:color-mix(in srgb,var(--cta) 55%,var(--line));border-bottom-color:var(--cta-deep);background:var(--cream-bg)}
+.topup-badge{position:absolute;top:-8px;right:10px;padding:2px 8px;border-radius:999px;background:var(--cta);color:#fff;font-size:10px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.topup-pkg-cr{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:19px;font-weight:900;color:var(--acc);line-height:1.1}
+.topup-pkg.is-hot .topup-pkg-cr{color:var(--cta)}
+.topup-pkg-price{font-size:13.5px;font-weight:800;color:var(--ink)}
+.topup-pkg-sub{font-size:11px;font-weight:700;color:var(--mute)}
+.topup-qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line)}
+.topup-qr-img{width:min(240px,100%);height:auto;border-radius:14px;background:#fff;padding:6px;border:1.5px solid var(--line)}
+.topup-info-list{width:100%;display:flex;flex-direction:column;gap:6px}
+.topup-info-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+.topup-info-row span{color:var(--mute);font-weight:700;flex:none}
+.topup-info-row b{color:var(--ink);font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.topup-copy-btn{flex:none;height:26px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--acc);font-size:11.5px;font-weight:800;box-shadow:none}
+.topup-status{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:9px 12px;border-radius:12px;background:var(--cream-bg);border:1.5px solid var(--cream-line);font-size:12.5px;font-weight:800;color:var(--cream-ink)}
+.topup-status.is-paid{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 40%,var(--line));color:var(--mint)}
+.topup-dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:sync-pulse 1.1s ease-in-out infinite}
+.topup-status.is-paid .topup-dot{animation:none}
+.acc-admin-box{padding:11px 12px;margin:0 0 12px;border-radius:14px;background:var(--cream-bg);border:1.5px solid var(--cream-line);display:flex;flex-direction:column;gap:7px}
+.acc-admin-box[hidden]{display:none!important}
+.acc-admin-title{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:900;color:var(--cream-ink)}
+.acc-admin-row{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px}
+.acc-admin-box input{height:34px;padding:0 9px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;color:var(--ink)}
+.acc-admin-chips{display:flex;flex-wrap:wrap;gap:5px}
+.acc-admin-chip{height:25px;padding:0 9px;border-radius:999px;border:1px solid var(--cream-line);background:var(--card);color:var(--cream-ink);font-size:11.5px;font-weight:800;box-shadow:none}
+.acc-admin-send{height:34px;border:0;border-radius:11px;background:var(--cta);color:#fff;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:900;box-shadow:0 3px 0 var(--cta-deep)}
+.acc-admin-send:active{transform:translateY(2px);box-shadow:0 1px 0 var(--cta-deep)}
+.acc-admin-msg{font-size:11.5px;font-weight:700;color:var(--mint);min-height:0}
+.acc-admin-msg.is-err{color:var(--warn)}
 .ai-or-div{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0}
 .ai-or-div::before,.ai-or-div::after{content:"";flex:1;height:1px;background:var(--line)}
 .ai-prompt-card{padding:11px 12px;border-radius:13px;background:color-mix(in srgb,var(--acc) 9%,var(--soft));border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line));display:flex;flex-direction:column;gap:7px}
@@ -1000,6 +1037,19 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="acc-stats" id="acc-stats"></div>
 <div class="acc-theme-row"><span>Giao diện</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
 <div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
+<div class="acc-admin-box" id="acc-admin-gift" hidden>
+<div class="acc-admin-title">🎁 Tặng lượt quét AI (Admin BigBoss)</div>
+<div class="acc-admin-row"><input id="gift-target" type="text" placeholder="Email hoặc tên đăng nhập…"><input id="gift-amount" type="number" value="8" min="-100" max="1000" aria-label="Số lượt tặng"></div>
+<div class="acc-admin-chips">
+<button type="button" class="acc-admin-chip" data-gift-preset="5">+5</button>
+<button type="button" class="acc-admin-chip" data-gift-preset="8">+8</button>
+<button type="button" class="acc-admin-chip" data-gift-preset="16">+16</button>
+<button type="button" class="acc-admin-chip" data-gift-preset="40">+40</button>
+</div>
+<input id="gift-note" type="text" placeholder="Ghi chú (vd: Tặng bạn bè test app)…">
+<button type="button" class="acc-admin-send" id="gift-send-btn">🎁 Tặng lượt ngay</button>
+<div class="acc-admin-msg" id="gift-msg" role="status"></div>
+</div>
 <div class="acc-actions">
 <button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
 <button type="button" data-acc-act="curriculum"><span>Xem toàn bộ Khung chương trình</span><span>→</span></button>
@@ -1026,7 +1076,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="ai-head"><h2 id="ai-import-title">✨ Nhập danh sách môn (AI / Mẫu)</h2><button type="button" class="ai-close-x" id="ai-close-x" aria-label="Đóng">✕</button></div>
 <div class="ai-body" id="ai-step-1">
 <div class="ai-scan-card" id="ai-scan-card">
-<div class="ai-scan-head"><span class="ai-scan-title">📷 Quét ảnh bảng điểm bằng AI</span><span class="ai-quota-pill" id="ai-scan-quota">3/3 lượt · 24h</span></div>
+<div class="ai-scan-head"><span class="ai-scan-title">📷 Quét ảnh bảng điểm bằng AI</span><span class="ai-quota-wrap"><span class="ai-quota-pill" id="ai-scan-quota">3/3 lượt · 24h</span><button type="button" class="ai-topup-btn" id="ai-topup-open" hidden>+ Nạp thêm</button></span></div>
 <p class="ai-scan-note">Chọn tối đa <b>4 ảnh</b> (không cần nhập API Key). Mẹo: cắt gọn vùng bảng môn, tránh lộ MSSV / CCCD.</p>
 <div class="ai-scan-thumbs" id="ai-scan-thumbs" hidden></div>
 <div class="ai-scan-actions">
@@ -1060,6 +1110,34 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </div>
 <div class="ai-foot" id="ai-foot-1"><button type="button" id="ai-cancel-1">Hủy</button><button type="button" class="ai-btn-ok" id="ai-parse-btn">Phân tích →</button></div>
 <div class="ai-foot" id="ai-foot-2" hidden><button type="button" id="ai-back-2">← Sửa lại</button><button type="button" class="ai-btn-ok" id="ai-apply-btn">Lưu môn học</button></div>
+</dialog>
+<dialog class="ai-dialog" id="topup-dialog" aria-labelledby="topup-title">
+<div class="ai-head"><h2 id="topup-title">⚡ Nạp lượt quét ảnh AI</h2><button type="button" class="ai-close-x" id="topup-close-x" aria-label="Đóng">✕</button></div>
+<div class="ai-body" id="topup-step-1">
+<p class="ai-prompt-desc" style="margin:0">Luôn ưu tiên dùng <b>3 lượt miễn phí / 24h</b> trước. Lượt đã nạp <b>không bao giờ hết hạn</b> và tự động cộng ngay sau khi chuyển khoản.</p>
+<div class="topup-pkgs">
+<button type="button" class="topup-pkg" data-topup-pkg="p3k"><span class="topup-pkg-cr">+8 lượt</span><span class="topup-pkg-price">3.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span></button>
+<button type="button" class="topup-pkg" data-topup-pkg="p6k"><span class="topup-pkg-cr">+16 lượt</span><span class="topup-pkg-price">6.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span></button>
+<button type="button" class="topup-pkg is-hot" data-topup-pkg="p15k"><span class="topup-badge">Phổ biến</span><span class="topup-pkg-cr">+40 lượt</span><span class="topup-pkg-price">15.000đ</span><span class="topup-pkg-sub">Dùng thoải mái cả năm</span></button>
+<button type="button" class="topup-pkg" data-topup-pkg="p30k"><span class="topup-pkg-cr">+80 lượt</span><span class="topup-pkg-price">30.000đ</span><span class="topup-pkg-sub">Tiết kiệm cho nhóm</span></button>
+</div>
+<div class="add-err" id="topup-err-1" role="alert"></div>
+</div>
+<div class="ai-body" id="topup-step-2" hidden>
+<div class="topup-status" id="topup-status"><span class="topup-dot" aria-hidden="true"></span><span id="topup-status-text">Đang chờ thanh toán… (tự kiểm tra mỗi 3 giây)</span></div>
+<div class="topup-qr-box">
+<img class="topup-qr-img" id="topup-qr-img" src="" alt="Mã QR chuyển khoản VietQR">
+<div class="topup-info-list">
+<div class="topup-info-row"><span>Ngân hàng</span><b id="topup-bank">--</b></div>
+<div class="topup-info-row"><span>Số TK</span><b id="topup-acct">--</b><button type="button" class="topup-copy-btn" data-copy-target="topup-acct">Copy</button></div>
+<div class="topup-info-row"><span>Số tiền</span><b id="topup-amt">--</b><button type="button" class="topup-copy-btn" data-copy-raw="amount">Copy</button></div>
+<div class="topup-info-row"><span>Nội dung CK</span><b id="topup-code">--</b><button type="button" class="topup-copy-btn" data-copy-target="topup-code">Copy</button></div>
+</div>
+</div>
+<div class="add-err" id="topup-err-2" role="alert"></div>
+</div>
+<div class="ai-foot" id="topup-foot-1"><button type="button" id="topup-cancel-1">Đóng</button></div>
+<div class="ai-foot" id="topup-foot-2" hidden><button type="button" id="topup-back-2">← Đổi gói</button><button type="button" class="ai-btn-ok" id="topup-check-btn">Đã chuyển xong</button></div>
 </dialog>
 <dialog class="add-dialog" id="add-course-dialog" aria-labelledby="add-course-title">
 <h2 id="add-course-title">Thêm môn học mới</h2>
@@ -2481,6 +2559,8 @@ $('cur-grid')?.addEventListener('keydown',e=>{
 accountBtn?.addEventListener('click',()=>{
  updateAccountSummary();
  updateBackupUI();
+ const adm=$('acc-admin-gift');if(adm)adm.hidden=!(currentSession?.role==='owner'&&isCloudSession());
+ const gm=$('gift-msg');if(gm){gm.textContent='';gm.classList.remove('is-err')}
  accountBtn.setAttribute('aria-expanded','true');
  openAppDialog(accountDialog);
 });
@@ -3555,7 +3635,7 @@ function renderAiReviewList(){
  enhanceCustomSelects(list);
 }
 const AI_SCAN_MAX=4;
-let aiScanFiles=[],aiQuota={remaining:3,limit:3,reset_at:null,loading:false};
+let aiScanFiles=[],aiQuota={remaining:3,bonus_credits:0,total_available:3,limit:3,reset_at:null,loading:false};
 function formatResetCountdown(iso){
  if(!iso)return'';
  const ms=Math.max(0,new Date(iso).getTime()-Date.now());
@@ -3566,9 +3646,10 @@ function formatResetCountdown(iso){
  return `${m} phút`;
 }
 function updateAiScanUI(){
- const pill=$('ai-scan-quota'),pick=$('ai-scan-pick'),btn=$('ai-scan-btn'),thumbs=$('ai-scan-thumbs');
+ const pill=$('ai-scan-quota'),topupBtn=$('ai-topup-open'),pick=$('ai-scan-pick'),btn=$('ai-scan-btn'),thumbs=$('ai-scan-thumbs');
  if(!pill||!pick||!btn||!thumbs)return;
  const loggedCloud=isCloudSession();
+ if(topupBtn)topupBtn.hidden=!loggedCloud;
  if(!loggedCloud){
   pill.className='ai-quota-pill is-guest';
   pill.textContent='Cần đăng nhập';
@@ -3580,18 +3661,27 @@ function updateAiScanUI(){
  }
  pick.disabled=false;
  pick.textContent=`🖼 Chọn ảnh (${aiScanFiles.length}/${AI_SCAN_MAX})`;
+ const bonus=Math.max(0,Number(aiQuota.bonus_credits||0));
+ const total=Math.max(0,aiQuota.remaining+bonus);
+ aiQuota.total_available=total;
  if(aiQuota.loading){
   pill.className='ai-quota-pill is-guest';
   pill.textContent='Đang kiểm tra lượt…';
- }else if(aiQuota.remaining<=0){
+ }else if(total<=0){
   pill.className='ai-quota-pill is-empty';
   const left=formatResetCountdown(aiQuota.reset_at);
   pill.textContent=left?`Hết lượt · mở lại sau ${left}`:'Hết lượt (0/3)';
+ }else if(aiQuota.remaining<=0&&bonus>0){
+  pill.className='ai-quota-pill';
+  pill.textContent=`Còn ${bonus} lượt nạp`;
+ }else if(bonus>0){
+  pill.className='ai-quota-pill';
+  pill.textContent=`${aiQuota.remaining} free + ${bonus} nạp`;
  }else{
   pill.className='ai-quota-pill';
   pill.textContent=`Còn ${aiQuota.remaining}/${aiQuota.limit} lượt · 24h`;
  }
- btn.disabled=aiScanFiles.length===0||aiQuota.remaining<=0;
+ btn.disabled=aiScanFiles.length===0||total<=0;
  if(aiScanFiles.length){
   thumbs.hidden=false;
   thumbs.innerHTML=aiScanFiles.map((it,idx)=>`<div class="ai-thumb"><img src="${it.preview}" alt="Ảnh ${idx+1}"><button type="button" data-ai-scan-rm="${idx}" aria-label="Bỏ ảnh ${idx+1}">✕</button></div>`).join('');
@@ -3626,6 +3716,7 @@ async function fetchAiScanQuota(){
   if(res.ok){
    const d=await res.json();
    if(typeof d.remaining==='number')aiQuota.remaining=Math.max(0,d.remaining);
+   if(typeof d.bonus_credits==='number')aiQuota.bonus_credits=Math.max(0,d.bonus_credits);
    if(typeof d.limit==='number')aiQuota.limit=d.limit;
    aiQuota.reset_at=d.reset_at||null;
   }
@@ -3675,6 +3766,7 @@ $('ai-scan-btn')?.addEventListener('click',async()=>{
   });
   const d=await res.json().catch(()=>({}));
   if(typeof d.remaining==='number')aiQuota.remaining=Math.max(0,d.remaining);
+  if(typeof d.bonus_credits==='number')aiQuota.bonus_credits=Math.max(0,d.bonus_credits);
   if(typeof d.limit==='number')aiQuota.limit=d.limit;
   if(d.reset_at!==undefined)aiQuota.reset_at=d.reset_at||null;
   if(!res.ok){
@@ -3713,6 +3805,134 @@ function openAiImportDialog(){
  openAppDialog(aiDialog);
  fetchAiScanQuota();
 }
+
+const topupDialog=$('topup-dialog');
+let topupOrder=null,topupPollTimer=0;
+function stopTopupPoll(){clearInterval(topupPollTimer);topupPollTimer=0}
+function setTopupStep(step){
+ $('topup-step-1').hidden=step!==1;$('topup-foot-1').hidden=step!==1;
+ $('topup-step-2').hidden=step!==2;$('topup-foot-2').hidden=step!==2;
+ if(step!==2)stopTopupPoll();
+}
+function openTopupDialog(){
+ if(!topupDialog)return;
+ if(!isCloudSession()){showSaveError('Hãy đăng nhập tài khoản để nạp lượt quét AI.');return}
+ $('topup-err-1').textContent='';$('topup-err-2').textContent='';
+ setTopupStep(1);
+ openAppDialog(topupDialog);
+}
+async function pollTopupOrder(manual=false){
+ if(!topupOrder?.code||!isCloudSession())return;
+ const cfg=getCloudCfg();if(!cfg)return;
+ try{
+  const tok=await ensureCloudToken();if(!tok)return;
+  const res=await fetch(`${cfg.url}/functions/v1/billing`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json'},
+   body:JSON.stringify({action:'check_order',code:topupOrder.code})
+  });
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok){if(manual)$('topup-err-2').textContent=d.error||'Chưa kiểm tra được đơn nạp.';return}
+  if(typeof d.bonus_credits==='number')aiQuota.bonus_credits=Math.max(0,d.bonus_credits);
+  if(d.status==='paid'){
+   stopTopupPoll();
+   const st=$('topup-status'),stTxt=$('topup-status-text');
+   if(st)st.classList.add('is-paid');
+   if(stTxt)stTxt.textContent=`✓ Đã nhận! +${d.credits} lượt đã được cộng (Tổng nạp: ${aiQuota.bonus_credits})`;
+   if($('topup-check-btn')){$('topup-check-btn').textContent='Xong';$('topup-check-btn').dataset.done='1'}
+   updateAiScanUI();
+   showSaveToast(`Nạp thành công +${d.credits} lượt quét ảnh AI!`);
+  }else if(manual){
+   $('topup-err-2').textContent='Chưa thấy giao dịch vào. Hãy đợi 5–15 giây sau khi chuyển rồi bấm lại.';
+  }
+ }catch(e){if(manual)$('topup-err-2').textContent='Không kiểm tra được trạng thái đơn.'}
+}
+$('ai-topup-open')?.addEventListener('click',openTopupDialog);
+$('topup-close-x')?.addEventListener('click',()=>{stopTopupPoll();topupDialog?.close()});
+$('topup-cancel-1')?.addEventListener('click',()=>{stopTopupPoll();topupDialog?.close()});
+$('topup-back-2')?.addEventListener('click',()=>{
+ if($('topup-check-btn'))delete $('topup-check-btn').dataset.done;
+ $('topup-check-btn').textContent='Đã chuyển xong';
+ setTopupStep(1);
+});
+topupDialog?.addEventListener('close',stopTopupPoll);
+topupDialog?.addEventListener('click',e=>{if(e.target===topupDialog){stopTopupPoll();topupDialog.close()}});
+$('topup-check-btn')?.addEventListener('click',e=>{
+ if(e.currentTarget.dataset.done==='1'){delete e.currentTarget.dataset.done;e.currentTarget.textContent='Đã chuyển xong';topupDialog?.close();return}
+ $('topup-err-2').textContent='';
+ pollTopupOrder(true);
+});
+topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(btn=>btn.addEventListener('click',async()=>{
+ const pkgId=btn.dataset.topupPkg;
+ const cfg=getCloudCfg();if(!cfg)return;
+ $('topup-err-1').textContent='';
+ btn.disabled=true;
+ try{
+  const tok=await ensureCloudToken();
+  if(!tok)throw new Error('Phiên đăng nhập hết hạn.');
+  const res=await fetch(`${cfg.url}/functions/v1/billing`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json'},
+   body:JSON.stringify({action:'create_order',packageId:pkgId})
+  });
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(d.error||`Lỗi tạo đơn (HTTP ${res.status})`);
+  topupOrder=d;
+  $('topup-qr-img').src=d.qr_url||'';
+  $('topup-bank').textContent=d.bank_code||'--';
+  $('topup-acct').textContent=d.bank_account_no||'--';
+  $('topup-amt').textContent=`${Number(d.amount_vnd||0).toLocaleString('vi-VN')}đ`;
+  $('topup-code').textContent=d.code||'--';
+  const st=$('topup-status'),stTxt=$('topup-status-text');
+  if(st)st.classList.remove('is-paid');
+  if(stTxt)stTxt.textContent='Đang chờ thanh toán… (tự kiểm tra mỗi 3 giây)';
+  $('topup-err-2').textContent='';
+  setTopupStep(2);
+  stopTopupPoll();
+  topupPollTimer=setInterval(()=>pollTopupOrder(false),3000);
+ }catch(err){
+  $('topup-err-1').textContent=err.message||'Không thể tạo mã QR nạp tiền.';
+ }finally{btn.disabled=false}
+}));
+topupDialog?.addEventListener('click',async e=>{
+ const cp=e.target.closest('.topup-copy-btn');
+ if(!cp)return;
+ const txt=cp.dataset.copyRaw==='amount'?String(topupOrder?.amount_vnd||''):$(cp.dataset.copyTarget)?.textContent||'';
+ if(!txt)return;
+ try{await navigator.clipboard.writeText(txt);cp.textContent='Đã chép';setTimeout(()=>cp.textContent='Copy',1200)}catch(err){}
+});
+
+document.querySelectorAll('[data-gift-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+ if($('gift-amount'))$('gift-amount').value=btn.dataset.giftPreset;
+}));
+$('gift-send-btn')?.addEventListener('click',async()=>{
+ const target=($('gift-target')?.value||'').trim();
+ const credits=Math.round(Number($('gift-amount')?.value||0));
+ const note=($('gift-note')?.value||'Quà tặng từ BigBoss').trim();
+ const msg=$('gift-msg');
+ if(!msg)return;
+ msg.classList.remove('is-err');
+ if(!target||!credits){msg.classList.add('is-err');msg.textContent='Nhập email/tên đăng nhập và số lượt hợp lệ.';return}
+ const cfg=getCloudCfg();if(!cfg)return;
+ setAuthBusy('gift-send-btn',true,'Đang tặng…','🎁 Tặng lượt ngay');
+ try{
+  const tok=await ensureCloudToken();
+  const res=await fetch(`${cfg.url}/functions/v1/billing`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json'},
+   body:JSON.stringify({action:'admin_gift',target,credits,note})
+  });
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(d.error||`Lỗi tặng lượt (HTTP ${res.status})`);
+  msg.textContent=`✓ Đã tặng ${d.delta>0?'+':''}${d.delta} lượt cho ${d.target} (Số dư mới: ${d.bonus_credits})`;
+  if($('gift-target'))$('gift-target').value='';
+  if($('gift-note'))$('gift-note').value='';
+  showSaveToast(`Đã tặng ${d.delta} lượt cho ${d.target}`);
+ }catch(err){
+  msg.classList.add('is-err');
+  msg.textContent=err.message||'Không thể tặng lượt.';
+ }finally{setAuthBusy('gift-send-btn',false,'Đang tặng…','🎁 Tặng lượt ngay')}
+});
 $('ai-import-btn')?.addEventListener('click',openAiImportDialog);
 $('ai-close-x')?.addEventListener('click',()=>aiDialog?.close());
 $('ai-cancel-1')?.addEventListener('click',()=>aiDialog?.close());
