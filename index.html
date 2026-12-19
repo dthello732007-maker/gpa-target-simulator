@@ -643,7 +643,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .util-bar button:hover{border-color:var(--acc);box-shadow:none}
 .util-bar button:active{transform:translateY(2px)}
 #install-app{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--line));border-bottom-color:var(--acc-deep);color:var(--acc)}
-#reset{color:var(--warn);background:color-mix(in srgb,var(--warn) 7%,var(--card));border-color:color-mix(in srgb,var(--warn) 28%,var(--line));border-bottom-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
+#reset,#clear-all-courses{color:var(--warn);background:color-mix(in srgb,var(--warn) 7%,var(--card));border-color:color-mix(in srgb,var(--warn) 28%,var(--line));border-bottom-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
 
 /* Parroto Mission Progress Card */
 .parroto-mission{padding:12px 15px;margin-bottom:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);box-shadow:0 4px 14px rgba(15,23,42,.035)}
@@ -862,7 +862,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <h1 class="parroto-greeting" id="hero-greeting">Chào bạn, BigBoss</h1>
 <div class="mute" id="count"></div>
 </div>
-<div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></div>
+<div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="clear-all-courses" type="button">Xóa hết môn</button></div></div>
 </div>
 <div class="parroto-mission" aria-label="Tiến độ tín chỉ hoàn thành">
 <div class="parroto-mission-top">
@@ -1890,7 +1890,8 @@ document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.data
  else if(t.id=='tbl'){$('conv').hidden=!$('conv').hidden;saveUiState()}
  else if(t.id=='add'){openAddCourseDialog()}
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
- else if(t.id=='reset')openAppDialog($('reset-confirm'))
+ else if(t.id=='reset')openConfirmDialog('reset')
+ else if(t.id=='clear-all-courses')openConfirmDialog('clear')
 });
 const addDialog=$('add-course-dialog'),addForm=$('add-course-form'),addSemSel=$('add-sem'),addErr=$('add-course-err');
 let addSelectedTag='Bắt buộc';
@@ -1942,7 +1943,21 @@ addForm?.addEventListener('submit',e=>{
  showSaveToast(`Đã thêm "${name}" vào Kỳ ${semIdx+1}`);
 });
 const resetDialog=$('reset-confirm'),resetCancel=$('reset-cancel'),resetConfirm=$('reset-confirm-button'),resetStatus=$('reset-confirm-status');
-let resetBusy=false,resetTimers=[];
+const resetTitle=$('reset-confirm-title'),resetDesc=$('reset-confirm-description');
+let resetBusy=false,resetTimers=[],confirmMode='reset';
+function openConfirmDialog(mode){
+ confirmMode=mode==='clear'?'clear':'reset';
+ if(confirmMode==='clear'){
+  if(resetTitle)resetTitle.textContent='Xóa toàn bộ môn học?';
+  if(resetDesc)resetDesc.textContent='Tất cả môn học trong mọi học kỳ sẽ bị xóa trống để bạn nhập danh sách môn mới. Bạn vẫn có thể khôi phục dữ liệu gốc trong Trang cá nhân.';
+  if(resetConfirm)resetConfirm.textContent='Xóa hết';
+ }else{
+  if(resetTitle)resetTitle.textContent='Khôi phục dữ liệu gốc?';
+  if(resetDesc)resetDesc.textContent='Các chỉnh sửa hiện tại sẽ được đưa về dữ liệu gốc ban đầu.';
+  if(resetConfirm)resetConfirm.textContent='Khôi phục';
+ }
+ openAppDialog(resetDialog);
+}
 function resetLater(fn,ms){resetTimers.push(setTimeout(()=>{if(resetDialog.isConnected&&resetDialog.open)fn()},ms))}
 function lockResetDialog(locked){
  [resetConfirm,resetCancel].forEach(button=>locked?button.setAttribute('aria-disabled','true'):button.removeAttribute('aria-disabled'));
@@ -1967,9 +1982,18 @@ resetDialog.addEventListener('keydown',e=>{
 resetConfirm.addEventListener('click',()=>{
  if(resetBusy)return;
  resetBusy=true;lockResetDialog(true);resetDialog.classList.add('is-del');
- (canUseGoogleSheet()?JSON.parse(ORIG):(currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters())).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
+ if(confirmMode==='clear'){
+  userEditedInSession=true;
+  emptySemesters().forEach((a,j)=>D[j]=a);
+  removed=null;$('undo').hidden=true;
+  if(typeof tuitionState==='object'&&tuitionState){tuitionState.selected={};if(typeof saveTuitionState==='function')saveTuitionState()}
+  draw();
+  showSaveToast('Đã xóa toàn bộ môn học. Bạn có thể thêm môn mới ngay!');
+ }else{
+  (canUseGoogleSheet()?JSON.parse(ORIG):(currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters())).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
+ }
  resetLater(()=>{
-  resetStatus.textContent='Đã khôi phục dữ liệu gốc.';
+  resetStatus.textContent=confirmMode==='clear'?'Đã xóa toàn bộ môn học.':'Đã khôi phục dữ liệu gốc.';
   resetDialog.classList.add('is-gone');
   resetLater(finishResetDialog,matchMedia('(prefers-reduced-motion: reduce)').matches?20:220);
  },matchMedia('(prefers-reduced-motion: reduce)').matches?200:1350);
@@ -2317,7 +2341,7 @@ accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListe
   else if(act==='install')$('install-app')?.click();
   else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
   else if(act==='security')openSecurityDialog();
-  else if(act==='reset')$('reset')?.click();
+  else if(act==='reset')openConfirmDialog('reset');
   else if(act==='logout')logoutUser();
  });
 }));
