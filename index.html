@@ -760,6 +760,36 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .parroto-mint-pill{font-size:11.5px;padding:2px 9px}
   .dropdown-trigger{border-radius:14px}
 }
+/* Desktop Left Vertical Sidebar with Tactile Parroto Hover UI/UX */
+@media(min-width:900px){
+  main{max-width:1420px;margin:0 auto;padding:18px 24px 32px 262px}
+  .top-nav{position:fixed;top:16px;left:16px;bottom:16px;width:228px;margin:0;padding:14px 10px;display:flex;flex-direction:column;border-radius:24px;background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);box-shadow:0 12px 32px -12px rgba(15,23,42,.08);z-index:1500}
+  :root[data-theme=dark] .top-nav{background:#0e0e11;border-color:var(--line);border-bottom-color:var(--line-deep);box-shadow:none}
+  .nav-tabs{display:flex;flex-direction:column;align-items:stretch;gap:6px;height:100%;padding:0;background:transparent;border:0;border-radius:0}
+  .nav-indicator{top:0;left:0;right:0;bottom:auto;width:100%;height:46px;border-radius:15px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:2px solid var(--acc);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 26%,transparent);transition:transform .34s cubic-bezier(.34,1.28,.64,1)}
+  .nav-tabs[data-active=calc] .nav-indicator{transform:translateY(0)}
+  .nav-tabs[data-active=curriculum] .nav-indicator{transform:translateY(52px)}
+  .nav-tabs[data-active=tuition] .nav-indicator{transform:translateY(104px)}
+  .nav-tab{position:relative;justify-content:flex-start;height:46px;padding:0 14px;gap:11px;border-radius:15px;font-size:14.5px;transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease,border-color .2s ease}
+  .nav-tab:not(.nav-account)::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:20px;border-radius:999px;background:var(--acc);transform:translateY(-50%) scaleY(0);opacity:0;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
+  .nav-tab:not(.nav-account):hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));color:var(--ink);transform:translateX(4px)}
+  .nav-tab:not(.nav-account):hover::before{transform:translateY(-50%) scaleY(1);opacity:1}
+  .nav-tab:not(.nav-account):hover svg{transform:scale(1.18) rotate(-6deg);color:var(--acc)}
+  .nav-tab:not(.nav-account)[aria-selected=true]{color:var(--acc)}
+  .nav-tab:not(.nav-account)[aria-selected=true]:hover{background:transparent;transform:translateX(2px)}
+  .nav-tab:not(.nav-account)[aria-selected=true]::before{opacity:0}
+  .nav-tab:not(.nav-account):active{transform:translateX(2px) scale(.975)}
+  .nav-tab svg{width:19px;height:19px;transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .2s ease}
+  .nav-account{margin-top:auto;height:auto;padding:10px 11px;gap:10px;border-radius:17px;background:var(--soft);border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+  .nav-account:hover{background:var(--card);border-color:var(--acc);border-bottom-color:var(--acc-deep);transform:translateY(-2px);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--acc) 45%,transparent)}
+  .nav-account:hover .account-avatar{transform:scale(1.08) rotate(-3deg)}
+  .nav-account:active{transform:translateY(1px)}
+  .nav-account .account-avatar{width:34px;height:34px;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+  .nav-account .brand-icon,.nav-account .avatar-initial{width:34px;height:34px;font-size:13px}
+  .nav-account .account-dot{width:9px;height:9px}
+  .nav-acc-label .brand-name{font-size:14px}
+  .nav-acc-label .account-sub{font-size:11px}
+}
 </style>
 </head>
 <body class="has-splash">
