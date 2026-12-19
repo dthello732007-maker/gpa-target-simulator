@@ -1,11 +1,15 @@
-const CACHE_NAME = 'gpa-simulator-v41';
+const CACHE_NAME = 'gpa-simulator-v42';
 const APP_SHELL = [
   './',
   './tokens.css',
   './manifest.webmanifest',
   './icons/dog-icon-180.png',
   './icons/dog-icon-192.png',
-  './icons/dog-icon-512.png'
+  './icons/dog-icon-512.png',
+  './icons/favicon-rounded-192.png',
+  './icons/icon-rounded-512.png',
+  './icons/dog-icon-maskable-192.png',
+  './icons/dog-icon-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mygpa.bigbossvn.workers.dev/sitemap.xml
