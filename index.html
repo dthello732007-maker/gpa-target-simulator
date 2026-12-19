@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BigBoss – Tính GPA mục tiêu</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="meta-theme-color" content="#f4f6fa">
+<meta name="theme-color" id="meta-theme-color" content="#F8FAFC">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dog-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/dog-icon-180.png">
 <link rel="manifest" href="manifest.webmanifest?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=eff;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':'#f4f6fa'}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=eff;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':'#F8FAFC'}catch(e){}})()</script>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#66728a;--line:#e4e8f0;--soft:#f1f4f9;--acc:#0b66d8;--warn:#d11f47;--on-acc:#fff;--tag-e:#8b3fd9;--tag-s:#d11f7a;--grade-a:#0a8a55;--grade-c:#b76b00;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#121215;--ink:#f5f5f7;--mute:#a6a6b0;--line:#2a2a32;--soft:#1c1c21;--acc:#4da3ff;--warn:#ff6b81;--on-acc:#000;--tag-e:#c89bff;--tag-s:#ff7ab8;--grade-a:#4ade80;--grade-c:#fbbf24;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#000;--card:#121215;--ink:#f5f5f7;--mute:#a6a6b0;--line:#2a2a32;--soft:#1c1c21;--acc:#4da3ff;--warn:#ff6b81;--on-acc:#000;--tag-e:#c89bff;--tag-s:#ff7ab8;--grade-a:#4ade80;--grade-c:#fbbf24;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(11,102,216,.09),transparent 36%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",sans-serif}
+:root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito","Be Vietnam Pro",sans-serif;-webkit-font-smoothing:antialiased}
 :root[data-theme=dark] body,:root[data-theme=dark] .auth-screen{background:#000}
-:root[data-theme=dark] .top-nav,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi,:root[data-theme=dark] .sem-card,:root[data-theme=dark] .tu-list-card,:root[data-theme=dark] .sync-bar{box-shadow:none}
-:root[data-theme=dark] .tu-hero{background:linear-gradient(145deg,#17171c,#111114);border-color:var(--line);box-shadow:none}
+:root[data-theme=dark] .top-nav,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi,:root[data-theme=dark] .sem-card,:root[data-theme=dark] .tu-list-card,:root[data-theme=dark] .sync-bar,:root[data-theme=dark] .parroto-mission{box-shadow:none}
+:root[data-theme=dark] .tu-hero{background:linear-gradient(145deg,#17171c,#111114);border-color:var(--line);border-bottom-color:var(--line-deep);box-shadow:none}
 :root[data-theme=dark] .kpi.kpi-target{background:linear-gradient(145deg,#171a22,#121215)}
 ::placeholder{color:color-mix(in srgb,var(--mute) 78%,transparent);opacity:1}
-main{max-width:1180px;margin:auto;padding:10px 12px}h1{font-size:23px;margin:0}h2{font-size:16px;margin:20px 0 6px}
+main{max-width:1180px;margin:auto;padding:12px 14px}h1{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:24px;font-weight:900;margin:0}h2{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:16.5px;font-weight:800;margin:20px 0 6px}
 header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(20,32,58,.045)}
 .nav-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--line);isolation:isolate}
@@ -618,6 +618,135 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .splash-from{font-size:12.5px;font-weight:500;color:var(--sp-sub);letter-spacing:.01em}
 .splash-org{font-size:15.5px;font-weight:800;color:var(--sp-ink);letter-spacing:-.02em}
 .splash.is-unravel .splash-footer{opacity:0;transform:translateY(6px)}
+
+/* === Parroto Gamified Tactile EdTech Design System (Light Parroto + OLED Dark) === */
+.top-nav{padding:8px 12px;margin-bottom:14px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.nav-tabs{border-radius:16px;padding:4px;border:1.5px solid var(--line)}
+.nav-indicator{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 2px 8px rgba(14,165,233,.12)}
+.nav-tab{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:800;border-radius:12px}
+.account-chip{padding:4px 12px 4px 5px;border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);background:var(--card);border-radius:999px;transition:border-color .16s ease,transform .12s ease}
+.account-chip:hover{border-color:var(--acc);box-shadow:none}
+.account-chip:active{transform:translateY(2px)}
+.brand-name{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
+
+/* Parroto Hero Greeting + Utility Pills */
+.parroto-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 12px}
+.parroto-hero-text{min-width:0;flex:1 1 260px}
+.parroto-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 3px}
+.parroto-greeting{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:clamp(22px,4.8vw,28px);font-weight:900;line-height:1.18;letter-spacing:-.025em;color:var(--ink);margin:0 0 4px}
+.parroto-hero .mute{font-size:13.5px;font-weight:600;color:var(--mute)}
+.util-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0}
+.util-bar button{height:34px;padding:0 13px;border-radius:999px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:800;background:var(--card);border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);transition:transform .12s ease,border-color .16s ease}
+.util-bar button:hover{border-color:var(--acc);box-shadow:none}
+.util-bar button:active{transform:translateY(2px)}
+#install-app{background:color-mix(in srgb,var(--acc) 11%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,var(--line));border-bottom-color:var(--acc-deep);color:var(--acc)}
+#reset{color:var(--warn);background:color-mix(in srgb,var(--warn) 7%,var(--card));border-color:color-mix(in srgb,var(--warn) 28%,var(--line));border-bottom-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
+
+/* Parroto Mission Progress Card */
+.parroto-mission{padding:12px 15px;margin-bottom:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);box-shadow:0 4px 14px rgba(15,23,42,.035)}
+.parroto-mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.parroto-mission-title{display:inline-flex;align-items:center;gap:8px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:14px;font-weight:800;color:var(--ink)}
+.parroto-mission-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);flex:none}
+.parroto-mission-ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.parroto-mint-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;background:var(--mint-bg);color:var(--mint);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.parroto-prog-track{height:11px;border-radius:999px;background:var(--soft);overflow:hidden}
+.parroto-prog-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--mint));transition:width .45s cubic-bezier(.22,1,.36,1)}
+
+/* Parroto Tactile Cards & Split Stat Cards */
+.card{border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;box-shadow:0 4px 16px rgba(15,23,42,.035)}
+.kpis{gap:12px;margin:14px 0}
+.kpi{padding:14px 15px;border-radius:20px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);box-shadow:0 4px 14px rgba(15,23,42,.035)}
+.kpi:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 6px 18px rgba(14,165,233,.08)}
+.kpi-head{gap:8px}
+.kpi-ic{width:28px;height:28px;border-radius:10px}
+.kpi-ic svg{width:15px;height:15px;stroke-width:2.3}
+.kpi-cur .kpi-ic{background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc)}
+.kpi-cum .kpi-ic{background:var(--mint-bg);color:var(--mint)}
+.kpi-target .kpi-ic{background:color-mix(in srgb,var(--cta) 15%,var(--card));color:var(--cta)}
+.kpi-need .kpi-ic{background:color-mix(in srgb,var(--tag-e) 14%,var(--card));color:var(--tag-e)}
+.kpi-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.kpi.kpi-target{background:var(--card);border-color:color-mix(in srgb,var(--cta) 38%,var(--line));border-bottom-color:color-mix(in srgb,var(--cta) 55%,var(--line-deep))}
+.kpi-target .kpi-label{color:var(--cta)}
+.kpi input{border-radius:12px;border:1.5px solid var(--line);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;color:var(--cta)}
+.kpi input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.u098 .u098-num{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
+
+/* Filters & Unified Tactile Dropdowns */
+.filters{gap:11px;margin:12px 0 14px}
+.dropdown-label{font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.dropdown-trigger{height:48px;border-radius:16px;border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);font-weight:700;box-shadow:none}
+.dropdown-trigger:hover,.dropdown.is-open .dropdown-trigger{border-color:var(--acc);border-bottom-color:var(--acc-deep);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.dropdown-list,.cselect-menu{border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:16px}
+.cselect-btn{border:1.5px solid var(--line);border-radius:12px}
+
+/* Warm Cream Callout (#msg) */
+#msg{margin:0 0 12px;font-size:14px;font-weight:700;line-height:1.48}
+#msg:not(:empty){position:relative;padding:12px 15px;border-radius:16px;background:var(--cream-bg);border:1.5px solid var(--cream-line);border-bottom:3px solid var(--cream-line);color:var(--ink)}
+#msg:not(:empty)::before{content:"✦ GỢI Ý MỤC TIÊU";display:block;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:var(--cream-ink);margin-bottom:3px}
+#msg.is-warn:not(:empty){background:color-mix(in srgb,var(--warn) 9%,var(--card));border-color:color-mix(in srgb,var(--warn) 38%,var(--line));border-bottom-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+#msg.is-warn:not(:empty)::before{content:"⚠ LƯU Ý MỤC TIÊU";color:var(--warn)}
+
+/* 3D Tactile Action Buttons */
+.parroto-cta-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 10px}
+#ai-import-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border:0;border-radius:16px;background:var(--cta);color:#fff;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:14.5px;font-weight:900;box-shadow:0 4px 0 var(--cta-deep);transition:transform .1s ease,box-shadow .1s ease,filter .15s ease}
+#ai-import-btn:hover{filter:brightness(1.04);box-shadow:0 4px 0 var(--cta-deep);border-color:transparent}
+#ai-import-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cta-deep)}
+#add{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:14.5px;font-weight:900;box-shadow:0 4px 0 var(--acc-deep);transition:transform .1s ease,box-shadow .1s ease,filter .15s ease}
+#add:hover{filter:brightness(1.04);box-shadow:0 4px 0 var(--acc-deep);border-color:transparent}
+#add:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc-deep)}
+#undo{height:44px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);font-weight:800}
+.auth-submit,.ai-btn-ok,.add-btn-ok,.sync-dialog-ok{border:0!important;border-radius:16px!important;background:var(--cta)!important;color:#fff!important;font-family:"Nunito","Be Vietnam Pro",sans-serif!important;font-weight:900!important;box-shadow:0 4px 0 var(--cta-deep)!important;transition:transform .1s ease,box-shadow .1s ease,filter .15s ease!important}
+.auth-submit:hover,.ai-btn-ok:hover,.add-btn-ok:hover,.sync-dialog-ok:hover{filter:brightness(1.04);box-shadow:0 4px 0 var(--cta-deep)!important}
+.auth-submit:active,.ai-btn-ok:active,.add-btn-ok:active,.sync-dialog-ok:active{transform:translateY(3px)!important;box-shadow:0 1px 0 var(--cta-deep)!important}
+.acc-close{border:0;border-radius:15px;background:var(--acc);color:#fff;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;box-shadow:0 4px 0 var(--acc-deep)}
+.acc-close:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc-deep)}
+.ai-chip-btn.primary{background:var(--cta);border-color:var(--cta);color:#fff;font-weight:800}
+.auth-card{border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:24px}
+
+/* Course Table & Pill Badges */
+.row{padding:8px 12px;border-bottom:1px solid var(--line)}
+.row.h{padding:10px 12px;font-size:11.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:var(--soft);color:var(--mute)}
+.row>input{border-radius:10px;border:1.5px solid var(--line);padding:5px 4px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:800}
+.row>input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 11%,var(--soft));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+.tag.e{background:color-mix(in srgb,var(--tag-e) 12%,var(--card));color:var(--tag-e);border-color:color-mix(in srgb,var(--tag-e) 26%,transparent)}
+.tag.s{background:color-mix(in srgb,var(--tag-s) 12%,var(--card));color:var(--tag-s);border-color:color-mix(in srgb,var(--tag-s) 26%,transparent)}
+.row .p{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.row .p.g7{background:var(--mint-bg);color:var(--mint)!important}
+.row .p.g6,.row .p.g5{background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc)!important}
+.row .p.g4,.row .p.g3{background:var(--cream-bg);color:var(--cream-ink)!important}
+.row .p.g2,.row .p.g1,.row .p.g0{background:color-mix(in srgb,var(--warn) 13%,var(--card));color:var(--warn)!important}
+
+/* Curriculum & Tuition Tactile Parity */
+.cur-stat,.cur-prog-wrap,.sem-card,.tu-list-card,.tu-cart,.sync-bar{border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px}
+.sync-bar{border-radius:16px;border-bottom-width:3px}
+.tu-hero{border:1.5px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-bottom:4px solid color-mix(in srgb,var(--acc) 45%,var(--line-deep));border-radius:22px;padding:16px 18px}
+.tu-total{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
+.cur-chip,.tu-sem-pill,.tu-act-btn{border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);font-weight:800}
+.tu-sem-pill[aria-pressed=true]{border-color:var(--acc);border-bottom-color:var(--acc-deep)}
+.cur-prog-bar{height:10px}
+.cur-prog-fill{background:linear-gradient(90deg,var(--acc),var(--mint))}
+.sem-score{border-radius:999px;padding:2px 9px;font-weight:800}
+
+/* Mobile Parroto Bottom Nav Bar & Compact Spacing */
+@media(max-width:639px){
+  .top-nav{border-radius:18px;border-bottom-width:3px}
+  .nav-tabs{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:7px 10px max(9px,env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1.5px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,42,.08)}
+  :root[data-theme=dark] .nav-tabs{background:#0b0b0d;border-top-color:var(--line);box-shadow:none}
+  .nav-indicator{top:7px;bottom:max(9px,env(safe-area-inset-bottom));left:10px;width:calc((100% - 20px)/3);border-radius:15px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid var(--acc);box-shadow:none}
+  .nav-tab{height:46px;font-size:12.5px}
+  .parroto-hero{gap:8px;margin:2px 0 10px}
+  .parroto-cta-bar #ai-import-btn,.parroto-cta-bar #add{flex:1 1 150px}
+}
+@media(max-width:479px){
+  .kpi{padding:11px 11px;border-radius:17px}
+  .kpi-ic{width:24px;height:24px;border-radius:8px}
+  .kpi-ic svg{width:13px;height:13px}
+  .kpi-label{font-size:10.5px}
+  .parroto-mission{padding:10px 12px;border-radius:16px}
+  .parroto-mint-pill{font-size:11.5px;padding:2px 9px}
+  .dropdown-trigger{border-radius:14px}
+}
 </style>
 </head>
 <body class="has-splash">
@@ -686,7 +815,21 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </header>
 <div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
-<div class="util-bar"><div class="mute" id="count"></div><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></div>
+<div class="parroto-hero">
+<div class="parroto-hero-text">
+<div class="parroto-eyebrow" id="hero-eyebrow">HỌC TẬP · MÔ PHỎNG GPA</div>
+<h2 class="parroto-greeting" id="hero-greeting">Chào bạn, BigBoss</h2>
+<div class="mute" id="count"></div>
+</div>
+<div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></div>
+</div>
+<div class="parroto-mission" aria-label="Tiến độ tín chỉ hoàn thành">
+<div class="parroto-mission-top">
+<span class="parroto-mission-title"><span class="parroto-mission-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5l2.1 4.2 4.6.7-3.3 3.2.8 4.6L9 13l-4.2 2.2.8-4.6L2.3 7.4l4.6-.7z"/></svg></span><span>Tiến độ chương trình</span></span>
+<span class="parroto-mint-pill" id="prog-pill">✓ 0/0 TC · 0%</span>
+</div>
+<div class="parroto-prog-track"><div class="parroto-prog-fill" id="prog-fill"></div></div>
+</div>
 <div class="card" id="conv" hidden></div>
 <!-- Lucian UX/UI Prompt #031 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#031 -->
 <div class="filters">
@@ -696,7 +839,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="dropdown" id="plan-dropdown"><label class="dropdown-label" id="plan-label">Cách gợi ý</label><select class="dropdown-native" id="plan" aria-hidden="true" tabindex="-1"><option value="0">Học đều các môn</option><option value="1" selected>Dồn sức vào môn dễ</option><option value="2">Ít môn phải đạt A nhất</option></select><button class="dropdown-trigger" id="plan-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="plan-list" aria-labelledby="plan-label plan-value"><span class="dropdown-value" id="plan-value"></span><svg class="dropdown-car" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg></button><ul class="dropdown-list" id="plan-list" role="listbox" tabindex="-1" aria-labelledby="plan-label"></ul></div>
 <div class="dropdown" id="floor-dropdown"><label class="dropdown-label" id="floor-label">Thấp nhất chấp nhận</label><select class="dropdown-native" id="floor" aria-hidden="true" tabindex="-1"></select><button class="dropdown-trigger" id="floor-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="floor-list" aria-labelledby="floor-label floor-value"><span class="dropdown-value" id="floor-value"></span><svg class="dropdown-car" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg></button><ul class="dropdown-list" id="floor-list" role="listbox" tabindex="-1" aria-labelledby="floor-label"></ul></div></div>
 <div class="kpis">
-<div class="card kpi kpi-cur"><div class="kpi-head"><span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 13l4-4 3 3 5-6"/><path d="M12 6h3v3"/></svg></span><span class="kpi-label">GPA hiện tại của kỳ</span></div>
+<div class="card kpi kpi-cur"><div class="kpi-head"><span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 13l4-4 3 3 5-6"/><path d="M12 6h3v3"/></svg></span><span class="kpi-label">GPA kỳ này</span></div>
 <!-- Lucian UX/UI Prompt #098 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#098 -->
 <span class="ux u098"><b id="cur" class="u098-num" data-label="GPA hiện tại của kỳ" role="img" aria-label="GPA hiện tại của kỳ"></b></span>
 <span class="mute" id="curn"></span></div>
@@ -705,12 +848,12 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <span class="ux u098"><b id="cum" class="u098-num" data-label="GPA tích lũy" role="img" aria-label="GPA tích lũy"></b></span><span class="mute" id="cumn"></span></div>
 <div class="card kpi kpi-target"><div class="kpi-head"><span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="6"/><circle cx="9" cy="9" r="2.2"/></svg></span><span class="kpi-label">GPA mục tiêu</span></div>
 <input id="target" type="text" inputmode="decimal" autocomplete="off" aria-label="GPA mục tiêu" placeholder="Nhập GPA…"><span class="mute">Nhập mục tiêu 0 – 4</span></div>
-<div class="card kpi kpi-need"><div class="kpi-head"><span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span><span class="kpi-label">Môn còn lại cần TB</span></div>
+<div class="card kpi kpi-need"><div class="kpi-head"><span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4 9h10M10 5l4 4-4 4"/></svg></span><span class="kpi-label">Cần đạt TB</span></div>
 <!-- Lucian UX/UI Prompt #098 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#098 -->
 <span class="ux u098"><b id="need" class="u098-num" data-label="Môn còn lại cần trung bình" role="img" aria-label="Môn còn lại cần trung bình"></b></span><span class="mute" id="needn"></span></div></div>
 <div id="msg" aria-live="polite"></div>
 <div class="card" id="rows"></div>
-<p class="bar"><button id="add">Thêm môn</button><button id="ai-import-btn" type="button" class="on">✨ Nhập môn bằng AI / Mẫu</button><button id="undo" hidden>Hoàn tác xoá</button></p>
+<p class="parroto-cta-bar"><button id="ai-import-btn" type="button" class="on">✨ Nhập môn bằng AI / Mẫu</button><button id="add">＋ Thêm môn</button><button id="undo" hidden>Hoàn tác xoá</button></p>
 <p class="mute" style="margin:0">Bỏ tích để không tính môn đó. Chọn điểm chữ sẽ điền điểm hệ 10 thấp nhất của mức đó. “Dễ, Vừa, Khó” dùng cho phần gợi ý.</p>
 </section>
 <section id="view-curriculum" class="tab-panel" role="tabpanel" aria-labelledby="nav-curriculum" hidden>
@@ -1467,7 +1610,7 @@ function calc(){
   if(plan)msg=`Đạt theo cột "Cần đạt" thì GPA là ${r2((dp+open.reduce((t,x,i)=>t+x.c*P[plan[i]],0))/(dc+oc))}.`;
  }
  if(miss)msg+=` <span class="bad">${miss} môn kỳ trước chưa có điểm nên không được tính.</span>`;
- renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;
+ renderRollingNumber($('need'),avg);$('needn').textContent=`${oc} tín chưa có điểm`;$('msg').innerHTML=msg;$('msg').classList.toggle('is-warn',msg.includes('class="bad"'));
  cur.forEach((x,j)=>{const i=open.indexOf(x),e=$('r'+j),g=plan&&i>=0?plan[i]:null;e.textContent=g===null?'':`${L[g]} (≥${MIN[g]})`;e.className=g===null?'p':'p g'+g});
  const _sc=getStorageScope();if(_sc){try{_sc.store.setItem(_sc.dataKey,JSON.stringify(D));scheduleSaveToast();if(!suppressSaveToast&&typeof scheduleCloudSave==='function')scheduleCloudSave()}catch(e){console.error('Không thể tự lưu dữ liệu GPA.',e);scheduleSaveToast(true)}}
  updateSyncStatusUI();updateAccountSummary();if(activeTab==='curriculum')renderCurriculum();else curriculumDirty=true;if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
@@ -1858,6 +2001,21 @@ function updateAccountSummary(){
    +`<div class="acc-stat"><span>Tín chỉ hoàn thành</span><b>${ov.doneCr}/${ov.totalCr} TC (${ov.pct}%)</b></div>`
    +`<div class="acc-stat"><span>Môn đã có điểm</span><b>${ov.doneCourses}/${ov.totalCourses} môn</b></div>`;
  }
+ const heroEy=$('hero-eyebrow'),heroGr=$('hero-greeting'),pPill=$('prog-pill'),pFill=$('prog-fill');
+ if(heroEy||heroGr){
+  const now=new Date();
+  const days=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];
+  const semIdx=+$('ky')?.value||0;
+  if(heroEy)heroEy.textContent=`${days[now.getDay()]}, ${now.getDate()} THÁNG ${now.getMonth()+1} · KỲ ${semIdx+1}`;
+  if(heroGr){
+   const hr=now.getHours();
+   const greet=hr<12?'Chào buổi sáng':(hr<18?'Chào buổi chiều':'Chào buổi tối');
+   const disp=(typeof currentSession!=='undefined'&&currentSession?.displayName)?currentSession.displayName:'BigBoss';
+   heroGr.textContent=`${greet}, ${disp}`;
+  }
+ }
+ if(pPill)pPill.textContent=`✓ ${ov.doneCr}/${ov.totalCr} TC · ${ov.pct}%`;
+ if(pFill)pFill.style.width=`${Math.max(0,Math.min(100,ov.pct))}%`;
 }
 function updateCurToggleAllLabel(){
  const btn=$('cur-toggle-all');
@@ -2423,7 +2581,7 @@ function applyTheme(mode,save=true){
  const m=(mode==='light'||mode==='dark')?mode:'auto';
  const eff=m==='auto'?(darkMedia.matches?'dark':'light'):m;
  document.documentElement.dataset.theme=eff;
- const meta=$('meta-theme-color');if(meta)meta.content=eff==='dark'?'#000000':'#f4f6fa';
+ const meta=$('meta-theme-color');if(meta)meta.content=eff==='dark'?'#000000':'#F8FAFC';
  if(save){try{localStorage.setItem(THEME_KEY,m)}catch(e){}}
  document.querySelectorAll('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===m)));
  const atb=$('auth-theme-toggle');
