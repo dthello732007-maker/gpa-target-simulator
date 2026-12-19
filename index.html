@@ -65,9 +65,12 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .util-bar .bar{gap:7px}
 .util-bar button{padding:6px 11px;font-size:13px;font-weight:600}
 .account-dialog{width:min(420px,calc(100vw - 24px));max-height:min(88vh,760px);padding:16px 16px 18px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);overflow-y:auto;will-change:transform,opacity}
-.account-dialog[open]{animation:acc-pop .2s cubic-bezier(.22,1,.36,1) both}
+.account-dialog[open]{animation:acc-pop .22s cubic-bezier(.22,1,.36,1) both;overscroll-behavior:contain}
 @keyframes acc-pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
-.account-dialog::backdrop{background:rgba(10,18,34,.46)}
+html.modal-open,body.modal-open,html:has(dialog[open]),body:has(dialog[open]){overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}
+dialog[open]{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);touch-action:none;overscroll-behavior:none}
+.account-dialog::backdrop{background:rgba(10,18,34,.44)}
 .acc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .acc-head-info{flex:1;min-width:0}
 .acc-head-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
@@ -1082,7 +1085,6 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="acc-x" id="account-close" aria-label="Đóng">✕</button>
 <input type="file" id="avatar-file-input" accept="image/*" hidden>
 </div>
-<div class="acc-stats" id="acc-stats"></div>
 <div class="acc-sec-label">Giao diện</div>
 <div class="acc-group">
 <div class="acc-theme-row"><span>Chế độ màu</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
@@ -1127,6 +1129,10 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="acc-foot-btn" data-acc-act="reset">Khôi phục gốc</button>
 <button type="button" class="acc-foot-btn is-logout" data-acc-act="logout"><span id="acc-logout-label">Đăng xuất</span></button>
 </div>
+</dialog>
+<dialog class="account-dialog" id="conv-dialog" aria-labelledby="conv-dialog-title">
+<div class="acc-head" style="margin-bottom:10px"><div class="acc-head-info"><h2 id="conv-dialog-title">Bảng quy đổi điểm</h2><div class="mute" style="font-size:12px">Thang điểm 10 ↔ Điểm chữ ↔ Hệ 4</div></div><button type="button" class="acc-x" id="conv-close" aria-label="Đóng">✕</button></div>
+<div id="conv-dialog-body"></div>
 </dialog>
 <dialog class="add-dialog" id="security-dialog" aria-labelledby="sec-title">
 <h2 id="sec-title">Đổi mật khẩu</h2>
@@ -2467,17 +2473,27 @@ function pushNavHash(kind,hash){
  }catch(e){}
 }
 function popNavHash(expectedHash){
+ syncModalScrollLock();
  if(closingFromPop)return;
  try{
   if(location.hash===expectedHash){
-   ignorePopCount++;
-   history.back();
+   const keepHash=(activeTab==='curriculum'||activeTab==='tuition')?'#'+activeTab:'#home';
+   history.replaceState({bigboss:activeTab==='calc'?'home':activeTab},'',location.pathname+location.search+keepHash);
   }
  }catch(e){}
+}
+function syncModalScrollLock(){
+ const anyOpen=!!document.querySelector('dialog[open]');
+ document.documentElement.classList.toggle('modal-open',anyOpen);
+ document.body.classList.toggle('modal-open',anyOpen);
 }
 function openAppDialog(dialog){
  if(!dialog||dialog.open)return;
  dialog.showModal();
+ syncModalScrollLock();
+ if((activeTab==='curriculum'||activeTab==='tuition')&&location.hash!=='#'+activeTab&&!location.hash.startsWith('#modal-')){
+  pushNavHash(activeTab,'#'+activeTab);
+ }
  pushNavHash('modal','#modal-'+dialog.id);
 }
 function setActiveTab(tab,persist=true,fromBack=false){
@@ -2512,7 +2528,7 @@ function setActiveTab(tab,persist=true,fromBack=false){
 function syncCurFilterUI(){
  document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.curFilter===curFilter)));
 }
-document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>setActiveTab(btn.dataset.tab,true)));
+document.querySelectorAll('.nav-tab[data-tab]').forEach(btn=>btn.addEventListener('click',()=>setActiveTab(btn.dataset.tab,true)));
 $('cur-search')?.addEventListener('input',e=>{curSearchText=e.target.value;saveUiState();renderCurriculum(false)});
 $('cur-search-clear')?.addEventListener('click',()=>{
  const inp=$('cur-search');if(!inp)return;
@@ -2575,10 +2591,13 @@ function ensureInitialCurriculumHistory(){
 }
 ['click','touchend','keydown'].forEach(ev=>window.addEventListener(ev,ensureInitialCurriculumHistory,{once:true,capture:true,passive:true}));
 const accountDialog=$('account-dialog'),accountBtn=$('account-btn');
+const convDialog=$('conv-dialog');
+$('conv-close')?.addEventListener('click',()=>convDialog?.close());
+convDialog?.addEventListener('click',e=>{if(e.target===convDialog)convDialog.close()});
 function getOpenModal(){
- return [accountDialog,installDialog,syncConfirmDialog,resetDialog].find(d=>d&&d.open)||null;
+ return [accountDialog,convDialog,installDialog,syncConfirmDialog,resetDialog,$('add-course-dialog'),$('security-dialog'),$('ai-import-dialog'),$('topup-dialog')].find(d=>d&&d.open)||null;
 }
-[accountDialog,installDialog,syncConfirmDialog,resetDialog].forEach(d=>{
+[accountDialog,convDialog,installDialog,syncConfirmDialog,resetDialog,$('add-course-dialog'),$('security-dialog'),$('ai-import-dialog'),$('topup-dialog')].forEach(d=>{
  d?.addEventListener('close',()=>popNavHash('#modal-'+d.id));
 });
 function handleAppBack(fromPop){
@@ -2650,7 +2669,11 @@ accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListe
  requestAnimationFrame(()=>{
   if(act==='calc'||act==='curriculum'||act==='tuition')setActiveTab(act,true);
   else if(act==='install')$('install-app')?.click();
-  else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
+  else if(act==='tbl'){
+   const body=$('conv-dialog-body'),tbl=$('conv')?.querySelector('table');
+   if(body&&tbl&&convDialog){body.innerHTML='';body.appendChild(tbl.cloneNode(true));openAppDialog(convDialog)}
+   else $('tbl')?.click();
+  }
   else if(act==='security')openSecurityDialog();
   else if(act==='restore-backup')restoreAutoBackup();
   else if(act==='reset')openConfirmDialog('reset');
