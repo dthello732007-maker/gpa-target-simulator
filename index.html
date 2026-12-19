@@ -2766,9 +2766,11 @@ function updateAuthCloudNote(){
 }
 function mapCloudAuthErr(msg){
  const s=String(msg||'').toLowerCase();
- if(s.includes('already registered')||s.includes('already exists'))return'Tên đăng nhập này đã tồn tại.';
- if(s.includes('invalid login')||s.includes('invalid credentials'))return'Tên đăng nhập hoặc mật khẩu không đúng.';
- if(s.includes('password')&&s.includes('6'))return'Mật khẩu cần tối thiểu 6 ký tự.';
+ if(s.includes('already registered')||s.includes('already exists'))return'Email hoặc tên đăng nhập này đã tồn tại.';
+ if(s.includes('invalid login')||s.includes('invalid credentials'))return'Sai thông tin đăng nhập hoặc mật khẩu.';
+ if(s.includes('unable to validate email')||s.includes('invalid email')||s.includes('invalid format'))return'Email không hợp lệ. Vui lòng kiểm tra lại định dạng email.';
+ if(s.includes('rate limit')||s.includes('too many requests'))return'Bạn thao tác quá nhanh. Vui lòng đợi khoảng 1 phút rồi thử lại.';
+ if(s.includes('password')&&(s.includes('6')||s.includes('weak')||s.includes('short')))return'Mật khẩu cần tối thiểu 6 ký tự.';
  if(s.includes('email not confirmed'))return'Hãy tắt mục Confirm email trong Supabase Auth để đăng nhập ngay.';
  return msg||'Không thể kết nối máy chủ đám mây. Kiểm tra mạng và thử lại.';
 }
@@ -3100,6 +3102,13 @@ function parseRecoveryHash(){
  }
  return null;
 }
+const EMAIL_MAP_KEY='gpa-email-map-v1';
+function loadEmailMap(){try{const o=JSON.parse(localStorage.getItem(EMAIL_MAP_KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function rememberUserEmail(username,email){
+ const u=String(username||'').trim().toLowerCase(),em=String(email||'').trim().toLowerCase();
+ if(!u||!em||!em.includes('@'))return;
+ try{const m=loadEmailMap();m[u]=em;localStorage.setItem(EMAIL_MAP_KEY,JSON.stringify(m))}catch(e){}
+}
 async function resolveLoginEmail(rawId){
  const s=String(rawId||'').trim().toLowerCase();
  if(!s)return'';
@@ -3114,10 +3123,16 @@ async function resolveLoginEmail(rawId){
    });
    if(res.ok){
     const val=await res.json();
-    if(typeof val==='string'&&val.includes('@'))return val.trim().toLowerCase();
+    if(typeof val==='string'&&val.includes('@')){
+     const found=val.trim().toLowerCase();
+     rememberUserEmail(s,found);
+     return found;
+    }
    }
   }catch(e){}
  }
+ const mapped=loadEmailMap()[s];
+ if(mapped&&mapped.includes('@'))return mapped;
  return usernameToEmail(s);
 }
 async function cloudUpdatePassword(newPassword,token){
@@ -3171,10 +3186,10 @@ $('auth-forgot-form')?.addEventListener('submit',async e=>{
  if($('auth-forgot-ok'))$('auth-forgot-ok').textContent='';
  try{
   const email=await resolveLoginEmail(raw);
-  if(email.endsWith('@bigboss.app')){
-   showAuthErr('auth-forgot-err','Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục. Hãy nhập email thật bạn đã đăng ký.');
-   return;
-  }
+   if(email.endsWith('@bigboss.app')){
+    showAuthErr('auth-forgot-err',raw.includes('@')?'Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục.':'Chưa tìm thấy email cho tên đăng nhập này. Hãy nhập trực tiếp Email thật bạn đã đăng ký.');
+    return;
+   }
   const redirectTo=location.origin+location.pathname;
   const res=await fetch(`${cfg.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,{
    method:'POST',
@@ -3264,13 +3279,16 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
    const meta=data.user?.user_metadata||{};
    const uname=(meta.username||rawU.split('@')[0]).trim().toLowerCase();
    const displayName=(meta.display_name||uname).trim();
+   rememberUserEmail(uname,loginEmail);
    const session={
     role:'user',username:uname,displayName,email:loginEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    enterWorkspace(session,true,{pullCloud:true});
   }catch(err){
-   showAuthErr('auth-login-err',err.message||'Đăng nhập thất bại.');
+   const base=err.message||'Đăng nhập thất bại.';
+   const hint=(!rawU.includes('@')&&base.includes('Sai thông tin'))?' (Nếu bạn đăng ký kèm Email, hãy thử nhập Email thật để đăng nhập.)':'';
+   showAuthErr('auth-login-err',base+hint);
   }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
   return;
  }
@@ -3300,6 +3318,7 @@ $('auth-reg-form')?.addEventListener('submit',async e=>{
    if(!data.access_token||!data.user?.id){
     showAuthErr('auth-reg-err','Hãy tắt mục Confirm email trong Supabase Auth rồi thử lại.');return;
    }
+   rememberUserEmail(u,authEmail);
    const session={
     role:'user',username:u,displayName:name,email:authEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
