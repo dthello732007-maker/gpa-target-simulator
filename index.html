@@ -19,9 +19,10 @@
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=eff;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':'#FFF8EB'}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');var xOn=xm===null?'1':(xm==='1'?'1':'0');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=xOn;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':(xOn==='1'?'#FFF8EB':'#F8FAFC')}catch(e){}})()</script>
 <style>
-:root{--bg:#FFF8EB;--card:#FFFFFF;--ink:#20453E;--mute:#58716B;--line:#DFEAE4;--line-deep:#C8D8D0;--soft:#F9EFE0;--acc:#1B7A6C;--acc-deep:#13584E;--cta:#FF7A45;--cta-deep:#D95322;--mint:#159A73;--mint-bg:#E3F6EE;--cream-bg:#FFF2CD;--cream-line:#F3DA93;--cream-ink:#9E6700;--peach-bg:#FFE3D8;--peach-line:#F3C9B8;--sky-bg:#DDF3FE;--sky-line:#C2E5F9;--warn:#E05252;--warn-deep:#BD3636;--on-acc:#fff;--tag-e:#7C5CD6;--tag-s:#DF5A8E;--grade-a:#159A73;--grade-c:#D98200;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
+:root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--peach-bg:#FFF4ED;--peach-line:#FED7AA;--sky-bg:#E0F2FE;--sky-line:#BAE6FD;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
+:root[data-xmas="1"]:not([data-theme=dark]){--bg:#FFF8EB;--card:#FFFFFF;--ink:#20453E;--mute:#58716B;--line:#DFEAE4;--line-deep:#C8D8D0;--soft:#F9EFE0;--acc:#1B7A6C;--acc-deep:#13584E;--cta:#FF7A45;--cta-deep:#D95322;--mint:#159A73;--mint-bg:#E3F6EE;--cream-bg:#FFF2CD;--cream-line:#F3DA93;--cream-ink:#9E6700;--peach-bg:#FFE3D8;--peach-line:#F3C9B8;--sky-bg:#DDF3FE;--sky-line:#C2E5F9;--warn:#E05252;--warn-deep:#BD3636;--on-acc:#fff;--tag-e:#7C5CD6;--tag-s:#DF5A8E;--grade-a:#159A73;--grade-c:#D98200}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--peach-bg:#1D1614;--peach-line:#3A2822;--sky-bg:#111C22;--sky-line:#1F3542;--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}}
 :root[data-theme=dark]{--peach-bg:#1D1614;--peach-line:#3A2822;--sky-bg:#111C22;--sky-line:#1F3542;--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito","Be Vietnam Pro",sans-serif;-webkit-font-smoothing:antialiased}
@@ -749,7 +750,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .kpi-target .kpi-ic{background:color-mix(in srgb,var(--cta) 15%,var(--card));color:var(--cta)}
 .kpi-need .kpi-ic{background:color-mix(in srgb,var(--tag-e) 14%,var(--card));color:var(--tag-e)}
 .kpi-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-.kpi.kpi-target{background:linear-gradient(155deg,var(--peach-bg),color-mix(in srgb,var(--peach-bg) 42%,var(--card)));border-color:var(--peach-line);border-bottom-color:color-mix(in srgb,var(--peach-line) 85%,var(--cta-deep))}
+.kpi.kpi-target{background:var(--card);border-color:color-mix(in srgb,var(--cta) 38%,var(--line));border-bottom-color:color-mix(in srgb,var(--cta) 55%,var(--line-deep))}
+:root[data-xmas="1"]:not([data-theme=dark]) .kpi.kpi-target{background:linear-gradient(155deg,var(--peach-bg),color-mix(in srgb,var(--peach-bg) 42%,var(--card)));border-color:var(--peach-line);border-bottom-color:color-mix(in srgb,var(--peach-line) 85%,var(--cta-deep))}
 .kpi-target .kpi-label{color:var(--cta)}
 .kpi input{border-radius:12px;border:1.5px solid var(--line);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;color:var(--cta)}
 .kpi input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft)}
@@ -807,7 +809,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .account-dialog .sync-bar{padding:10px 11px;margin:0 0 12px;border-radius:14px;border:1px solid var(--line);border-bottom-width:1px;background:var(--soft);box-shadow:none;gap:8px}
 .account-dialog .sync-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .account-dialog .sync-btn{width:100%;justify-content:center;height:33px;padding:0 8px;font-size:12px;background:var(--card)}
-.tu-hero{background:linear-gradient(145deg,var(--sky-bg),color-mix(in srgb,var(--sky-bg) 32%,var(--card)));border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 82%,var(--acc));border-radius:22px;padding:16px 18px}
+.tu-hero{border:1.5px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-bottom:4px solid color-mix(in srgb,var(--acc) 45%,var(--line-deep));border-radius:22px;padding:16px 18px}
+:root[data-xmas="1"]:not([data-theme=dark]) .tu-hero{background:linear-gradient(145deg,var(--sky-bg),color-mix(in srgb,var(--sky-bg) 32%,var(--card)));border-color:var(--sky-line);border-bottom-color:color-mix(in srgb,var(--sky-line) 82%,var(--acc))}
 .tu-total{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
 .cur-chip,.tu-sem-pill,.tu-act-btn{border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);font-weight:800}
 .tu-sem-pill[aria-pressed=true]{border-color:var(--acc);border-bottom-color:var(--acc-deep)}
@@ -1049,6 +1052,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="acc-head"><button type="button" class="acc-avatar-btn" id="acc-avatar-btn" title="Chọn ảnh đại diện từ thư viện" aria-label="Chọn ảnh đại diện từ thư viện"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><span class="acc-cam" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7.5A2 2 0 0 1 5 5.5h1.6l1.1-1.5h4.6l1.1 1.5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="11" r="2.7"/></svg></span></button><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div><span class="acc-role" id="acc-role-badge">Tài khoản chính</span><div class="acc-avatar-links"><button type="button" class="acc-mini-btn" id="acc-avatar-pick">Đổi ảnh đại diện</button><button type="button" class="acc-mini-btn bad" id="acc-avatar-reset" hidden>Về mặc định</button></div></div><input type="file" id="avatar-file-input" accept="image/*" hidden></div>
 <div class="acc-stats" id="acc-stats"></div>
 <div class="acc-theme-row"><span>Giao diện</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
+<div class="acc-theme-row"><span>🎄 Màu Giáng sinh</span><div class="theme-seg" role="group" aria-label="Bật tắt màu Giáng sinh"><button type="button" class="theme-btn" data-set-xmas="0" aria-pressed="false">Tắt</button><button type="button" class="theme-btn" data-set-xmas="1" aria-pressed="true">Bật</button></div></div>
 <div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <div class="acc-admin-box" id="acc-admin-gift" hidden>
 <div class="acc-admin-title">🎁 Tặng lượt quét AI (Admin BigBoss)</div>
@@ -2895,23 +2899,34 @@ $('tu-cart')?.addEventListener('click',e=>{
 syncCurFilterUI();
 setActiveTab(activeTab,false);
 
-const THEME_KEY='gpa-theme-v1';
+const THEME_KEY='gpa-theme-v1',XMAS_KEY='gpa-xmas-v1';
 const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return(t==='light'||t==='dark')?t:'auto'}catch(e){return'auto'}}
+function getSavedXmas(){try{const x=localStorage.getItem(XMAS_KEY);return x===null?'1':(x==='1'?'1':'0')}catch(e){return'1'}}
 function isDarkActive(){return document.documentElement.dataset.theme==='dark'}
+function syncThemeMeta(){const meta=$('meta-theme-color');if(meta)meta.content=isDarkActive()?'#000000':(document.documentElement.dataset.xmas==='1'?'#FFF8EB':'#F8FAFC')}
+function applyXmas(val,save=true){
+ const x=val==='0'?'0':'1';
+ document.documentElement.dataset.xmas=x;
+ if(save){try{localStorage.setItem(XMAS_KEY,x)}catch(e){}}
+ document.querySelectorAll('[data-set-xmas]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setXmas===x)));
+ syncThemeMeta();
+}
 function applyTheme(mode,save=true){
  const m=(mode==='light'||mode==='dark')?mode:'auto';
  const eff=m==='auto'?(darkMedia.matches?'dark':'light'):m;
  document.documentElement.dataset.theme=eff;
- const meta=$('meta-theme-color');if(meta)meta.content=eff==='dark'?'#000000':'#FFF8EB';
  if(save){try{localStorage.setItem(THEME_KEY,m)}catch(e){}}
  document.querySelectorAll('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setTheme===m)));
  const atb=$('auth-theme-toggle');
  if(atb){const dk=eff==='dark';atb.textContent=dk?'☀':'☾';atb.title=dk?'Chuyển sang Chế độ sáng':'Chuyển sang Chế độ tối'}
+ syncThemeMeta();
 }
 darkMedia.addEventListener?.('change',()=>{if(getSavedTheme()==='auto')applyTheme('auto',false)});
 document.querySelectorAll('[data-set-theme]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.setTheme,true)));
+document.querySelectorAll('[data-set-xmas]').forEach(b=>b.addEventListener('click',()=>applyXmas(b.dataset.setXmas,true)));
 $('auth-theme-toggle')?.addEventListener('click',()=>applyTheme(isDarkActive()?'light':'dark',true));
+applyXmas(getSavedXmas(),false);
 applyTheme(getSavedTheme(),false);
 
 function updateCloudBadgeUI(){
