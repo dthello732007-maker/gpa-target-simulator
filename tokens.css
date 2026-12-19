@@ -12,16 +12,16 @@
   --ux-line-2:var(--line);
   --ux-accent:var(--acc);
   --ux-accent-2:var(--acc);
-  --ux-accent-soft:rgba(14,165,233,.13);
+  --ux-accent-soft:rgba(27,122,108,.12);
   --ux-accent-ink:#fff;
-  --ux-mint:#10b981;
+  --ux-mint:#159a73;
   --ux-warn:#f59e0b;
   --ux-danger:var(--warn);
   --ux-glass:rgba(255,255,255,.72);
   --ux-glass-line:rgba(255,255,255,.92);
   --ux-shadow:rgba(15,23,42,.10);
   --ux-shadow-strong:rgba(15,23,42,.22);
-  --ux-grad:linear-gradient(120deg,#0ea5e9,#10b981 55%,#ff6b1a);
+  --ux-grad:linear-gradient(120deg,#1b7a6c,#159a73 55%,#ff7a45);
   --ux-ease:cubic-bezier(.2,.8,.2,1);
   --ux-spring:cubic-bezier(.34,1.45,.64,1);
 }
