@@ -760,35 +760,35 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .parroto-mint-pill{font-size:11.5px;padding:2px 9px}
   .dropdown-trigger{border-radius:14px}
 }
-/* Desktop Left Vertical Sidebar with Tactile Parroto Hover UI/UX */
-@media(min-width:900px){
-  main{max-width:1420px;margin:0 auto;padding:18px 24px 32px 262px}
-  .top-nav{position:fixed;top:16px;left:16px;bottom:16px;width:228px;margin:0;padding:14px 10px;display:flex;flex-direction:column;border-radius:24px;background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);box-shadow:0 12px 32px -12px rgba(15,23,42,.08);z-index:1500}
-  :root[data-theme=dark] .top-nav{background:#0e0e11;border-color:var(--line);border-bottom-color:var(--line-deep);box-shadow:none}
-  .nav-tabs{display:flex;flex-direction:column;align-items:stretch;gap:6px;height:100%;padding:0;background:transparent;border:0;border-radius:0}
-  .nav-indicator{top:0;left:0;right:0;bottom:auto;width:100%;height:46px;border-radius:15px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:2px solid var(--acc);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 26%,transparent);transition:transform .34s cubic-bezier(.34,1.28,.64,1)}
-  .nav-tabs[data-active=calc] .nav-indicator{transform:translateY(0)}
-  .nav-tabs[data-active=curriculum] .nav-indicator{transform:translateY(52px)}
-  .nav-tabs[data-active=tuition] .nav-indicator{transform:translateY(104px)}
-  .nav-tab{position:relative;justify-content:flex-start;height:46px;padding:0 14px;gap:11px;border-radius:15px;font-size:14.5px;transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s ease,color .2s ease,border-color .2s ease}
-  .nav-tab:not(.nav-account)::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:20px;border-radius:999px;background:var(--acc);transform:translateY(-50%) scaleY(0);opacity:0;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
-  .nav-tab:not(.nav-account):hover{background:color-mix(in srgb,var(--acc) 8%,var(--soft));color:var(--ink);transform:translateX(4px)}
-  .nav-tab:not(.nav-account):hover::before{transform:translateY(-50%) scaleY(1);opacity:1}
-  .nav-tab:not(.nav-account):hover svg{transform:scale(1.18) rotate(-6deg);color:var(--acc)}
-  .nav-tab:not(.nav-account)[aria-selected=true]{color:var(--acc)}
-  .nav-tab:not(.nav-account)[aria-selected=true]:hover{background:transparent;transform:translateX(2px)}
-  .nav-tab:not(.nav-account)[aria-selected=true]::before{opacity:0}
-  .nav-tab:not(.nav-account):active{transform:translateX(2px) scale(.975)}
-  .nav-tab svg{width:19px;height:19px;transition:transform .28s cubic-bezier(.34,1.56,.64,1),color .2s ease}
-  .nav-account{margin-top:auto;height:auto;padding:10px 11px;gap:10px;border-radius:17px;background:var(--soft);border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
-  .nav-account:hover{background:var(--card);border-color:var(--acc);border-bottom-color:var(--acc-deep);transform:translateY(-2px);box-shadow:0 8px 18px -10px color-mix(in srgb,var(--acc) 45%,transparent)}
-  .nav-account:hover .account-avatar{transform:scale(1.08) rotate(-3deg)}
-  .nav-account:active{transform:translateY(1px)}
-  .nav-account .account-avatar{width:34px;height:34px;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
-  .nav-account .brand-icon,.nav-account .avatar-initial{width:34px;height:34px;font-size:13px}
-  .nav-account .account-dot{width:9px;height:9px}
-  .nav-acc-label .brand-name{font-size:14px}
-  .nav-acc-label .account-sub{font-size:11px}
+/* Desktop Horizontal Top Nav & Web UI Polish */
+@media(min-width:640px){
+  main{max-width:1180px;margin:0 auto;padding:14px 18px 40px}
+  .top-nav{position:sticky;top:10px;z-index:1500;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  :root[data-theme=dark] .top-nav{background:rgba(14,14,17,.88)}
+  .nav-tab:hover{background:color-mix(in srgb,var(--acc) 7%,transparent);color:var(--ink)}
+  .nav-tab:hover svg{transform:scale(1.08)}
+  .nav-account{border:1px solid transparent;transition:background-color .18s ease,border-color .18s ease,transform .14s ease}
+  .nav-account:hover{background:var(--card);border-color:var(--line)}
+  .row{grid-template-columns:20px minmax(220px,1fr) 62px 82px 76px 42px 82px 104px 30px;padding:9px 14px}
+  .row.h{padding:11px 14px}
+  .u435{height:76px;bottom:18px;right:18px}
+  .u435 .u435-rg{bottom:0}
+  .ai-dialog{width:min(680px,calc(100vw - 24px))}
+}
+#reset{color:var(--cream-ink);background:var(--cream-bg);border-color:var(--cream-line);border-bottom-color:color-mix(in srgb,var(--cream-ink) 38%,var(--cream-line))}
+#clear-all-courses{color:var(--warn);background:color-mix(in srgb,var(--warn) 7%,var(--card));border-color:color-mix(in srgb,var(--warn) 28%,var(--line));border-bottom-color:color-mix(in srgb,var(--warn) 42%,var(--line))}
+/* AI Import Step 2: 10-pt & letter grade input controls */
+.ai-rev-ctrls{display:grid;grid-template-columns:minmax(130px,1.25fr) auto 74px 72px auto;gap:6px;align-items:center}
+.ai-score-inp{width:100%;height:32px;padding:0 7px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.ai-score-inp:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--ux-accent-soft)}
+.ai-rev-top-right{display:flex;align-items:center;gap:6px;flex:none}
+@media(max-width:560px){
+  .ai-rev-ctrls{grid-template-columns:minmax(0,1fr) auto}
+  .ai-score-inp,.ai-rev-ctrls [data-ai-letter-wrap]{grid-column:auto}
+  .ai-rev-grades{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;grid-column:1/-1;align-items:center}
+}
+@media(min-width:561px){
+  .ai-rev-grades{display:contents}
 }
 </style>
 </head>
@@ -862,7 +862,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <h1 class="parroto-greeting" id="hero-greeting">Chào bạn, BigBoss</h1>
 <div class="mute" id="count"></div>
 </div>
-<div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="clear-all-courses" type="button">Xóa hết môn</button></div></div>
+<div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl" type="button">Bảng quy đổi</button><button id="reset" type="button">Khôi phục gốc</button><button id="clear-all-courses" type="button">Xóa hết môn</button></div></div>
 </div>
 <div class="parroto-mission" aria-label="Tiến độ tín chỉ hoàn thành">
 <div class="parroto-mission-top">
@@ -1008,7 +1008,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="add-err" id="ai-err-1" role="alert"></div>
 </div>
 <div class="ai-body" id="ai-step-2" hidden>
-<div class="ai-ask-banner" id="ai-ask-banner">Đã đọc được <b id="ai-found-cnt">0 môn</b>. Trong danh sách này <b>có môn nào có Tín chỉ thực hành (×2.5), Phòng máy, Đồ án (×1.5) hay Thực tập không?</b> Hãy rà nhanh bên dưới để Tab Học phí tính chuẩn nhé!</div>
+<div class="ai-ask-banner" id="ai-ask-banner">Đã đọc được <b id="ai-found-cnt">0 môn</b>. Trong danh sách này <b>có môn nào có Tín chỉ thực hành (×2.5), Phòng máy, Đồ án (×1.5) hay Thực tập không?</b> Bạn cũng có thể nhập luôn <b>Điểm hệ 10 / Điểm chữ</b> bên dưới nếu đã có điểm!</div>
 <div class="ai-review-list" id="ai-review-list"></div>
 <div class="ai-mode-row">
 <label class="ai-mode-opt"><input type="radio" name="ai-mode" value="merge" checked><span>Gộp thêm vào chương trình</span></label>
@@ -3346,13 +3346,18 @@ function renderAiReviewList(){
  list.innerHTML=aiDraftItems.map((it,idx)=>{
   const catOpts=Object.entries(TU_CAT_LABELS).map(([k,lbl])=>`<option value="${k}"${it.cat===k?' selected':''}>${lbl}</option>`).join('');
   const tagInfo=getCourseTag({n:it.n,t:it.t});
+  const g=it.d!==''&&it.d!=null&&Number.isFinite(Number(it.d))?grade(Number(it.d)):'';
+  const letterOpts=`<option value="">--</option>`+L.map((l,i)=>`<option value="${i}"${g===i?' selected':''}>${l}</option>`).reverse().join('');
   return`<div class="ai-rev-item${it.th>0?' has-th':''}" data-ai-idx="${idx}">
-<div class="ai-rev-top"><span class="ai-rev-title">${esc(it.n)}</span><span class="ai-rev-sub">Kỳ ${it.sem+1} · ${it.c} TC${it.d!==''?' · '+it.d+'đ':''}</span></div>
+<div class="ai-rev-top"><span class="ai-rev-title">${esc(it.n)}</span><span class="ai-rev-top-right"><span class="ai-rev-sub">Kỳ ${it.sem+1} · ${it.c} TC</span><button type="button" class="ai-rev-del" data-ai-del="${idx}" aria-label="Bỏ môn này">✕</button></span></div>
 <div class="ai-rev-ctrls">
 <select class="dropdown-native" data-cselect="tu" data-ai-cat="${idx}" aria-label="Nhóm học phần">${catOpts}</select>
 <span class="ai-th-step" title="Số tín chỉ thực hành"><span>TH</span><button type="button" data-ai-th-dec="${idx}" aria-label="Giảm TC thực hành">−</button><span>${fmtNum(it.th)}</span><button type="button" data-ai-th-inc="${idx}" aria-label="Tăng TC thực hành">+</button></span>
+<div class="ai-rev-grades">
+<input type="text" inputmode="decimal" class="ai-score-inp" data-ai-score="${idx}" value="${esc(it.d??'')}" placeholder="Hệ 10" aria-label="Điểm hệ 10">
+<span data-ai-letter-wrap><select class="dropdown-native${g===''?'':' g'+g}" data-cselect="tu" data-ai-letter="${idx}" aria-label="Điểm chữ">${letterOpts}</select></span>
 <button type="button" class="tag tag-btn${tagInfo[1]?' '+tagInfo[1]:''}" data-ai-tag="${idx}" title="Bấm để đổi nhãn">${esc(tagInfo[0])}</button>
-<button type="button" class="ai-rev-del" data-ai-del="${idx}" aria-label="Bỏ môn này">✕</button>
+</div>
 </div></div>`;
  }).join('')||'<div class="cur-empty">Danh sách trống. Hãy quay lại bước 1 để nhập môn.</div>';
  enhanceCustomSelects(list);
@@ -3405,7 +3410,7 @@ $('ai-parse-btn')?.addEventListener('click',async()=>{
  $('ai-err-1').textContent='';
  if(!raw&&!aiSelectedImgFile){$('ai-err-1').textContent='Hãy dán danh sách môn (hoặc bấm "Dán mẫu thử") trước khi phân tích.';return}
  if(aiSelectedImgFile&&!gemKey){$('ai-err-1').textContent='Để đọc trực tiếp từ ảnh, hãy dán Gemini API Key (hoặc gửi ảnh cho ChatGPT bằng nút "Copy Prompt cho ChatGPT" ở trên).';return}
- setAuthBusy('ai-parse-btn',true,'Đang phân tích…','Phân tích danh sách →');
+ setAuthBusy('ai-parse-btn',true,'Đang phân tích…','Phân tích →');
  try{
   let parsedText=raw;
   if(gemKey&&(aiSelectedImgFile||!raw.includes('|'))){
@@ -3417,7 +3422,7 @@ $('ai-parse-btn')?.addEventListener('click',async()=>{
   setAiStep(2);
  }catch(err){
   $('ai-err-1').textContent=err.message||'Không thể phân tích danh sách.';
- }finally{setAuthBusy('ai-parse-btn',false,'Đang phân tích…','Phân tích danh sách →')}
+ }finally{setAuthBusy('ai-parse-btn',false,'Đang phân tích…','Phân tích →')}
 });
 $('ai-review-list')?.addEventListener('click',e=>{
  const dec=e.target.closest('[data-ai-th-dec]');
@@ -3429,9 +3434,42 @@ $('ai-review-list')?.addEventListener('click',e=>{
  const del=e.target.closest('[data-ai-del]');
  if(del){aiDraftItems.splice(+del.dataset.aiDel,1);renderAiReviewList()}
 });
+$('ai-review-list')?.addEventListener('input',e=>{
+ const idx=e.target.dataset?.aiScore;
+ if(idx===undefined||!aiDraftItems[+idx])return;
+ const raw=(e.target.value||'').trim().replace(',','.');
+ const letterSel=$('ai-review-list').querySelector(`[data-ai-letter="${idx}"]`);
+ if(raw===''){
+  aiDraftItems[+idx].d='';
+  if(letterSel){letterSel.value='';letterSel.className='dropdown-native';syncCustomSelect(letterSel)}
+  return;
+ }
+ const num=Number(raw);
+ if(Number.isFinite(num)&&num>=0&&num<=10){
+  aiDraftItems[+idx].d=String(Math.round(num*10)/10);
+  const g=grade(num);
+  if(letterSel){letterSel.value=String(g);letterSel.className='dropdown-native g'+g;syncCustomSelect(letterSel)}
+ }
+});
 $('ai-review-list')?.addEventListener('change',e=>{
- const idx=e.target.dataset?.aiCat;
- if(idx!==undefined&&aiDraftItems[+idx]){aiDraftItems[+idx].cat=e.target.value}
+ const catIdx=e.target.dataset?.aiCat;
+ if(catIdx!==undefined&&aiDraftItems[+catIdx]){aiDraftItems[+catIdx].cat=e.target.value;return}
+ const letIdx=e.target.dataset?.aiLetter;
+ if(letIdx!==undefined&&aiDraftItems[+letIdx]){
+  const v=e.target.value;
+  const inp=$('ai-review-list').querySelector(`[data-ai-score="${letIdx}"]`);
+  if(v===''){
+   aiDraftItems[+letIdx].d='';
+   if(inp)inp.value='';
+   e.target.className='dropdown-native';
+  }else{
+   const g=+v;
+   aiDraftItems[+letIdx].d=String(MIN[g]);
+   if(inp)inp.value=String(MIN[g]);
+   e.target.className='dropdown-native g'+g;
+  }
+  syncCustomSelect(e.target);
+ }
 });
 $('ai-apply-btn')?.addEventListener('click',()=>{
  if(!aiDraftItems.length){aiDialog?.close();return}
