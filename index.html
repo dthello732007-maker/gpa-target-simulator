@@ -620,20 +620,23 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .splash.is-unravel .splash-footer{opacity:0;transform:translateY(6px)}
 
 /* === Parroto Gamified Tactile EdTech Design System (Light Parroto + OLED Dark) === */
-.top-nav{padding:8px 12px;margin-bottom:14px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-.nav-tabs{border-radius:16px;padding:4px;border:1.5px solid var(--line)}
-.nav-indicator{border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 2px 8px rgba(14,165,233,.12)}
-.nav-tab{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:800;border-radius:12px}
-.account-chip{padding:4px 12px 4px 5px;border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);background:var(--card);border-radius:999px;transition:border-color .16s ease,transform .12s ease}
-.account-chip:hover{border-color:var(--acc);box-shadow:none}
-.account-chip:active{transform:translateY(2px)}
-.brand-name{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
+.top-nav{display:block;padding:6px;margin-bottom:14px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.nav-tabs{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:15px;padding:4px;border:0;background:var(--soft)}
+.nav-indicator{width:calc((100% - 8px)/4);border-radius:12px;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 2px 8px rgba(14,165,233,.12)}
+.nav-tab{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:800;border-radius:12px;height:40px;padding:0 10px}
+.nav-account{gap:8px;color:var(--ink)}
+.nav-account .account-avatar{width:26px;height:26px;flex:none}
+.nav-account .brand-icon,.nav-account .avatar-initial{width:26px;height:26px;font-size:10.5px;border-width:1.5px;box-shadow:none}
+.nav-account .account-dot{width:8px;height:8px;border-width:1.5px;right:-1px;bottom:-1px}
+.nav-acc-label{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.15}
+.nav-acc-label .brand-name{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13px;font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-acc-label .account-sub{font-size:10.5px;font-weight:700;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* Parroto Hero Greeting + Utility Pills */
-.parroto-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 12px}
+.parroto-hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 12px}
 .parroto-hero-text{min-width:0;flex:1 1 260px}
 .parroto-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 3px}
-.parroto-greeting{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:clamp(22px,4.8vw,28px);font-weight:900;line-height:1.18;letter-spacing:-.025em;color:var(--ink);margin:0 0 4px}
+.parroto-greeting{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:clamp(22px,5vw,28px);font-weight:900;line-height:1.18;letter-spacing:-.025em;color:var(--ink);margin:0 0 4px}
 .parroto-hero .mute{font-size:13.5px;font-weight:600;color:var(--mute)}
 .util-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0}
 .util-bar button{height:34px;padding:0 13px;border-radius:999px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:800;background:var(--card);border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);transition:transform .12s ease,border-color .16s ease}
@@ -719,7 +722,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 
 /* Curriculum & Tuition Tactile Parity */
 .cur-stat,.cur-prog-wrap,.sem-card,.tu-list-card,.tu-cart,.sync-bar{border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px}
-.sync-bar{border-radius:16px;border-bottom-width:3px}
+.sync-bar{border-radius:16px;border-bottom-width:3px;margin:0 0 12px}
 .tu-hero{border:1.5px solid color-mix(in srgb,var(--acc) 32%,var(--line));border-bottom:4px solid color-mix(in srgb,var(--acc) 45%,var(--line-deep));border-radius:22px;padding:16px 18px}
 .tu-total{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900}
 .cur-chip,.tu-sem-pill,.tu-act-btn{border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);font-weight:800}
@@ -728,13 +731,20 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 .cur-prog-fill{background:linear-gradient(90deg,var(--acc),var(--mint))}
 .sem-score{border-radius:999px;padding:2px 9px;font-weight:800}
 
-/* Mobile Parroto Bottom Nav Bar & Compact Spacing */
+/* Mobile Parroto Bottom Nav Bar (4 items: Hiện tại | Khung CT | Học phí | Cá nhân) */
 @media(max-width:639px){
-  .top-nav{border-radius:18px;border-bottom-width:3px}
-  .nav-tabs{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:7px 10px max(9px,env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1.5px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,42,.08)}
+  main{padding-top:10px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .top-nav{padding:0;margin:0;border:0;background:transparent;box-shadow:none;height:0;overflow:visible}
+  .nav-tabs{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1.5px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,42,.08)}
   :root[data-theme=dark] .nav-tabs{background:#0b0b0d;border-top-color:var(--line);box-shadow:none}
-  .nav-indicator{top:7px;bottom:max(9px,env(safe-area-inset-bottom));left:10px;width:calc((100% - 20px)/3);border-radius:15px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid var(--acc);box-shadow:none}
-  .nav-tab{height:46px;font-size:12.5px}
+  .nav-indicator{top:6px;bottom:max(8px,env(safe-area-inset-bottom));left:8px;width:calc((100% - 16px)/4);border-radius:15px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid var(--acc);box-shadow:none}
+  .nav-tab{flex-direction:column;height:52px;padding:4px 2px;gap:3px;font-size:11px;line-height:1.1}
+  .nav-tab svg{width:19px;height:19px}
+  .nav-account .account-avatar{width:22px;height:22px}
+  .nav-account .brand-icon,.nav-account .avatar-initial{width:22px;height:22px;font-size:9.5px}
+  .nav-acc-label{align-items:center;max-width:100%}
+  .nav-acc-label .brand-name{font-size:11px;font-weight:800;line-height:1.1}
+  .nav-acc-label .account-sub{display:none}
   .parroto-hero{gap:8px;margin:2px 0 10px}
   .parroto-cta-bar #ai-import-btn,.parroto-cta-bar #add{flex:1 1 150px}
 }
@@ -806,23 +816,22 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="nav-tab" id="nav-calc" role="tab" data-tab="calc" aria-selected="true" aria-controls="view-calc"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h3"/></svg><span>Hiện tại</span></button>
 <button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span class="nav-full">Khung chương trình</span><span class="nav-short">Khung CT</span></button>
 <button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
-</nav>
-<button type="button" class="account-chip" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
+<button type="button" class="nav-tab nav-account" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
 <span class="account-avatar"><img class="brand-icon" id="nav-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="nav-avatar-init" hidden>BB</span><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
-<span class="account-meta"><h1 class="brand-name">BigBoss</h1><span class="account-sub" id="account-sub">Đang tải…</span></span>
-<svg class="account-chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7.5l4 4 4-4"/></svg>
+<span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
+</nav>
 </header>
-<div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
 <div class="parroto-hero">
 <div class="parroto-hero-text">
 <div class="parroto-eyebrow" id="hero-eyebrow">HỌC TẬP · MÔ PHỎNG GPA</div>
-<h2 class="parroto-greeting" id="hero-greeting">Chào bạn, BigBoss</h2>
+<h1 class="parroto-greeting" id="hero-greeting">Chào bạn, BigBoss</h1>
 <div class="mute" id="count"></div>
 </div>
 <div class="util-bar"><div class="bar"><button id="install-app" type="button">Cài ứng dụng</button><button id="tbl">Bảng quy đổi</button><button id="reset">Khôi phục gốc</button></div></div>
 </div>
+<div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
 <div class="parroto-mission" aria-label="Tiến độ tín chỉ hoàn thành">
 <div class="parroto-mission-top">
 <span class="parroto-mission-title"><span class="parroto-mission-ic" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 2.5l2.1 4.2 4.6.7-3.3 3.2.8 4.6L9 13l-4.2 2.2.8-4.6L2.3 7.4l4.6-.7z"/></svg></span><span>Tiến độ chương trình</span></span>
