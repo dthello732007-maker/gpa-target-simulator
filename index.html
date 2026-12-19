@@ -64,21 +64,48 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .util-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .util-bar .bar{gap:7px}
 .util-bar button{padding:6px 11px;font-size:13px;font-weight:600}
-.account-dialog{width:min(400px,calc(100vw - 28px));padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);will-change:transform,opacity}
+.account-dialog{width:min(420px,calc(100vw - 24px));max-height:min(88vh,760px);padding:16px 16px 18px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);overflow-y:auto;will-change:transform,opacity}
 .account-dialog[open]{animation:acc-pop .2s cubic-bezier(.22,1,.36,1) both}
 @keyframes acc-pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
 .account-dialog::backdrop{background:rgba(10,18,34,.46)}
-.acc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.acc-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 6px 16px rgba(11,102,216,.18)}
-.acc-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
-.acc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.acc-stat{padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.acc-stat span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:2px}
-.acc-stat b{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.acc-actions{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.acc-actions button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:13.5px;font-weight:600;border-radius:11px;background:var(--soft)}
-.acc-actions button:hover{transform:none}
-.acc-close{width:100%;padding:9px;border-radius:11px;background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:700}
+.acc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.acc-head-info{flex:1;min-width:0}
+.acc-head-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.acc-head img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 4px 12px rgba(11,102,216,.16)}
+.acc-head h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-x{flex:none;width:32px;height:32px;padding:0;border-radius:10px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);color:var(--mute);font-size:15px;box-shadow:none}
+.acc-x:hover{color:var(--ink);border-color:var(--acc);box-shadow:none;transform:none}
+.acc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.acc-stat{padding:8px 10px;border-radius:13px;background:var(--soft);border:1px solid var(--line)}
+.acc-stat span{display:block;font-size:10.5px;font-weight:700;color:var(--mute);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-stat b{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.acc-sec-label{font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:10px 2px 5px}
+.acc-group{border-radius:15px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-bottom:4px}
+.acc-group .acc-theme-row{margin:0;padding:9px 12px;border:0;border-radius:0;background:transparent}
+.acc-group .acc-theme-row+.acc-theme-row{border-top:1px solid var(--line)}
+.acc-actions{display:flex;flex-direction:column;gap:0;margin:0}
+.acc-actions button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:13px;font-weight:700;border:0;border-radius:0;background:transparent;color:var(--ink);box-shadow:none;transition:background-color .14s ease}
+.acc-actions button+button{border-top:1px solid var(--line)}
+.acc-actions button:hover{background:color-mix(in srgb,var(--acc) 7%,transparent);transform:none;box-shadow:none}
+.acc-actions button>span:last-child{color:var(--mute);font-size:13px}
+.acc-actions button.acc-backup-btn{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc)}
+.acc-actions button.acc-backup-btn>span:last-child{color:var(--acc)}
+.acc-owner-sec[hidden]{display:none!important}
+.acc-fold{border-radius:15px;background:var(--soft);border:1px solid var(--line);margin-bottom:7px;overflow:hidden}
+.acc-fold[hidden]{display:none!important}
+.acc-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-size:13px;font-weight:800;color:var(--ink);user-select:none}
+.acc-fold>summary::-webkit-details-marker{display:none}
+.acc-fold-title{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.acc-fold-sub{font-size:11.5px;font-weight:700;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-fold-chev{flex:none;font-size:11px;color:var(--mute);transition:transform .2s ease}
+.acc-fold[open]>summary .acc-fold-chev{transform:rotate(180deg)}
+.acc-fold-body{padding:0 11px 11px;border-top:1px solid var(--line)}
+.acc-fold .sync-bar{margin:8px 0 0;padding:8px 0 0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.acc-fold .acc-admin-box{margin:8px 0 0;padding:0;border:0;border-radius:0;background:transparent}
+.acc-foot-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.acc-foot-btn{height:38px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;box-shadow:none;transition:background-color .14s ease,border-color .14s ease}
+.acc-foot-btn:hover{border-color:var(--warn);color:var(--warn);box-shadow:none;transform:none}
+.acc-foot-btn.is-logout{background:color-mix(in srgb,var(--warn) 9%,var(--card));border-color:color-mix(in srgb,var(--warn) 32%,var(--line));color:var(--warn)}
 .cur-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .cur-stat{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(20,32,58,.04)}
 .cur-stat span{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
@@ -1049,13 +1076,39 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </section>
 </main>
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
-<div class="acc-head"><button type="button" class="acc-avatar-btn" id="acc-avatar-btn" title="Chọn ảnh đại diện từ thư viện" aria-label="Chọn ảnh đại diện từ thư viện"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><span class="acc-cam" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7.5A2 2 0 0 1 5 5.5h1.6l1.1-1.5h4.6l1.1 1.5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="11" r="2.7"/></svg></span></button><div><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line">Hồ sơ học tập</div><span class="acc-role" id="acc-role-badge">Tài khoản chính</span><div class="acc-avatar-links"><button type="button" class="acc-mini-btn" id="acc-avatar-pick">Đổi ảnh đại diện</button><button type="button" class="acc-mini-btn bad" id="acc-avatar-reset" hidden>Về mặc định</button></div></div><input type="file" id="avatar-file-input" accept="image/*" hidden></div>
+<div class="acc-head">
+<button type="button" class="acc-avatar-btn" id="acc-avatar-btn" title="Chọn ảnh đại diện từ thư viện" aria-label="Chọn ảnh đại diện từ thư viện"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><span class="acc-cam" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7.5A2 2 0 0 1 5 5.5h1.6l1.1-1.5h4.6l1.1 1.5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="11" r="2.7"/></svg></span></button>
+<div class="acc-head-info"><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line" style="font-size:12px">Hồ sơ học tập</div><div class="acc-head-meta"><span class="acc-role" id="acc-role-badge">Tài khoản chính</span><button type="button" class="acc-mini-btn bad" id="acc-avatar-reset" hidden>Ảnh mặc định</button></div></div>
+<button type="button" class="acc-x" id="account-close" aria-label="Đóng">✕</button>
+<input type="file" id="avatar-file-input" accept="image/*" hidden>
+</div>
 <div class="acc-stats" id="acc-stats"></div>
-<div class="acc-theme-row"><span>Giao diện</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
-<div class="acc-theme-row"><span>🎄 Màu Giáng sinh</span><div class="theme-seg" role="group" aria-label="Bật tắt màu Giáng sinh"><button type="button" class="theme-btn" data-set-xmas="0" aria-pressed="false">Tắt</button><button type="button" class="theme-btn" data-set-xmas="1" aria-pressed="true">Bật</button></div></div>
-<div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
-<div class="acc-admin-box" id="acc-admin-gift" hidden>
-<div class="acc-admin-title">🎁 Tặng lượt quét AI (Admin BigBoss)</div>
+<div class="acc-sec-label">Giao diện</div>
+<div class="acc-group">
+<div class="acc-theme-row"><span>Chế độ màu</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
+<div class="acc-theme-row"><span>🎄 Giáng sinh</span><div class="theme-seg" role="group" aria-label="Bật tắt màu Giáng sinh"><button type="button" class="theme-btn" data-set-xmas="0" aria-pressed="false">Tắt</button><button type="button" class="theme-btn" data-set-xmas="1" aria-pressed="true">Bật</button></div></div>
+</div>
+<div class="acc-sec-label">Tài khoản &amp; Ứng dụng</div>
+<div class="acc-group">
+<div class="acc-actions">
+<button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
+<button type="button" data-acc-act="tbl"><span>Bảng quy đổi điểm</span><span>≡</span></button>
+<button type="button" data-acc-act="security" id="acc-security-btn"><span>Đổi mật khẩu</span><span>→</span></button>
+<button type="button" data-acc-act="restore-backup" id="acc-restore-backup-btn" class="acc-backup-btn" hidden><span id="acc-restore-backup-label">Khôi phục bản sao gần nhất</span><span>↺</span></button>
+</div>
+</div>
+<div class="acc-owner-sec" id="acc-owner-sec" hidden>
+<div class="acc-sec-label">Quản trị · Chủ sở hữu</div>
+<details class="acc-fold" id="acc-sheet-fold">
+<summary><span class="acc-fold-title"><span class="sync-dot" id="sync-dot" data-state="busy" aria-hidden="true"></span><span>Đồng bộ Google Sheet</span></span><span class="acc-fold-chev" aria-hidden="true">▾</span></summary>
+<div class="acc-fold-body">
+<div class="sync-bar" aria-label="Đồng bộ Google Sheet"><div class="sync-info"><span class="mute" id="sheet-status" role="status" aria-live="polite">Đang kết nối Google Sheet…</span></div><div class="sync-actions"><button type="button" class="sync-btn" id="sync-toggle" aria-pressed="true" title="Bật hoặc tắt tự động kiểm tra điểm mới từ Google Sheet"><span class="sync-switch" aria-hidden="true"></span><span id="sync-toggle-text">Tự đồng bộ: Bật</span></button><button type="button" class="sync-btn" id="sync-pull" title="Kéo lại dữ liệu hiện tại từ Google Sheet"><svg class="sync-ic" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.45-3.72"/><path d="M14.5 3v2.6h-2.6"/></svg><span>Lấy lại từ Sheet</span></button></div></div>
+</div>
+</details>
+<details class="acc-fold" id="acc-admin-gift" hidden>
+<summary><span class="acc-fold-title"><span>🎁 Tặng lượt quét AI</span></span><span class="acc-fold-chev" aria-hidden="true">▾</span></summary>
+<div class="acc-fold-body">
+<div class="acc-admin-box">
 <div class="acc-admin-row"><input id="gift-target" type="text" placeholder="Email hoặc tên đăng nhập…"><input id="gift-amount" type="number" value="8" min="-100" max="1000" aria-label="Số lượt tặng"></div>
 <div class="acc-admin-chips">
 <button type="button" class="acc-admin-chip" data-gift-preset="5">+5</button>
@@ -1067,18 +1120,13 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="acc-admin-send" id="gift-send-btn">🎁 Tặng lượt ngay</button>
 <div class="acc-admin-msg" id="gift-msg" role="status"></div>
 </div>
-<div class="acc-actions">
-<button type="button" data-acc-act="calc"><span>Mở trang Hiện tại (Mô phỏng GPA)</span><span>→</span></button>
-<button type="button" data-acc-act="curriculum"><span>Xem toàn bộ Khung chương trình</span><span>→</span></button>
-<button type="button" data-acc-act="tuition"><span>Tính học phí (HaUI)</span><span>→</span></button>
-<button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
-<button type="button" data-acc-act="tbl"><span>Bật / tắt Bảng quy đổi</span><span>≡</span></button>
-<button type="button" data-acc-act="security" id="acc-security-btn"><span>Đổi mật khẩu tài khoản</span><span>🔑</span></button>
-<button type="button" data-acc-act="restore-backup" id="acc-restore-backup-btn" class="acc-backup-btn" hidden><span id="acc-restore-backup-label">Khôi phục bản sao gần nhất</span><span>↺</span></button>
-<button type="button" data-acc-act="reset" class="bad"><span>Khôi phục dữ liệu gốc</span><span>↺</span></button>
-<button type="button" data-acc-act="logout" class="bad"><span id="acc-logout-label">Đăng xuất</span><span>⎋</span></button>
 </div>
-<button type="button" class="acc-close" id="account-close">Đóng</button>
+</details>
+</div>
+<div class="acc-foot-row">
+<button type="button" class="acc-foot-btn" data-acc-act="reset">Khôi phục gốc</button>
+<button type="button" class="acc-foot-btn is-logout" data-acc-act="logout"><span id="acc-logout-label">Đăng xuất</span></button>
+</div>
 </dialog>
 <dialog class="add-dialog" id="security-dialog" aria-labelledby="sec-title">
 <h2 id="sec-title">Đổi mật khẩu</h2>
@@ -2584,7 +2632,11 @@ $('cur-grid')?.addEventListener('keydown',e=>{
 accountBtn?.addEventListener('click',()=>{
  updateAccountSummary();
  updateBackupUI();
- const adm=$('acc-admin-gift');if(adm)adm.hidden=!(currentSession?.role==='owner'&&isCloudSession());
+ const isOwner=currentSession?.role==='owner';
+ const ownerSec=$('acc-owner-sec');if(ownerSec)ownerSec.hidden=!isOwner;
+ const adm=$('acc-admin-gift');if(adm){adm.hidden=!(isOwner&&isCloudSession());adm.open=false}
+ const shf=$('acc-sheet-fold');if(shf)shf.open=false;
+ const secBtn=$('acc-security-btn');if(secBtn)secBtn.hidden=currentSession?.role==='guest';
  const gm=$('gift-msg');if(gm){gm.textContent='';gm.classList.remove('is-err')}
  accountBtn.setAttribute('aria-expanded','true');
  openAppDialog(accountDialog);
