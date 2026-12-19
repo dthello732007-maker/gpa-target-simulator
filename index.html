@@ -1150,16 +1150,51 @@ function getCloudCfg(){
 }
 function usernameToEmail(u){return `${String(u||'').trim().toLowerCase()}@bigboss.app`}
 let cloudSyncState='local',cloudSaveTimer=0,cloudPulling=false;
-function hashPass(raw){
- let h1=0x811c9dc5,h2=0x9e3779b9,str='bb::'+String(raw||'');
- for(let i=0;i<str.length;i++){
-  const ch=str.charCodeAt(i);
-  h1=Math.imul(h1^ch,0x01000193)>>>0;
-  h2=Math.imul(h2^(ch+i),0x85ebca6b)>>>0;
- }
- return h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
+
+/* --- Mật khẩu cục bộ: băm có salt bằng WebCrypto (PBKDF2-SHA256) ---
+   LƯU Ý BẢO MẬT: đây là app tĩnh chạy ở client, nên KHÔNG có cách nào giấu
+   một bí mật thật trong file này — ai cũng View Source được. Hàm băm dưới
+   đây chỉ nhằm tránh lộ mật khẩu dạng plaintext khi đọc localStorage trên
+   máy dùng chung, KHÔNG thay thế cho xác thực phía server. Vì vậy tài
+   khoản owner/bigboss khi có cấu hình Supabase sẽ luôn được xác thực qua
+   Supabase (server-side, có rate-limit & hash chuẩn), KHÔNG so sánh mật
+   khẩu ở client nữa. TUYỆT ĐỐI không hard-code mật khẩu hoặc hash của nó
+   vào file này lần nữa. */
+async function derivePasswordHash(raw,saltHex){
+ const enc=new TextEncoder();
+ const salt=saltHex?new Uint8Array(saltHex.match(/.{1,2}/g).map(b=>parseInt(b,16))):crypto.getRandomValues(new Uint8Array(16));
+ const keyMaterial=await crypto.subtle.importKey('raw',enc.encode(String(raw||'')),{name:'PBKDF2'},false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},keyMaterial,256);
+ const hash=Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,'0')).join('');
+ const saltOut=Array.from(salt).map(b=>b.toString(16).padStart(2,'0')).join('');
+ return{salt:saltOut,hash};
 }
-const OWNER_HASH=hashPass('thinhdoan');
+async function verifyPassword(raw,stored){
+ if(!stored||!stored.salt||!stored.hash)return false;
+ const{hash}=await derivePasswordHash(raw,stored.salt);
+ return hash===stored.hash;
+}
+const OWNER_LOCAL_CRED_KEY='gpa-owner-local-cred';
+function loadOwnerLocalCred(){try{return JSON.parse(localStorage.getItem(OWNER_LOCAL_CRED_KEY))}catch(e){return null}}
+function saveOwnerLocalCred(cred){try{localStorage.setItem(OWNER_LOCAL_CRED_KEY,JSON.stringify(cred))}catch(e){}}
+
+/* --- Chặn dò mật khẩu cơ bản (chỉ mang tính giảm thiểu, không phải lớp bảo mật thật) --- */
+const LOGIN_THROTTLE_KEY='gpa-login-throttle';
+function getThrottle(){try{return JSON.parse(localStorage.getItem(LOGIN_THROTTLE_KEY))||{count:0,ts:0,until:0}}catch(e){return{count:0,ts:0,until:0}}}
+function setThrottle(t){try{localStorage.setItem(LOGIN_THROTTLE_KEY,JSON.stringify(t))}catch(e){}}
+function checkLoginThrottle(){
+ const t=getThrottle();
+ if(t.until&&Date.now()<t.until)return`Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau ${Math.ceil((t.until-Date.now())/1000)} giây.`;
+ return null;
+}
+function recordLoginFail(){
+ let t=getThrottle();
+ if(Date.now()-t.ts>5*60*1000)t={count:0,ts:Date.now(),until:0};
+ t.count=(t.count||0)+1;t.ts=Date.now();
+ if(t.count>=5)t.until=Date.now()+Math.min(600,30*Math.pow(2,t.count-5))*1000;
+ setThrottle(t);
+}
+function recordLoginSuccess(){setThrottle({count:0,ts:0,until:0})}
 function emptySemesters(){return Array.from({length:ORIG_D.length},()=>[])}
 function defaultCoursesForNewUser(){
  return ORIG_D.map(sem=>sem.map(x=>({n:x.n,c:x.c,d:'',k:'1',t:getCourseTag(x)[1]==='e'?'Tự chọn':'Bắt buộc'})));
@@ -3204,7 +3239,6 @@ $('auth-forgot-form')?.addEventListener('submit',async e=>{
  e.preventDefault();
  const raw=($('forgot-id').value||'').trim().toLowerCase();
  if(!raw){showAuthErr('auth-forgot-err','Vui lòng nhập Email hoặc tên đăng nhập.');return}
- if(raw===OWNER_USER){showAuthErr('auth-forgot-err','Tài khoản chính bigboss dùng mật khẩu cố định.');return}
  const cfg=getCloudCfg();
  if(!cfg){showAuthErr('auth-forgot-err','Chế độ lưu cục bộ chưa kết nối đám mây để gửi email khôi phục.');return}
  setAuthBusy('auth-forgot-btn',true,'Đang gửi liên kết…','Gửi liên kết đặt lại mật khẩu');
@@ -3276,7 +3310,7 @@ secForm?.addEventListener('submit',async e=>{
  }
  const users=loadRegisteredUsers();
  const hit=users.find(x=>x.u===currentSession?.username);
- if(hit){hit.h=hashPass(p1);saveRegisteredUsers(users);secDialog.close();showSaveToast('Đã đổi mật khẩu thành công')}
+ if(hit){hit.cred=await derivePasswordHash(p1);saveRegisteredUsers(users);secDialog.close();showSaveToast('Đã đổi mật khẩu thành công')}
  else{$('sec-err').textContent='Không tìm thấy tài khoản cục bộ.'}
 });
 $('auth-login-form')?.addEventListener('submit',async e=>{
@@ -3284,17 +3318,36 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
  const rawU=($('auth-user').value||'').trim().toLowerCase();
  const pw=$('auth-pass').value||'';
  if(!rawU||!pw){showAuthErr('auth-login-err','Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');return}
+ const throttleMsg=checkLoginThrottle();
+ if(throttleMsg){showAuthErr('auth-login-err',throttleMsg);return}
  if(rawU===OWNER_USER){
-  if(hashPass(pw)===OWNER_HASH){
-   let cloud=null;
-   if(getCloudCfg()){
-    setAuthBusy('auth-login-btn',true,'Đang đồng bộ BigBoss…','Đăng nhập');
-    try{cloud=await connectOwnerCloud(pw)}finally{setAuthBusy('auth-login-btn',false,'Đang đồng bộ BigBoss…','Đăng nhập')}
-   }
-   enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss',...(cloud?{cloud}:{})},true,{pullCloud:!!cloud});
+  if(getCloudCfg()){
+   // Owner được xác thực qua Supabase (server-side), KHÔNG so sánh mật khẩu ở client nữa.
+   setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
+   showAuthErr('auth-login-err','');
+   try{
+    const cloud=await connectOwnerCloud(pw);
+    if(!cloud){recordLoginFail();showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return}
+    recordLoginSuccess();
+    enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss',cloud},true,{pullCloud:true});
+   }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
    return;
   }
-  showAuthErr('auth-login-err','Sai mật khẩu cho tài khoản bigboss.');return;
+  // Không có cấu hình cloud: lưu mật khẩu owner cục bộ (có salt), KHÔNG có giá trị mặc định hard-code.
+  const localCred=loadOwnerLocalCred();
+  if(!localCred){
+   saveOwnerLocalCred(await derivePasswordHash(pw));
+   recordLoginSuccess();
+   enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss'},true);
+   showSaveToast('Đã thiết lập mật khẩu cho tài khoản chính trên máy này.');
+   return;
+  }
+  if(!(await verifyPassword(pw,localCred))){
+   recordLoginFail();showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return;
+  }
+  recordLoginSuccess();
+  enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss'},true);
+  return;
  }
  if(getCloudCfg()){
   setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
@@ -3310,8 +3363,10 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     role:'user',username:uname,displayName,email:loginEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
+   recordLoginSuccess();
    enterWorkspace(session,true,{pullCloud:true});
   }catch(err){
+   recordLoginFail();
    const base=err.message||'Đăng nhập thất bại.';
    const hint=(!rawU.includes('@')&&base.includes('Sai thông tin'))?' (Nếu bạn đăng ký kèm Email, hãy thử nhập Email thật để đăng nhập.)':'';
    showAuthErr('auth-login-err',base+hint);
@@ -3319,9 +3374,10 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
   return;
  }
  const found=loadRegisteredUsers().find(x=>x.u===rawU||(x.email&&x.email===rawU));
- if(!found||found.h!==hashPass(pw)){
-  showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return;
+ if(!found||!(await verifyPassword(pw,found.cred))){
+  recordLoginFail();showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return;
  }
+ recordLoginSuccess();
  enterWorkspace({role:'user',username:found.u,displayName:found.name,email:found.email||''},true);
 });
 $('auth-reg-form')?.addEventListener('submit',async e=>{
@@ -3357,7 +3413,7 @@ $('auth-reg-form')?.addEventListener('submit',async e=>{
  }
  const users=loadRegisteredUsers();
  if(users.some(x=>x.u===u)){showAuthErr('auth-reg-err','Tên đăng nhập này đã tồn tại trên máy.');return}
- users.push({u,name,email:emailRaw,h:hashPass(pw)});
+ users.push({u,name,email:emailRaw,cred:await derivePasswordHash(pw)});
  saveRegisteredUsers(users);
  enterWorkspace({role:'user',username:u,displayName:name,email:emailRaw},true);
 });
