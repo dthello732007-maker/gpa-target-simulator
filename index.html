@@ -550,12 +550,25 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .topup-pkg{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 13px;border-radius:16px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:transform .12s ease,border-color .16s ease,background-color .16s ease}
 .topup-pkg:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:none}
 .topup-pkg:active{transform:translateY(2px)}
-.topup-pkg.is-hot{border-color:color-mix(in srgb,var(--cta) 55%,var(--line));border-bottom-color:var(--cta-deep);background:var(--cream-bg)}
+.topup-pkg.is-hot{border-color:color-mix(in srgb,var(--cta) 40%,var(--line));border-bottom-color:color-mix(in srgb,var(--cta-deep) 55%,var(--line-deep));background:var(--cream-bg)}
+.topup-pkg.is-selected{border-color:var(--acc);border-bottom-color:var(--acc-deep);background:color-mix(in srgb,var(--acc) 10%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.topup-pkg.is-hot.is-selected{border-color:var(--cta);border-bottom-color:var(--cta-deep);background:color-mix(in srgb,var(--cta) 10%,var(--cream-bg));box-shadow:0 0 0 2px color-mix(in srgb,var(--cta) 28%,transparent)}
+.topup-pkg-check{position:absolute;bottom:10px;right:10px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-deep);background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:900;color:transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.topup-pkg.is-selected .topup-pkg-check{background:var(--acc);border-color:var(--acc);color:#fff}
+.topup-pkg.is-hot.is-selected .topup-pkg-check{background:var(--cta);border-color:var(--cta);color:#fff}
+.ai-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:var(--soft);border:1.5px solid var(--line)}
+.ai-mode-tab{height:34px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:none;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+.ai-mode-tab:hover{color:var(--ink);transform:none;box-shadow:none}
+.ai-mode-tab.is-active{background:var(--card);color:var(--acc);box-shadow:0 2px 0 var(--line-deep)}
+.ai-pane{display:flex;flex-direction:column;gap:10px}
+.ai-pane[hidden]{display:none!important}
+.ai-scan-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--card) 82%,transparent);text-align:center}
+.ai-scan-drop .ai-scan-actions{justify-content:center}
 .topup-badge{position:absolute;top:-8px;right:10px;padding:2px 8px;border-radius:999px;background:var(--cta);color:#fff;font-size:10px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
 .topup-pkg-cr{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:19px;font-weight:900;color:var(--acc);line-height:1.1}
 .topup-pkg.is-hot .topup-pkg-cr{color:var(--cta)}
 .topup-pkg-price{font-size:13.5px;font-weight:800;color:var(--ink)}
-.topup-pkg-sub{font-size:11px;font-weight:700;color:var(--mute)}
+.topup-pkg-sub{font-size:11px;font-weight:700;color:var(--mute);padding-right:24px}
 .topup-qr-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--soft);border:1.5px solid var(--line)}
 .topup-qr-img{width:min(240px,100%);height:auto;border-radius:14px;background:#fff;padding:6px;border:1.5px solid var(--line)}
 .topup-info-list{width:100%;display:flex;flex-direction:column;gap:6px}
@@ -1073,31 +1086,39 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </form>
 </dialog>
 <dialog class="ai-dialog" id="ai-import-dialog" aria-labelledby="ai-import-title">
-<div class="ai-head"><h2 id="ai-import-title">✨ Nhập danh sách môn (AI / Mẫu)</h2><button type="button" class="ai-close-x" id="ai-close-x" aria-label="Đóng">✕</button></div>
+<div class="ai-head"><h2 id="ai-import-title">✨ Nhập danh sách môn</h2><button type="button" class="ai-close-x" id="ai-close-x" aria-label="Đóng">✕</button></div>
 <div class="ai-body" id="ai-step-1">
+<div class="ai-mode-tabs" role="tablist" aria-label="Chọn cách nhập môn">
+<button type="button" class="ai-mode-tab is-active" role="tab" aria-selected="true" data-ai-tab="scan">📷 Quét ảnh AI</button>
+<button type="button" class="ai-mode-tab" role="tab" aria-selected="false" data-ai-tab="paste">📋 Dán / ChatGPT</button>
+</div>
+<div class="ai-pane" id="ai-pane-scan" role="tabpanel">
 <div class="ai-scan-card" id="ai-scan-card">
-<div class="ai-scan-head"><span class="ai-scan-title">📷 Quét ảnh bảng điểm bằng AI</span><span class="ai-quota-wrap"><span class="ai-quota-pill" id="ai-scan-quota">3/3 lượt · 24h</span><button type="button" class="ai-topup-btn" id="ai-topup-open" hidden>+ Nạp thêm</button></span></div>
-<p class="ai-scan-note">Chọn tối đa <b>4 ảnh</b> (không cần nhập API Key). Mẹo: cắt gọn vùng bảng môn, tránh lộ MSSV / CCCD.</p>
-<div class="ai-scan-thumbs" id="ai-scan-thumbs" hidden></div>
+<div class="ai-scan-head"><span class="ai-scan-title">Quét bảng điểm bằng AI</span><span class="ai-quota-wrap"><span class="ai-quota-pill" id="ai-scan-quota">3/3 lượt · 24h</span><button type="button" class="ai-topup-btn" id="ai-topup-open" hidden>+ Nạp thêm</button></span></div>
+<div class="ai-scan-drop">
+<p class="ai-scan-note">Chọn tối đa <b>4 ảnh</b> (không cần API Key).<br>Mẹo: cắt gọn vùng bảng môn, tránh lộ MSSV / CCCD.</p>
 <div class="ai-scan-actions">
 <button type="button" class="ai-chip-btn" id="ai-scan-pick">🖼 Chọn ảnh (0/4)</button>
-<button type="button" class="ai-scan-submit" id="ai-scan-btn" disabled>✨ Đọc ảnh bằng AI</button>
 <input type="file" id="ai-scan-input" accept="image/*" multiple hidden>
 </div>
 </div>
-<div class="ai-or-div">hoặc dán danh sách / dùng ChatGPT</div>
+<div class="ai-scan-thumbs" id="ai-scan-thumbs" hidden></div>
+</div>
+</div>
+<div class="ai-pane" id="ai-pane-paste" role="tabpanel" hidden>
 <div class="ai-prompt-card">
-<div class="ai-prompt-title">Cách nhanh nhất với ChatGPT / Gemini (100% miễn phí)</div>
-<p class="ai-prompt-desc">1. Bấm <b>Copy Prompt cho ChatGPT</b> → gửi kèm ảnh/bảng môn học của bạn cho ChatGPT.<br>2. Copy kết quả ChatGPT trả về và dán vào ô bên dưới (hoặc dán trực tiếp danh sách môn + tín chỉ).</p>
+<div class="ai-prompt-title">Dùng ChatGPT / Gemini (100% miễn phí)</div>
+<p class="ai-prompt-desc">1. Bấm <b>Copy Prompt</b> → gửi kèm ảnh/bảng môn cho ChatGPT.<br>2. Dán kết quả vào ô dưới (hoặc mở file <code>.csv/.txt</code>).</p>
 <div class="ai-tool-row">
-<button type="button" class="ai-chip-btn primary" id="ai-copy-prompt">✨ Copy Prompt cho ChatGPT</button>
-<button type="button" class="ai-chip-btn" id="ai-copy-sample">📋 Dán mẫu thử</button>
-<button type="button" class="ai-chip-btn" id="ai-dl-csv">⬇ File mẫu .csv</button>
-<button type="button" class="ai-chip-btn" id="ai-open-file">📁 Mở .csv/.txt</button>
+<button type="button" class="ai-chip-btn primary" id="ai-copy-prompt">✨ Copy Prompt</button>
+<button type="button" class="ai-chip-btn" id="ai-copy-sample">📋 Mẫu thử</button>
+<button type="button" class="ai-chip-btn" id="ai-dl-csv">⬇ File .csv</button>
+<button type="button" class="ai-chip-btn" id="ai-open-file">📁 Mở file</button>
 <input type="file" id="ai-file-input" accept=".csv,.txt,text/csv,text/plain" hidden>
 </div>
 </div>
 <textarea class="ai-textarea" id="ai-input" placeholder="Dán kết quả từ ChatGPT hoặc danh sách môn vào đây…&#10;Ví dụ mẫu chuẩn:&#10;Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm&#10;1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5&#10;2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |"></textarea>
+</div>
 <div class="add-err" id="ai-err-1" role="alert"></div>
 </div>
 <div class="ai-body" id="ai-step-2" hidden>
@@ -1108,7 +1129,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <label class="ai-mode-opt"><input type="radio" name="ai-mode" value="replace"><span>Thay thế toàn bộ khung</span></label>
 </div>
 </div>
-<div class="ai-foot" id="ai-foot-1"><button type="button" id="ai-cancel-1">Hủy</button><button type="button" class="ai-btn-ok" id="ai-parse-btn">Phân tích →</button></div>
+<div class="ai-foot" id="ai-foot-1"><button type="button" id="ai-cancel-1">Hủy</button><button type="button" class="ai-scan-submit" id="ai-scan-btn" disabled>✨ Đọc ảnh bằng AI</button><button type="button" class="ai-btn-ok" id="ai-parse-btn" hidden>Phân tích →</button></div>
 <div class="ai-foot" id="ai-foot-2" hidden><button type="button" id="ai-back-2">← Sửa lại</button><button type="button" class="ai-btn-ok" id="ai-apply-btn">Lưu môn học</button></div>
 </dialog>
 <dialog class="ai-dialog" id="topup-dialog" aria-labelledby="topup-title">
@@ -1116,10 +1137,10 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="ai-body" id="topup-step-1">
 <p class="ai-prompt-desc" style="margin:0">Luôn ưu tiên dùng <b>3 lượt miễn phí / 24h</b> trước. Lượt đã nạp <b>không bao giờ hết hạn</b> và tự động cộng ngay sau khi chuyển khoản.</p>
 <div class="topup-pkgs">
-<button type="button" class="topup-pkg" data-topup-pkg="p3k"><span class="topup-pkg-cr">+8 lượt</span><span class="topup-pkg-price">3.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span></button>
-<button type="button" class="topup-pkg" data-topup-pkg="p6k"><span class="topup-pkg-cr">+16 lượt</span><span class="topup-pkg-price">6.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span></button>
-<button type="button" class="topup-pkg is-hot" data-topup-pkg="p15k"><span class="topup-badge">Phổ biến</span><span class="topup-pkg-cr">+40 lượt</span><span class="topup-pkg-price">15.000đ</span><span class="topup-pkg-sub">Dùng thoải mái cả năm</span></button>
-<button type="button" class="topup-pkg" data-topup-pkg="p30k"><span class="topup-pkg-cr">+80 lượt</span><span class="topup-pkg-price">30.000đ</span><span class="topup-pkg-sub">Tiết kiệm cho nhóm</span></button>
+<button type="button" class="topup-pkg" data-topup-pkg="p3k" aria-pressed="false"><span class="topup-pkg-cr">+8 lượt</span><span class="topup-pkg-price">3.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span><span class="topup-pkg-check" aria-hidden="true">✓</span></button>
+<button type="button" class="topup-pkg" data-topup-pkg="p6k" aria-pressed="false"><span class="topup-pkg-cr">+16 lượt</span><span class="topup-pkg-price">6.000đ</span><span class="topup-pkg-sub">~375đ / lượt quét</span><span class="topup-pkg-check" aria-hidden="true">✓</span></button>
+<button type="button" class="topup-pkg is-hot is-selected" data-topup-pkg="p15k" aria-pressed="true"><span class="topup-badge">Phổ biến</span><span class="topup-pkg-cr">+40 lượt</span><span class="topup-pkg-price">15.000đ</span><span class="topup-pkg-sub">Dùng cả năm</span><span class="topup-pkg-check" aria-hidden="true">✓</span></button>
+<button type="button" class="topup-pkg" data-topup-pkg="p30k" aria-pressed="false"><span class="topup-pkg-cr">+80 lượt</span><span class="topup-pkg-price">30.000đ</span><span class="topup-pkg-sub">Tiết kiệm cho nhóm</span><span class="topup-pkg-check" aria-hidden="true">✓</span></button>
 </div>
 <div class="add-err" id="topup-err-1" role="alert"></div>
 </div>
@@ -1136,7 +1157,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </div>
 <div class="add-err" id="topup-err-2" role="alert"></div>
 </div>
-<div class="ai-foot" id="topup-foot-1"><button type="button" id="topup-cancel-1">Đóng</button></div>
+<div class="ai-foot" id="topup-foot-1"><button type="button" id="topup-cancel-1">Đóng</button><button type="button" class="ai-btn-ok" id="topup-confirm-btn">Chọn gói 15.000đ →</button></div>
 <div class="ai-foot" id="topup-foot-2" hidden><button type="button" id="topup-back-2">← Đổi gói</button><button type="button" class="ai-btn-ok" id="topup-check-btn">Đã chuyển xong</button></div>
 </dialog>
 <dialog class="add-dialog" id="add-course-dialog" aria-labelledby="add-course-title">
@@ -3796,9 +3817,25 @@ $('ai-scan-btn')?.addEventListener('click',async()=>{
   updateAiScanUI();
  }
 });
+let aiInputTab='scan';
+function setAiInputTab(tab){
+ aiInputTab=tab==='paste'?'paste':'scan';
+ aiDialog?.querySelectorAll('[data-ai-tab]').forEach(b=>{
+  const on=b.dataset.aiTab===aiInputTab;
+  b.classList.toggle('is-active',on);
+  b.setAttribute('aria-selected',on?'true':'false');
+ });
+ if($('ai-pane-scan'))$('ai-pane-scan').hidden=aiInputTab!=='scan';
+ if($('ai-pane-paste'))$('ai-pane-paste').hidden=aiInputTab!=='paste';
+ if($('ai-scan-btn'))$('ai-scan-btn').hidden=aiInputTab!=='scan';
+ if($('ai-parse-btn'))$('ai-parse-btn').hidden=aiInputTab!=='paste';
+ if($('ai-err-1'))$('ai-err-1').textContent='';
+}
+aiDialog?.querySelectorAll('[data-ai-tab]').forEach(b=>b.addEventListener('click',()=>setAiInputTab(b.dataset.aiTab)));
 function openAiImportDialog(){
  if(!aiDialog)return;
  setAiStep(1);
+ setAiInputTab('scan');
  $('ai-err-1').textContent='';
  aiScanFiles=[];
  updateAiScanUI();
@@ -3807,7 +3844,18 @@ function openAiImportDialog(){
 }
 
 const topupDialog=$('topup-dialog');
-let topupOrder=null,topupPollTimer=0;
+const TOPUP_META={p3k:'3.000đ',p6k:'6.000đ',p15k:'15.000đ',p30k:'30.000đ'};
+let topupOrder=null,topupPollTimer=0,topupSelectedPkg='p15k';
+function setTopupSelectedPkg(pkgId){
+ topupSelectedPkg=TOPUP_META[pkgId]?pkgId:'p15k';
+ topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(b=>{
+  const on=b.dataset.topupPkg===topupSelectedPkg;
+  b.classList.toggle('is-selected',on);
+  b.setAttribute('aria-pressed',on?'true':'false');
+ });
+ const cBtn=$('topup-confirm-btn');
+ if(cBtn)cBtn.textContent=`Chọn gói ${TOPUP_META[topupSelectedPkg]} →`;
+}
 function stopTopupPoll(){clearInterval(topupPollTimer);topupPollTimer=0}
 function setTopupStep(step){
  $('topup-step-1').hidden=step!==1;$('topup-foot-1').hidden=step!==1;
@@ -3818,6 +3866,7 @@ function openTopupDialog(){
  if(!topupDialog)return;
  if(!isCloudSession()){showSaveError('Hãy đăng nhập tài khoản để nạp lượt quét AI.');return}
  $('topup-err-1').textContent='';$('topup-err-2').textContent='';
+ setTopupSelectedPkg(topupSelectedPkg||'p15k');
  setTopupStep(1);
  openAppDialog(topupDialog);
 }
@@ -3862,11 +3911,16 @@ $('topup-check-btn')?.addEventListener('click',e=>{
  $('topup-err-2').textContent='';
  pollTopupOrder(true);
 });
-topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(btn=>btn.addEventListener('click',async()=>{
- const pkgId=btn.dataset.topupPkg;
- const cfg=getCloudCfg();if(!cfg)return;
+topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(btn=>btn.addEventListener('click',()=>{
  $('topup-err-1').textContent='';
- btn.disabled=true;
+ setTopupSelectedPkg(btn.dataset.topupPkg);
+}));
+$('topup-confirm-btn')?.addEventListener('click',async()=>{
+ const pkgId=topupSelectedPkg||'p15k';
+ const cfg=getCloudCfg();if(!cfg)return;
+ const cBtn=$('topup-confirm-btn');
+ $('topup-err-1').textContent='';
+ setAuthBusy('topup-confirm-btn',true,'Đang tạo mã QR…',`Chọn gói ${TOPUP_META[pkgId]} →`);
  try{
   const tok=await ensureCloudToken();
   if(!tok)throw new Error('Phiên đăng nhập hết hạn.');
@@ -3892,8 +3946,10 @@ topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(btn=>btn.addEventListe
   topupPollTimer=setInterval(()=>pollTopupOrder(false),3000);
  }catch(err){
   $('topup-err-1').textContent=err.message||'Không thể tạo mã QR nạp tiền.';
- }finally{btn.disabled=false}
-}));
+ }finally{
+  if(cBtn)setAuthBusy('topup-confirm-btn',false,'Đang tạo mã QR…',`Chọn gói ${TOPUP_META[topupSelectedPkg]} →`);
+ }
+});
 topupDialog?.addEventListener('click',async e=>{
  const cp=e.target.closest('.topup-copy-btn');
  if(!cp)return;
