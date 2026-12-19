@@ -89,14 +89,14 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cur-toggle-all{flex:none;height:40px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:700;color:var(--mute);background:var(--card);white-space:nowrap;transition:color .18s ease,border-color .18s ease,transform .14s ease}
 .cur-toggle-all:hover{color:var(--acc);transform:none}
 .cur-toggle-all:active{transform:scale(.95)}
-.cur-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cur-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .cur-chips::-webkit-scrollbar{display:none}
-.cur-chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--mute);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.cur-chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--mute);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .14s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
 .cur-chip:hover{border-color:var(--acc);color:var(--ink);transform:none;box-shadow:none}
 .cur-chip:active{transform:scale(.94)}
-.cur-chip[aria-pressed=true]{background:var(--ux-accent-soft);border-color:var(--acc);color:var(--acc);box-shadow:0 3px 10px -4px color-mix(in srgb,var(--acc) 45%,transparent)}
+.cur-chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);border-bottom-color:var(--acc-deep);color:var(--on-acc);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--acc) 55%,transparent)}
 .cur-chip-cnt{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--mute);font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease}
-.cur-chip[aria-pressed=true] .cur-chip-cnt{background:var(--acc);color:var(--on-acc)}
+.cur-chip[aria-pressed=true] .cur-chip-cnt{background:rgba(255,255,255,.22);color:var(--on-acc)}
 .cur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .sem-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);content-visibility:auto;contain-intrinsic-size:220px;transition:border-color .2s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .sem-card:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 10px 26px rgba(20,32,58,.07)}
@@ -524,11 +524,6 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .ai-chip-btn:hover{border-color:var(--acc);box-shadow:none;transform:none}
 .ai-textarea{width:100%;min-height:132px;padding:10px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
 .ai-textarea:focus{background:var(--card);border-color:var(--acc);outline:none}
-.ai-gem-box{border-radius:11px;border:1px solid var(--line);background:var(--soft);padding:8px 10px;font-size:12px}
-.ai-gem-box summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
-.ai-gem-box summary::-webkit-details-marker{display:none}
-.ai-gem-in{margin-top:8px;display:flex;flex-direction:column;gap:7px}
-.ai-gem-in input{height:34px;padding:0 9px;border-radius:9px;font-size:12.5px;background:var(--card)}
 .ai-ask-banner{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--tag-s) 10%,var(--soft));border:1px solid color-mix(in srgb,var(--tag-s) 36%,var(--line));font-size:12.5px;line-height:1.45;color:var(--ink)}
 .ai-ask-banner b{color:var(--tag-s)}
 .ai-review-list{display:flex;flex-direction:column;gap:7px;max-height:310px;overflow-y:auto;padding-right:2px}
@@ -1014,7 +1009,6 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </div>
 </div>
 <textarea class="ai-textarea" id="ai-input" placeholder="Dán kết quả từ ChatGPT hoặc danh sách môn vào đây…&#10;Ví dụ mẫu chuẩn:&#10;Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm&#10;1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5&#10;2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |"></textarea>
-<details class="ai-gem-box"><summary><span>Đọc trực tiếp bằng Gemini AI (tùy chọn API Key cá nhân)</span><span>▾</span></summary><div class="ai-gem-in"><input id="ai-gem-key" type="password" placeholder="Dán Gemini API Key (lưu riêng trên máy bạn)…"><div class="ai-tool-row"><button type="button" class="ai-chip-btn" id="ai-img-pick">🖼 Chọn ảnh bảng điểm / chương trình</button><span class="mute" id="ai-img-name" style="font-size:11.5px;align-self:center"></span><input type="file" id="ai-img-input" accept="image/*" hidden></div></div></details>
 <div class="add-err" id="ai-err-1" role="alert"></div>
 </div>
 <div class="ai-body" id="ai-step-2" hidden>
@@ -2310,6 +2304,7 @@ $('cur-toggle-all')?.addEventListener('click',()=>{
 document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.addEventListener('click',()=>{
  curFilter=btn.dataset.curFilter||'all';
  syncCurFilterUI();
+ btn.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
  saveUiState();
  renderCurriculum(true);
 }));
@@ -3366,7 +3361,7 @@ const AI_SAMPLE_TEXT=`Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm
 5 | Đồ án cơ sở ngành | 2 | 0 | Đồ án | Bắt buộc |`;
 
 const aiDialog=$('ai-import-dialog');
-let aiDraftItems=[],aiSelectedImgFile=null;
+let aiDraftItems=[];
 function mapImportedCat(raw,name){
  const n=normalizeName(String(raw||'').trim());
  if(!n)return detectTuitionCat(name);
@@ -3433,20 +3428,6 @@ function parseSmartCourseList(rawText){
  }
  return items;
 }
-async function parseWithGemini(rawText,imgFile,apiKey){
- const parts=[{text:CHATGPT_IMPORT_PROMPT.replace('[DÁN DANH SÁCH HOẶC GỬI ẢNH CHƯƠNG TRÌNH ĐÀO TẠO VÀO ĐÂY]',rawText||'(Xem ảnh đính kèm)')}];
- if(imgFile){
-  const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>res(String(r.result||'').split(',')[1]||'');r.readAsDataURL(imgFile)});
-  parts.push({inline_data:{mime_type:imgFile.type||'image/jpeg',data:b64}});
- }
- const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({contents:[{parts}]})
- });
- const data=await res.json().catch(()=>({}));
- if(!res.ok)throw new Error(data.error?.message||`Gemini API lỗi HTTP ${res.status}`);
- return data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n')||'';
-}
 function setAiStep(step){
  $('ai-step-1').hidden=step!==1;$('ai-foot-1').hidden=step!==1;
  $('ai-step-2').hidden=step!==2;$('ai-foot-2').hidden=step!==2;
@@ -3477,9 +3458,6 @@ function openAiImportDialog(){
  if(!aiDialog)return;
  setAiStep(1);
  $('ai-err-1').textContent='';
- aiSelectedImgFile=null;
- if($('ai-img-name'))$('ai-img-name').textContent='';
- try{const k=localStorage.getItem('gpa-gemini-key')||'';if($('ai-gem-key'))$('ai-gem-key').value=k}catch(e){}
  openAppDialog(aiDialog);
 }
 $('ai-import-btn')?.addEventListener('click',openAiImportDialog);
@@ -3509,25 +3487,13 @@ $('ai-file-input')?.addEventListener('change',e=>{
  };
  r.readAsText(f,'UTF-8');
 });
-$('ai-img-pick')?.addEventListener('click',()=>{$('ai-img-input').value='';$('ai-img-input').click()});
-$('ai-img-input')?.addEventListener('change',e=>{
- const f=e.target.files?.[0];aiSelectedImgFile=f||null;
- if($('ai-img-name'))$('ai-img-name').textContent=f?f.name:'';
-});
-$('ai-gem-key')?.addEventListener('change',e=>{try{localStorage.setItem('gpa-gemini-key',e.target.value.trim())}catch(err){}});
 $('ai-parse-btn')?.addEventListener('click',async()=>{
  const raw=($('ai-input').value||'').trim();
- const gemKey=($('ai-gem-key')?.value||'').trim();
  $('ai-err-1').textContent='';
- if(!raw&&!aiSelectedImgFile){$('ai-err-1').textContent='Hãy dán danh sách môn (hoặc bấm "Dán mẫu thử") trước khi phân tích.';return}
- if(aiSelectedImgFile&&!gemKey){$('ai-err-1').textContent='Để đọc trực tiếp từ ảnh, hãy dán Gemini API Key (hoặc gửi ảnh cho ChatGPT bằng nút "Copy Prompt cho ChatGPT" ở trên).';return}
+ if(!raw){$('ai-err-1').textContent='Hãy dán danh sách môn (hoặc bấm "Dán mẫu thử") trước khi phân tích.';return}
  setAuthBusy('ai-parse-btn',true,'Đang phân tích…','Phân tích →');
  try{
-  let parsedText=raw;
-  if(gemKey&&(aiSelectedImgFile||!raw.includes('|'))){
-   parsedText=await parseWithGemini(raw,aiSelectedImgFile,gemKey);
-  }
-  aiDraftItems=parseSmartCourseList(parsedText);
+  aiDraftItems=parseSmartCourseList(raw);
   if(!aiDraftItems.length){$('ai-err-1').textContent='Chưa nhận diện được môn học nào. Hãy dùng nút "Copy Prompt cho ChatGPT" hoặc xem định dạng mẫu.';return}
   renderAiReviewList();
   setAiStep(2);
