@@ -532,6 +532,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .acc-mini-btn[hidden]{display:none!important}
 .acc-theme-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-bottom:10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 .acc-theme-row>span{font-size:12.5px;font-weight:700;color:var(--ink)}
+.acc-theme-sel{flex:none;width:158px}
+.acc-theme-sel .cselect-btn{height:34px;min-height:34px;padding:0 10px;border-radius:10px;font-size:12.5px;font-weight:800;border-width:1.5px;border-bottom-width:2px;background:var(--card)}
 .theme-seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--card);border:1px solid var(--line);gap:2px}
 .theme-btn{height:27px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--mute);font-size:11.5px;font-weight:700;transition:background-color .16s ease,color .16s ease}
 .theme-btn[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
@@ -1088,7 +1090,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="acc-sec-label">Giao diện</div>
 <div class="acc-group">
 <div class="acc-theme-row"><span>Chế độ màu</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
-<div class="acc-theme-row"><span>🎄 Giáng sinh</span><div class="theme-seg" role="group" aria-label="Bật tắt màu Giáng sinh"><button type="button" class="theme-btn" data-set-xmas="0" aria-pressed="false">Tắt</button><button type="button" class="theme-btn" data-set-xmas="1" aria-pressed="true">Bật</button></div></div>
+<div class="acc-theme-row"><span id="acc-xmas-label">Chủ đề</span><div class="acc-theme-sel"><select class="dropdown-native" data-cselect="dialog" id="acc-xmas-select" aria-labelledby="acc-xmas-label"><option value="0">Mặc định</option><option value="1">🎄 Giáng sinh</option></select></div></div>
 </div>
 <div class="acc-sec-label">Tài khoản &amp; Ứng dụng</div>
 <div class="acc-group">
@@ -1126,7 +1128,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </details>
 </div>
 <div class="acc-foot-row">
-<button type="button" class="acc-foot-btn" data-acc-act="reset">Khôi phục gốc</button>
+<button type="button" class="acc-foot-btn" data-acc-act="close">Đóng</button>
 <button type="button" class="acc-foot-btn is-logout" data-acc-act="logout"><span id="acc-logout-label">Đăng xuất</span></button>
 </div>
 </dialog>
@@ -2597,8 +2599,20 @@ convDialog?.addEventListener('click',e=>{if(e.target===convDialog)convDialog.clo
 function getOpenModal(){
  return [accountDialog,convDialog,installDialog,syncConfirmDialog,resetDialog,$('add-course-dialog'),$('security-dialog'),$('ai-import-dialog'),$('topup-dialog')].find(d=>d&&d.open)||null;
 }
+let returnToAccount=false;
 [accountDialog,convDialog,installDialog,syncConfirmDialog,resetDialog,$('add-course-dialog'),$('security-dialog'),$('ai-import-dialog'),$('topup-dialog')].forEach(d=>{
- d?.addEventListener('close',()=>popNavHash('#modal-'+d.id));
+ d?.addEventListener('close',()=>{
+  popNavHash('#modal-'+d.id);
+  if(returnToAccount&&(d===convDialog||d===installDialog||d===$('security-dialog'))){
+   returnToAccount=false;
+   requestAnimationFrame(()=>{
+    if(accountDialog&&!accountDialog.open){
+     accountBtn?.setAttribute('aria-expanded','true');
+     openAppDialog(accountDialog);
+    }
+   });
+  }
+ });
 });
 function handleAppBack(fromPop){
  const prevFlag=closingFromPop;
@@ -2665,16 +2679,18 @@ accountDialog?.addEventListener('close',()=>accountBtn?.setAttribute('aria-expan
 accountDialog?.addEventListener('click',e=>{if(e.target===accountDialog)accountDialog.close()});
 accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListener('click',()=>{
  const act=btn.dataset.accAct;
+ returnToAccount=false;
  accountDialog.close();
+ if(act==='close')return;
  requestAnimationFrame(()=>{
   if(act==='calc'||act==='curriculum'||act==='tuition')setActiveTab(act,true);
-  else if(act==='install')$('install-app')?.click();
+  else if(act==='install'){returnToAccount=true;$('install-app')?.click()}
   else if(act==='tbl'){
    const body=$('conv-dialog-body'),tbl=$('conv')?.querySelector('table');
-   if(body&&tbl&&convDialog){body.innerHTML='';body.appendChild(tbl.cloneNode(true));openAppDialog(convDialog)}
+   if(body&&tbl&&convDialog){returnToAccount=true;body.innerHTML='';body.appendChild(tbl.cloneNode(true));openAppDialog(convDialog)}
    else $('tbl')?.click();
   }
-  else if(act==='security')openSecurityDialog();
+  else if(act==='security'){returnToAccount=true;openSecurityDialog()}
   else if(act==='restore-backup')restoreAutoBackup();
   else if(act==='reset')openConfirmDialog('reset');
   else if(act==='logout')logoutUser();
@@ -2980,11 +2996,15 @@ function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return(t===
 function getSavedXmas(){try{const x=localStorage.getItem(XMAS_KEY);return x===null?'1':(x==='1'?'1':'0')}catch(e){return'1'}}
 function isDarkActive(){return document.documentElement.dataset.theme==='dark'}
 function syncThemeMeta(){const meta=$('meta-theme-color');if(meta)meta.content=isDarkActive()?'#000000':(document.documentElement.dataset.xmas==='1'?'#FFF8EB':'#F8FAFC')}
+if(accountDialog&&typeof enhanceCustomSelects==='function')enhanceCustomSelects(accountDialog);
 function applyXmas(val,save=true){
  const x=val==='0'?'0':'1';
  document.documentElement.dataset.xmas=x;
  if(save){try{localStorage.setItem(XMAS_KEY,x)}catch(e){}}
  document.querySelectorAll('[data-set-xmas]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setXmas===x)));
+ const sel=$('acc-xmas-select');
+ if(sel&&sel.value!==x)sel.value=x;
+ if(sel&&typeof syncCustomSelect==='function')syncCustomSelect(sel);
  syncThemeMeta();
 }
 function applyTheme(mode,save=true){
@@ -3000,6 +3020,8 @@ function applyTheme(mode,save=true){
 darkMedia.addEventListener?.('change',()=>{if(getSavedTheme()==='auto')applyTheme('auto',false)});
 document.querySelectorAll('[data-set-theme]').forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.setTheme,true)));
 document.querySelectorAll('[data-set-xmas]').forEach(b=>b.addEventListener('click',()=>applyXmas(b.dataset.setXmas,true)));
+$('acc-xmas-select')?.addEventListener('input',e=>applyXmas(e.target.value,true));
+$('acc-xmas-select')?.addEventListener('change',e=>applyXmas(e.target.value,true));
 $('auth-theme-toggle')?.addEventListener('click',()=>applyTheme(isDarkActive()?'light':'dark',true));
 applyXmas(getSavedXmas(),false);
 applyTheme(getSavedTheme(),false);

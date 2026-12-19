@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gpa-simulator-v48';
+const CACHE_NAME = 'gpa-simulator-v49';
 const APP_SHELL = [
   './',
   './tokens.css',
