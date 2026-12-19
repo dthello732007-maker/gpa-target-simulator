@@ -1,7 +1,6 @@
-const CACHE_NAME = 'gpa-simulator-v36';
+const CACHE_NAME = 'gpa-simulator-v37';
 const APP_SHELL = [
   './',
-  './index.html',
   './tokens.css',
   './manifest.webmanifest',
   './icons/dog-icon-180.png',
@@ -12,7 +11,7 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => Promise.allSettled(APP_SHELL.map(url => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });

@@ -8,7 +8,7 @@
 <meta name="theme-color" id="meta-theme-color" content="#F8FAFC">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/dog-icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/dog-icon-180.png">
-<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=4">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=eff;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':'#F8FAFC'}catch(e){}})()</script>
@@ -461,6 +461,14 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .u435 .u435-x{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ux-ink-3);transition:background-color .15s,color .15s}
 .u435 .u435-x:hover{background:var(--ux-surface-2);color:var(--ux-ink);box-shadow:none;transform:none}
 .u435 .u435-x svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.u435 .u435-undo{flex:none;height:30px;padding:0 11px;border:0;border-radius:999px;background:var(--ux-accent-soft);color:var(--acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:12.5px;font-weight:900;white-space:nowrap;box-shadow:none;transition:background-color .15s,transform .12s}
+.u435 .u435-undo:hover{background:var(--acc);color:#fff;box-shadow:none;transform:none}
+.u435 .u435-undo:active{transform:scale(.94)}
+.u435 .u435-undo[hidden]{display:none!important}
+.rows-restore-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-bottom:3px solid var(--acc-deep);background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13px;font-weight:800}
+.rows-restore-btn:active{transform:translateY(2px)}
+.acc-actions button.acc-backup-btn{background:color-mix(in srgb,var(--acc) 10%,var(--soft));border-color:color-mix(in srgb,var(--acc) 35%,var(--line));color:var(--acc)}
+.acc-actions button[hidden]{display:none!important}
 .u435 .u435-pb{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
 .u435 .u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb 4.5s linear forwards}
 @keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
@@ -975,6 +983,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" data-acc-act="install"><span>Cài BigBoss như ứng dụng</span><span>＋</span></button>
 <button type="button" data-acc-act="tbl"><span>Bật / tắt Bảng quy đổi</span><span>≡</span></button>
 <button type="button" data-acc-act="security" id="acc-security-btn"><span>Đổi mật khẩu tài khoản</span><span>🔑</span></button>
+<button type="button" data-acc-act="restore-backup" id="acc-restore-backup-btn" class="acc-backup-btn" hidden><span id="acc-restore-backup-label">Khôi phục bản sao gần nhất</span><span>↺</span></button>
 <button type="button" data-acc-act="reset" class="bad"><span>Khôi phục dữ liệu gốc</span><span>↺</span></button>
 <button type="button" data-acc-act="logout" class="bad"><span id="acc-logout-label">Đăng xuất</span><span>⎋</span></button>
 </div>
@@ -1083,7 +1092,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <p class="u436-live" id="reset-confirm-status" role="status" aria-live="polite"></p>
 </dialog>
 <!-- Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 -->
-<div class="ux u435" id="save-toast"><section class="u435-rg" aria-label="Thông báo"><div class="u435-t" role="status" aria-live="polite" aria-atomic="true"><span class="u435-ic" aria-hidden="true"><span class="ok"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u435-tx" id="save-toast-text"></span><button type="button" class="u435-x" id="save-toast-close" aria-label="Đóng thông báo" title="Đóng"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="u435-pb" aria-hidden="true"></span></div></section></div>
+<div class="ux u435" id="save-toast"><section class="u435-rg" aria-label="Thông báo"><div class="u435-t" role="status" aria-live="polite" aria-atomic="true"><span class="u435-ic" aria-hidden="true"><span class="ok"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span></span><span class="u435-tx" id="save-toast-text"></span><button type="button" class="u435-undo" id="save-toast-undo" hidden>Hoàn tác</button><button type="button" class="u435-x" id="save-toast-close" aria-label="Đóng thông báo" title="Đóng"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button><span class="u435-pb" aria-hidden="true"></span></div></section></div>
 <script>
 const D=[
 "Triết học Mác-Lênin|3|7.3;Đại số tuyến tính|3|8.5;Giải tích|3|9.9;Nhập môn về kỹ thuật|3|7;Quản lý dự án (tự chọn)|2|9.6",
@@ -1210,8 +1219,56 @@ function buildUiStatePayload(){
   curSearch:searchVal,
   collapsedSems:Array.from(collapsedSems),
   scrollY:savedScrollY,
-  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides}
+  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides},
+  autoBackup:lastAutoBackup||null
  };
+}
+let lastAutoBackup=null;
+function formatBackupTime(ts){
+ const d=new Date(Number(ts)||Date.now());
+ const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
+ const dd=String(d.getDate()).padStart(2,'0'),mo=String(d.getMonth()+1).padStart(2,'0');
+ return `${hh}:${mm}, ${dd}/${mo}`;
+}
+function saveAutoBackup(reason){
+ const flat=D.flat();
+ if(!flat.length)return false;
+ lastAutoBackup={
+  at:Date.now(),
+  reason:String(reason||'clear'),
+  count:flat.length,
+  credits:flat.reduce((t,x)=>t+(+x.c||0),0),
+  D:JSON.parse(JSON.stringify(D)),
+  tuitionSelected:Array.isArray(tuitionState.selected)?[...tuitionState.selected]:[]
+ };
+ saveUiState(true);
+ updateBackupUI();
+ return true;
+}
+function updateBackupUI(){
+ const btn=$('acc-restore-backup-btn'),lbl=$('acc-restore-backup-label');
+ if(!btn)return;
+ const ok=!!(lastAutoBackup&&Array.isArray(lastAutoBackup.D)&&lastAutoBackup.count>0);
+ btn.hidden=!ok;
+ if(ok&&lbl){
+  lbl.textContent=`Khôi phục bản sao gần nhất (lúc ${formatBackupTime(lastAutoBackup.at)})`;
+ }
+}
+function restoreAutoBackup(){
+ if(!lastAutoBackup||!Array.isArray(lastAutoBackup.D)||!lastAutoBackup.count){
+  showSaveError('Chưa có bản sao dự phòng để khôi phục.');
+  return false;
+ }
+ const snap=JSON.parse(JSON.stringify(lastAutoBackup.D));
+ userEditedInSession=true;
+ emptySemesters().forEach((_,j)=>D[j]=Array.isArray(snap[j])?snap[j]:[]);
+ if(Array.isArray(lastAutoBackup.tuitionSelected))tuitionState.selected=[...lastAutoBackup.tuitionSelected];
+ removed=null;if($('undo'))$('undo').hidden=true;
+ saveUiState();
+ draw();
+ updateBackupUI();
+ showSaveToast(`Đã khôi phục ${lastAutoBackup.count} môn học từ bản sao!`);
+ return true;
 }
 function saveUiState(skipCloud=false){
  const scope=getStorageScope();
@@ -1259,6 +1316,12 @@ function applyUiStateObject(ui){
   if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
   if(ui.tuition.overrides&&typeof ui.tuition.overrides==='object')tuitionState.overrides=ui.tuition.overrides;
  }
+ if(ui.autoBackup&&typeof ui.autoBackup==='object'&&Array.isArray(ui.autoBackup.D)&&ui.autoBackup.count>0){
+  lastAutoBackup=ui.autoBackup;
+ }else{
+  lastAutoBackup=null;
+ }
+ updateBackupUI();
 }
 function restoreUiState(){
  resetUiDefaults();
@@ -1359,23 +1422,29 @@ function renderRollingNumber(element,value){
   }
  }
 }
+let toastUndoFn=null;
 function hideSaveToast(){
- const toast=$('save-toast'),text=$('save-toast-text');
+ const toast=$('save-toast'),text=$('save-toast-text'),undoBtn=$('save-toast-undo');
  clearTimeout(toastSaveTimer);clearTimeout(toastHideTimer);
+ toastUndoFn=null;if(undoBtn)undoBtn.hidden=true;
  toast.classList.remove('is-visible','is-error');
  toastHideTimer=setTimeout(()=>{if(!toast.classList.contains('is-visible'))text.textContent=''},260);
 }
-function showSaveToast(message='Đã lưu'){
- const toast=$('save-toast'),text=$('save-toast-text'),bar=toast.querySelector('.u435-pb');
+function showSaveToast(message='Đã lưu',opts=null){
+ const toast=$('save-toast'),text=$('save-toast-text'),undoBtn=$('save-toast-undo'),bar=toast.querySelector('.u435-pb');
  clearTimeout(toastSaveTimer);
+ toastUndoFn=(opts&&typeof opts.undo==='function')?opts.undo:null;
+ if(undoBtn){undoBtn.hidden=!toastUndoFn;if(toastUndoFn)undoBtn.textContent=opts.undoLabel||'Hoàn tác'}
  toast.classList.add('is-visible');toast.classList.remove('is-error');text.textContent=message;
  bar.replaceChildren(document.createElement('i'));
  clearTimeout(toastHideTimer);
- toastHideTimer=setTimeout(()=>{toast.classList.remove('is-visible');text.textContent=''},4500);
+ const ms=toastUndoFn?8000:4500;
+ toastHideTimer=setTimeout(()=>{toast.classList.remove('is-visible');text.textContent='';toastUndoFn=null;if(undoBtn)undoBtn.hidden=true},ms);
 }
 function showSaveError(message='Không thể tự lưu dữ liệu'){
- const toast=$('save-toast'),text=$('save-toast-text'),bar=toast.querySelector('.u435-pb');
+ const toast=$('save-toast'),text=$('save-toast-text'),undoBtn=$('save-toast-undo'),bar=toast.querySelector('.u435-pb');
  clearTimeout(toastSaveTimer);
+ toastUndoFn=null;if(undoBtn)undoBtn.hidden=true;
  toast.classList.add('is-visible','is-error');text.textContent=message;
  bar.replaceChildren(document.createElement('i'));
  clearTimeout(toastHideTimer);toastHideTimer=setTimeout(()=>{toast.classList.remove('is-visible','is-error');text.textContent=''},4500);
@@ -1613,7 +1682,7 @@ function draw(){
 <select class="dropdown-native" data-cselect="compact" data-l="${j}" id="l${j}" ${z} aria-label="Điểm chữ"><option value="">--</option>${L.map((l,i)=>`<option value="${i}">${l}</option>`).reverse().join('')}</select>
 <span class="p" id="p${j}"></span>
 <select class="dropdown-native" data-cselect="compact" data-k="${j}" aria-label="Độ khó">${['Dễ','Vừa','Khó'].map((t,i)=>`<option value="${i}" ${x.k==i?'selected':''}>${t}</option>`).join('')}</select>
-<span class="p" id="r${j}"></span><button class="x" data-del="${j}" aria-label="Xóa môn">×</button></div>`}).join(''):'<div class="rows-empty">Kỳ này chưa có môn học nào. Bấm <b>Thêm môn</b> bên dưới để bắt đầu.</div>');
+<span class="p" id="r${j}"></span><button class="x" data-del="${j}" aria-label="Xóa môn">×</button></div>`}).join(''):`<div class="rows-empty">Kỳ này chưa có môn học nào. Bấm <b>Thêm môn</b> bên dưới để bắt đầu.${lastAutoBackup&&lastAutoBackup.count>0?`<div><button type="button" class="rows-restore-btn" id="rows-restore-backup">↺ Khôi phục bản sao gần nhất (lúc ${formatBackupTime(lastAutoBackup.at)})</button></div>`:''}</div>`);
  enhanceCustomSelects($('rows'));
  calc();
 }
@@ -1892,6 +1961,7 @@ document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.data
  else if(t.id=='undo'&&removed){userEditedInSession=true;D[removed[0]].splice(removed[1],0,removed[2]);removed=null;t.hidden=true;draw()}
  else if(t.id=='reset')openConfirmDialog('reset')
  else if(t.id=='clear-all-courses')openConfirmDialog('clear')
+ else if(t.id=='rows-restore-backup')restoreAutoBackup()
 });
 const addDialog=$('add-course-dialog'),addForm=$('add-course-form'),addSemSel=$('add-sem'),addErr=$('add-course-err');
 let addSelectedTag='Bắt buộc';
@@ -1947,13 +2017,14 @@ const resetTitle=$('reset-confirm-title'),resetDesc=$('reset-confirm-description
 let resetBusy=false,resetTimers=[],confirmMode='reset';
 function openConfirmDialog(mode){
  confirmMode=mode==='clear'?'clear':'reset';
+ const totalCnt=D.flat().length,totalCr=D.flat().reduce((t,x)=>t+(+x.c||0),0);
  if(confirmMode==='clear'){
   if(resetTitle)resetTitle.textContent='Xóa toàn bộ môn học?';
-  if(resetDesc)resetDesc.textContent='Tất cả môn học trong mọi học kỳ sẽ bị xóa trống để bạn nhập danh sách môn mới. Bạn vẫn có thể khôi phục dữ liệu gốc trong Trang cá nhân.';
+  if(resetDesc)resetDesc.textContent=`Sẽ xóa ${totalCnt} môn (${totalCr} TC) để bạn nhập danh sách mới. App tự lưu 1 bản sao dự phòng để bạn khôi phục bất cứ lúc nào.`;
   if(resetConfirm)resetConfirm.textContent='Xóa hết';
  }else{
   if(resetTitle)resetTitle.textContent='Khôi phục dữ liệu gốc?';
-  if(resetDesc)resetDesc.textContent='Các chỉnh sửa hiện tại sẽ được đưa về dữ liệu gốc ban đầu.';
+  if(resetDesc)resetDesc.textContent='App sẽ tự lưu bản sao dự phòng hiện tại trước khi đưa về dữ liệu gốc ban đầu.';
   if(resetConfirm)resetConfirm.textContent='Khôi phục';
  }
  openAppDialog(resetDialog);
@@ -1982,15 +2053,18 @@ resetDialog.addEventListener('keydown',e=>{
 resetConfirm.addEventListener('click',()=>{
  if(resetBusy)return;
  resetBusy=true;lockResetDialog(true);resetDialog.classList.add('is-del');
+ const hadBackup=saveAutoBackup(confirmMode==='clear'?'clear':'reset');
  if(confirmMode==='clear'){
   userEditedInSession=true;
   emptySemesters().forEach((a,j)=>D[j]=a);
   removed=null;$('undo').hidden=true;
-  if(typeof tuitionState==='object'&&tuitionState){tuitionState.selected={};if(typeof saveTuitionState==='function')saveTuitionState()}
+  if(typeof tuitionState==='object'&&tuitionState){tuitionState.selected=[];if(typeof saveTuitionState==='function')saveTuitionState()}
+  saveUiState();
   draw();
-  showSaveToast('Đã xóa toàn bộ môn học. Bạn có thể thêm môn mới ngay!');
+  setTimeout(()=>showSaveToast('Đã xóa toàn bộ môn học',hadBackup?{undo:restoreAutoBackup}:null),250);
  }else{
-  (canUseGoogleSheet()?JSON.parse(ORIG):(currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters())).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;draw();
+  (canUseGoogleSheet()?JSON.parse(ORIG):(currentSession?.role==='user'?defaultCoursesForNewUser():emptySemesters())).forEach((a,j)=>D[j]=a);removed=null;$('undo').hidden=true;saveUiState();draw();
+  setTimeout(()=>showSaveToast('Đã khôi phục dữ liệu gốc',hadBackup?{undo:restoreAutoBackup}:null),250);
  }
  resetLater(()=>{
   resetStatus.textContent=confirmMode==='clear'?'Đã xóa toàn bộ môn học.':'Đã khôi phục dữ liệu gốc.';
@@ -2035,6 +2109,11 @@ $('rows').addEventListener('focusout',()=>{
  setTimeout(()=>{if(!isEditingCourseField()&&pendingAutoSync&&autoSyncEnabled)syncFromSheet()},120);
 });
 $('save-toast-close').addEventListener('click',hideSaveToast);
+$('save-toast-undo')?.addEventListener('click',()=>{
+ const fn=toastUndoFn;
+ hideSaveToast();
+ if(typeof fn==='function')fn();
+});
 function gpaRankLabel(g){
  if(!Number.isFinite(g))return'Chưa xếp loại';
  if(g>=3.6)return'Xuất sắc';
@@ -2327,6 +2406,7 @@ $('cur-grid')?.addEventListener('keydown',e=>{
 });
 accountBtn?.addEventListener('click',()=>{
  updateAccountSummary();
+ updateBackupUI();
  accountBtn.setAttribute('aria-expanded','true');
  openAppDialog(accountDialog);
 });
@@ -2341,6 +2421,7 @@ accountDialog?.querySelectorAll('[data-acc-act]').forEach(btn=>btn.addEventListe
   else if(act==='install')$('install-app')?.click();
   else if(act==='tbl'){setActiveTab('calc',true);$('tbl')?.click()}
   else if(act==='security')openSecurityDialog();
+  else if(act==='restore-backup')restoreAutoBackup();
   else if(act==='reset')openConfirmDialog('reset');
   else if(act==='logout')logoutUser();
  });
@@ -3475,6 +3556,7 @@ $('ai-apply-btn')?.addEventListener('click',()=>{
  if(!aiDraftItems.length){aiDialog?.close();return}
  const mode=document.querySelector('input[name="ai-mode"]:checked')?.value||'merge';
  userEditedInSession=true;
+ const hadBackup=mode==='replace'?saveAutoBackup('ai-replace'):false;
  if(mode==='replace'){D.forEach((_,idx)=>{D[idx]=[]})}
  aiDraftItems.forEach(it=>{
   const sIdx=Math.min(D.length-1,Math.max(0,it.sem));
@@ -3486,7 +3568,7 @@ $('ai-apply-btn')?.addEventListener('click',()=>{
  draw();
  if(activeTab==='curriculum')renderCurriculum(true);
  if(activeTab==='tuition')renderTuition(true);
- showSaveToast(`Đã lưu ${aiDraftItems.length} môn học vào chương trình`);
+ showSaveToast(`Đã lưu ${aiDraftItems.length} môn học vào chương trình`,hadBackup?{undo:restoreAutoBackup}:null);
 });
 
 function runIntroSplash(syncPromise){
