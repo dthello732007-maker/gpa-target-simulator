@@ -845,6 +845,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <div class="auth-field"><label for="reset-pass-2">Nhập lại mật khẩu mới</label><div class="auth-inp-wrap has-eye"><input id="reset-pass-2" type="password" autocomplete="new-password" placeholder="Xác nhận mật khẩu mới…" required><button type="button" class="auth-eye" data-toggle-pass="reset-pass-2" aria-label="Hiện mật khẩu"><svg viewBox="0 0 20 20"><path d="M2 10s3.2-5.5 8-5.5S18 10 18 10s-3.2 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.4"/></svg></button></div></div>
 <div class="auth-err" id="auth-reset-err" role="alert"></div>
 <button type="submit" class="auth-submit" id="auth-reset-btn">Lưu mật khẩu mới</button>
+<button type="button" class="auth-link" id="auth-reset-back" style="align-self:center;margin-top:4px">← Quay lại đăng nhập</button>
 </form>
 <div class="auth-or" id="auth-or-row">hoặc</div>
 <button type="button" class="auth-guest" id="auth-guest-btn">Tiếp tục với tư cách Khách<span>Không có dữ liệu sẵn · Dùng tạm trong phiên</span></button>
@@ -3085,10 +3086,19 @@ function logoutUser(){
 let recoveryAccessToken='';
 function parseRecoveryHash(){
  const h=String(location.hash||'').replace(/^#/,'');
- if(!h||!h.includes('type=recovery'))return null;
- const params=new URLSearchParams(h);
- const tok=params.get('access_token');
- return tok?{accessToken:tok}:null;
+ const q=String(location.search||'').replace(/^\?/,'');
+ const hp=new URLSearchParams(h);
+ const qp=new URLSearchParams(q);
+ const errCode=hp.get('error_code')||qp.get('error_code')||hp.get('error')||qp.get('error');
+ if(errCode){
+  const desc=hp.get('error_description')||qp.get('error_description')||'Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Hãy gửi lại email mới.';
+  return {error:errCode==='otp_expired'?'Liên kết đặt lại mật khẩu đã hết hạn (mỗi link chỉ dùng 1 lần). Hãy nhập email để gửi lại link mới.':decodeURIComponent(desc.replace(/\+/g,' '))};
+ }
+ if(h.includes('type=recovery')){
+  const tok=hp.get('access_token');
+  if(tok)return {accessToken:tok};
+ }
+ return null;
 }
 async function resolveLoginEmail(rawId){
  const s=String(rawId||'').trim().toLowerCase();
@@ -3142,6 +3152,7 @@ function setAuthMode(mode){
 document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
 $('auth-forgot-open')?.addEventListener('click',()=>{setAuthMode('forgot');$('forgot-id')?.focus()});
 $('auth-forgot-back')?.addEventListener('click',()=>setAuthMode('login'));
+$('auth-reset-back')?.addEventListener('click',()=>{recoveryAccessToken='';setAuthMode('login')});
 document.querySelectorAll('[data-toggle-pass]').forEach(btn=>btn.addEventListener('click',()=>{
  const inp=$(btn.dataset.togglePass);if(!inp)return;
  const show=inp.type==='password';
@@ -3165,10 +3176,10 @@ $('auth-forgot-form')?.addEventListener('submit',async e=>{
    return;
   }
   const redirectTo=location.origin+location.pathname;
-  const res=await fetch(`${cfg.url}/auth/v1/recover`,{
+  const res=await fetch(`${cfg.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,{
    method:'POST',
    headers:{apikey:cfg.anonKey,'Content-Type':'application/json'},
-   body:JSON.stringify({email,redirect_to:redirectTo})
+   body:JSON.stringify({email})
   });
   let data={};try{data=await res.json()}catch(e){}
   if(!res.ok)throw new Error(mapCloudAuthErr(data.msg||data.error_description||data.message||`HTTP ${res.status}`));
@@ -3639,11 +3650,28 @@ function runIntroSplash(syncPromise){
  requestAnimationFrame(waitHold);
 }
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('Không thể đăng ký ứng dụng ngoại tuyến.',e)));
+function handleRecoveryState(info){
+ if(!info)return false;
+ if(info.accessToken){
+  recoveryAccessToken=info.accessToken;
+  showAuthScreen(false);
+  setAuthMode('reset');
+  return true;
+ }
+ if(info.error){
+  showAuthScreen(false);
+  setAuthMode('forgot');
+  showAuthErr('auth-forgot-err',info.error);
+  return true;
+ }
+ return false;
+}
+window.addEventListener('hashchange',()=>{
+ const info=parseRecoveryHash();
+ if(info)handleRecoveryState(info);
+});
 const _recInfo=parseRecoveryHash();
-if(_recInfo){
- recoveryAccessToken=_recInfo.accessToken;
- showAuthScreen(false);
- setAuthMode('reset');
+if(handleRecoveryState(_recInfo)){
  toastReady=true;
  runIntroSplash(Promise.resolve());
 }else if(currentSession){
