@@ -12,7 +12,7 @@ const MAX_TOTAL_BASE64_BYTES = 6 * 1024 * 1024; // ~6MB payload guard
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/jpg', 'image/webp', 'image/png']);
 const ALLOWED_CATS = new Set(['foundation', 'major', 'general', 'lab', 'project', 'intern', 'lang', 'pe']);
 const ALLOWED_TAGS = new Set(['Bắt buộc', 'Tự chọn', 'Kỳ xuân', 'Kỳ hè']);
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
 
 const SYSTEM_PROMPT = `Bạn là trợ lý trích xuất dữ liệu học phần từ ảnh chụp bảng điểm hoặc khung chương trình đào tạo đại học Việt Nam (đặc biệt HaUI).
 Hãy đọc TẤT CẢ các ảnh đính kèm và trả về ĐÚNG 1 mảng JSON (không markdown, không giải thích).
@@ -201,27 +201,41 @@ Deno.serve(async (req: Request) => {
     return jsonResp({ error: 'Server chưa cấu hình GEMINI_API_KEY trong Supabase Secrets.' }, 500, origin);
   }
 
-  // 5. Gọi Gemini Vision AI ép trả về JSON mảng
+  // 5. Gọi Gemini Vision AI ép trả về JSON mảng (tự động fallback nếu model cũ bị ngưng hỗ trợ)
+  const overrideModel = (Deno.env.get('GEMINI_MODEL') || '').trim();
+  const modelsToTry = overrideModel
+    ? [overrideModel, ...DEFAULT_GEMINI_MODELS.filter(m => m !== overrideModel)]
+    : DEFAULT_GEMINI_MODELS;
+
   let items: Array<ReturnType<typeof normalizeCourseItem>> = [];
   try {
-    const gemRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(geminiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts }],
-          generationConfig: {
-            responseMimeType: 'application/json',
-            temperature: 0.1,
-          },
-        }),
-      },
-    );
-    const gemData = await gemRes.json().catch(() => ({}));
-    if (!gemRes.ok) {
-      const msg = gemData?.error?.message || `Gemini API lỗi HTTP ${gemRes.status}`;
-      return jsonResp({ error: `Không đọc được ảnh lúc này (không trừ lượt): ${msg}` }, 502, origin);
+    let gemRes: Response | null = null;
+    let gemData: Record<string, any> = {};
+    let lastMsg = '';
+    for (const model of modelsToTry) {
+      gemRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              temperature: 0.1,
+            },
+          }),
+        },
+      );
+      gemData = await gemRes.json().catch(() => ({}));
+      if (gemRes.ok) break;
+      lastMsg = gemData?.error?.message || `Gemini API lỗi HTTP ${gemRes.status}`;
+      const isModelUnavailable = gemRes.status === 404 ||
+        /no longer available|not found|not supported|deprecated/i.test(lastMsg);
+      if (!isModelUnavailable) break;
+    }
+    if (!gemRes || !gemRes.ok) {
+      return jsonResp({ error: `Không đọc được ảnh lúc này (không trừ lượt): ${lastMsg || 'Gemini API không phản hồi'}` }, 502, origin);
     }
     const textOut = (gemData?.candidates?.[0]?.content?.parts || [])
       .map((p: { text?: string }) => p.text || '')
