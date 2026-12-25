@@ -32,25 +32,27 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ux-accent-soft:rgba(56,189,248,.16);
-    --ux-mint:#4ade80;
+    --ux-accent-soft:rgba(155,229,200,.16);
+    --ux-accent-ink:#162A3A;
+    --ux-mint:#9BE5C8;
     --ux-warn:#fbbf24;
-    --ux-glass:rgba(255,255,255,.06);
+    --ux-glass:rgba(25,41,58,.72);
     --ux-glass-line:rgba(255,255,255,.12);
-    --ux-shadow:rgba(0,0,0,.65);
-    --ux-shadow-strong:rgba(0,0,0,.88);
-    --ux-grad:linear-gradient(120deg,#38bdf8,#4ade80 55%,#ff6b1a);
+    --ux-shadow:rgba(5,12,20,.45);
+    --ux-shadow-strong:rgba(5,12,20,.72);
+    --ux-grad:linear-gradient(120deg,#9BE5C8,#63C7B2 55%,#38BDF8);
   }
 }
 :root[data-theme="dark"]{
-  --ux-accent-soft:rgba(56,189,248,.16);
-  --ux-mint:#4ade80;
+  --ux-accent-soft:rgba(155,229,200,.16);
+  --ux-accent-ink:#162A3A;
+  --ux-mint:#9BE5C8;
   --ux-warn:#fbbf24;
-  --ux-glass:rgba(255,255,255,.06);
+  --ux-glass:rgba(25,41,58,.72);
   --ux-glass-line:rgba(255,255,255,.12);
-  --ux-shadow:rgba(0,0,0,.65);
-  --ux-shadow-strong:rgba(0,0,0,.88);
-  --ux-grad:linear-gradient(120deg,#38bdf8,#4ade80 55%,#ff6b1a);
+  --ux-shadow:rgba(5,12,20,.45);
+  --ux-shadow-strong:rgba(5,12,20,.72);
+  --ux-grad:linear-gradient(120deg,#9BE5C8,#63C7B2 55%,#38BDF8);
 }
 
 :is(.u098,.u435),:is(.u098,.u435) *,:is(.u098,.u435)::before,:is(.u098,.u435) *::before,:is(.u098,.u435)::after,:is(.u098,.u435) *::after{box-sizing:border-box}

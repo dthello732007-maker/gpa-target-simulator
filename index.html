@@ -19,17 +19,20 @@
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
-<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');var xOn=xm===null?'1':(xm==='1'?'1':'0');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=xOn;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#000000':(xOn==='1'?'#FFF8EB':'#F8FAFC')}catch(e){}})()</script>
+<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');var xOn=xm===null?'1':(xm==='1'?'1':'0');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=xOn;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#0E1D2B':(xOn==='1'?'#FFF8EB':'#F8FAFC')}catch(e){}})()</script>
 <style>
 :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--peach-bg:#FFF4ED;--peach-line:#FED7AA;--sky-bg:#E0F2FE;--sky-line:#BAE6FD;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
 :root[data-xmas="1"]:not([data-theme=dark]){--bg:#FFF8EB;--card:#FFFFFF;--ink:#20453E;--mute:#58716B;--line:#DFEAE4;--line-deep:#C8D8D0;--soft:#F9EFE0;--acc:#1B7A6C;--acc-deep:#13584E;--cta:#FF7A45;--cta-deep:#D95322;--mint:#159A73;--mint-bg:#E3F6EE;--cream-bg:#FFF2CD;--cream-line:#F3DA93;--cream-ink:#9E6700;--peach-bg:#FFE3D8;--peach-line:#F3C9B8;--sky-bg:#DDF3FE;--sky-line:#C2E5F9;--warn:#E05252;--warn-deep:#BD3636;--on-acc:#fff;--tag-e:#7C5CD6;--tag-s:#DF5A8E;--grade-a:#159A73;--grade-c:#D98200}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--peach-bg:#1D1614;--peach-line:#3A2822;--sky-bg:#111C22;--sky-line:#1F3542;--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}}
-:root[data-theme=dark]{--peach-bg:#1D1614;--peach-line:#3A2822;--sky-bg:#111C22;--sky-line:#1F3542;--bg:#000;--card:#121215;--ink:#F5F5F7;--mute:#A6A6B0;--line:#2A2A32;--line-deep:#26262E;--soft:#1C1C21;--acc:#38BDF8;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#C2410C;--mint:#4ADE80;--mint-bg:rgba(16,185,129,.16);--cream-bg:#1E1A0F;--cream-line:#5C4610;--cream-ink:#FBBF24;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#000;--tag-e:#C89BFF;--tag-s:#FF7AB8;--grade-a:#4ADE80;--grade-c:#FBBF24;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FF8AC2;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}}
+:root[data-theme=dark]{--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FF8AC2;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito","Be Vietnam Pro",sans-serif;-webkit-font-smoothing:antialiased}
-:root[data-theme=dark] body,:root[data-theme=dark] .auth-screen{background:#000}
-:root[data-theme=dark] .top-nav,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi,:root[data-theme=dark] .sem-card,:root[data-theme=dark] .tu-list-card,:root[data-theme=dark] .sync-bar,:root[data-theme=dark] .parroto-mission{box-shadow:none}
-:root[data-theme=dark] .tu-hero{background:linear-gradient(145deg,#17171c,#111114);border-color:var(--line);border-bottom-color:var(--line-deep);box-shadow:none}
-:root[data-theme=dark] .kpi.kpi-target{background:linear-gradient(145deg,#171a22,#121215)}
+:root[data-theme=dark] body{background:var(--bg)}
+:root[data-theme=dark] .auth-screen{background:radial-gradient(ellipse at 18% 8%,rgba(155,229,200,.11),transparent 44%),radial-gradient(ellipse at 85% 92%,rgba(35,60,73,.55),transparent 48%),var(--bg)}
+:root[data-theme=dark] .top-nav,:root[data-theme=dark] .card,:root[data-theme=dark] .kpi,:root[data-theme=dark] .sem-card,:root[data-theme=dark] .tu-list-card,:root[data-theme=dark] .sync-bar,:root[data-theme=dark] .parroto-mission{box-shadow:0 8px 24px -12px rgba(5,12,20,.45)}
+:root[data-theme=dark] .tu-hero{background:linear-gradient(145deg,#1D3342,#19293A);border-color:var(--line);border-bottom-color:var(--line-deep);box-shadow:0 10px 26px -14px rgba(5,12,20,.5)}
+:root[data-theme=dark] .kpi.kpi-target{background:linear-gradient(145deg,#213846,#19293A)}
+:root[data-theme=dark] .sync-switch::after{background:var(--on-acc)}
+:root[data-theme=dark] .cur-chip[aria-pressed=true] .cur-chip-cnt,:root[data-theme=dark] .tu-sem-pill[aria-pressed=true] .tu-pill-cnt{background:rgba(22,42,58,.18);color:var(--on-acc)}
 ::placeholder{color:color-mix(in srgb,var(--mute) 78%,transparent);opacity:1}
 main{max-width:1180px;margin:auto;padding:12px 14px}h1{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:24px;font-weight:900;margin:0}h2{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:16.5px;font-weight:800;margin:20px 0 6px}
 header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -518,28 +521,31 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 
 /* Intro splash: Minimalist monoline BigBoss dog + Be Vietnam Pro 800 Italic + reverse thread-unravel */
 :root{--sp-bg:#fff;--sp-ink:#000;--sp-sub:#888}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#000;--sp-ink:#fff;--sp-sub:#9a9aa4}}
-:root[data-theme=dark]{--sp-bg:#000;--sp-ink:#fff;--sp-sub:#9a9aa4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2}}
+:root[data-theme=dark]{--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2}
 .acc-avatar-btn{position:relative;flex:none;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
 .acc-avatar-btn:hover{box-shadow:none;transform:none}
 .acc-avatar-btn:hover .acc-cam{transform:scale(1.08)}
 .acc-cam{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);border:2px solid var(--card);box-shadow:0 2px 6px rgba(10,18,34,.25);transition:transform .16s ease}
-.acc-cam svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acc-cam svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acc-avatar-links{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
 .acc-mini-btn{height:25px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 .acc-mini-btn:hover{border-color:var(--acc);color:var(--acc);box-shadow:none;transform:none}
 .acc-mini-btn.bad{color:var(--warn)}
 .acc-mini-btn[hidden]{display:none!important}
-.acc-theme-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-bottom:10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.acc-theme-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;margin-bottom:10px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
 .acc-theme-row>span{font-size:12.5px;font-weight:700;color:var(--ink)}
 .acc-theme-sel{flex:none;width:158px}
-.acc-theme-sel .cselect-btn{height:34px;min-height:34px;padding:0 10px;border-radius:10px;font-size:12.5px;font-weight:800;border-width:1.5px;border-bottom-width:2px;background:var(--card)}
-.theme-seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--card);border:1px solid var(--line);gap:2px}
-.theme-btn{height:27px;padding:0 9px;border:0;border-radius:7px;background:transparent;color:var(--mute);font-size:11.5px;font-weight:700;transition:background-color .16s ease,color .16s ease}
-.theme-btn[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.acc-theme-sel .cselect-btn{height:34px;min-height:34px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:800;border-width:1.5px;border-bottom-width:2px;background:var(--card)}
+.theme-seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);gap:2px}
+:root[data-theme=dark] .theme-seg{background:var(--bg);border-color:rgba(255,255,255,.12)}
+.theme-btn{height:28px;padding:0 10px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--mute);font-size:11.5px;font-weight:700;white-space:nowrap;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.theme-btn[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+:root[data-theme=dark] .theme-btn[aria-pressed=true]{background:var(--soft);color:var(--acc);border-color:rgba(255,255,255,.12)}
 .theme-btn:hover{box-shadow:none;color:var(--ink)}
 .theme-btn[aria-pressed=true]:hover{color:var(--on-acc)}
-.auth-theme-btn{position:absolute;top:14px;right:14px;width:36px;height:36px;padding:0;border-radius:11px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px}
+:root[data-theme=dark] .theme-btn[aria-pressed=true]:hover{color:var(--acc)}
+.auth-theme-btn{position:absolute;top:14px;right:14px;width:38px;height:38px;padding:0;border-radius:999px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px}
 .auth-submit:disabled{opacity:.65;cursor:wait}
 .auth-cloud-note{margin-top:10px;font-size:11.5px;text-align:center;color:var(--mute);line-height:1.45}
 .auth-forgot-row{display:flex;justify-content:flex-end;margin:-4px 0 2px}
@@ -671,7 +677,8 @@ body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transitio
 .auth-screen.is-leaving{opacity:0;transform:scale(1.03);pointer-events:none}
 .auth-screen.is-entering{animation:auth-enter .28s cubic-bezier(.22,1,.36,1) both}
 @keyframes auth-enter{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
-.auth-card{width:min(400px,100%);padding:26px 24px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 22px 54px -20px rgba(20,32,58,.18),0 2px 8px rgba(20,32,58,.05)}
+.auth-card{width:min(410px,100%);padding:26px 24px 22px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 22px 54px -20px rgba(20,32,58,.18),0 2px 8px rgba(20,32,58,.05)}
+:root[data-theme=dark] .auth-card{border-color:rgba(255,255,255,.12);box-shadow:0 26px 64px -22px rgba(4,10,18,.68)}
 .auth-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
 .auth-logo-row{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
 .auth-dog{width:38px;height:38px;overflow:visible}
@@ -679,10 +686,12 @@ body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transitio
 .auth-dog .is-eye{stroke-width:4.2}
 .auth-title{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-style:italic;font-size:27px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .auth-sub{font-size:13px;color:var(--mute)}
-.auth-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px;isolation:isolate}
-.auth-tab-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--card);box-shadow:0 2px 8px rgba(20,32,58,.08);transition:transform .28s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none}
+.auth-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px;isolation:isolate}
+:root[data-theme=dark] .auth-tabs{background:var(--bg);border-color:rgba(255,255,255,.12)}
+.auth-tab-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--card);border:1px solid transparent;box-shadow:0 2px 8px rgba(20,32,58,.08);transition:transform .28s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none}
+:root[data-theme=dark] .auth-tab-ind{background:var(--soft);border-color:rgba(255,255,255,.12);box-shadow:none}
 .auth-tabs[data-mode=register] .auth-tab-ind{transform:translateX(100%)}
-.auth-tab{position:relative;z-index:1;height:35px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;transition:color .18s ease}
+.auth-tab{position:relative;z-index:1;height:36px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;transition:color .18s ease}
 .auth-tab[aria-selected=true]{color:var(--acc)}
 .auth-tab:hover{color:var(--ink);box-shadow:none}
 .auth-form{display:flex;flex-direction:column;gap:11px}
@@ -690,20 +699,30 @@ body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transitio
 .auth-field{display:flex;flex-direction:column;gap:4px}
 .auth-field label{font-size:12px;font-weight:700;color:var(--mute)}
 .auth-inp-wrap{position:relative;display:flex;align-items:center}
-.auth-inp-wrap input{width:100%;height:42px;padding:0 12px;border-radius:11px;font-size:14px;background:var(--soft);border:1px solid var(--line)}
+.auth-inp-wrap input{width:100%;height:42px;padding:0 14px;border-radius:14px;font-size:14px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 .auth-inp-wrap input:focus{background:var(--card);border-color:var(--acc)}
 .auth-inp-wrap.has-eye input{padding-right:40px}
-.auth-eye{position:absolute;right:5px;width:32px;height:32px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;background:transparent;color:var(--mute);box-shadow:none}
+.auth-eye{position:absolute;right:5px;width:32px;height:32px;padding:0;border:0;border-radius:999px;display:grid;place-items:center;background:transparent;color:var(--mute);box-shadow:none}
 .auth-eye:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:none}
 .auth-eye svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .auth-err{min-height:18px;font-size:12.5px;font-weight:600;color:var(--warn);line-height:1.35}
 .auth-card.is-shake{animation:auth-shake .36s cubic-bezier(.36,.07,.19,.97)}
 @keyframes auth-shake{15%,45%,75%{transform:translateX(-6px)}30%,60%,90%{transform:translateX(6px)}100%{transform:none}}
-.auth-submit{width:100%;height:44px;border-radius:12px;border:0;background:var(--acc);color:var(--on-acc);font-size:14.5px;font-weight:700;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 70%,transparent);transition:filter .16s ease,transform .14s ease}
+.auth-submit{width:100%;height:44px;border-radius:999px;border:0;background:var(--acc);color:var(--on-acc);font-size:14.5px;font-weight:800;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--acc) 70%,transparent);transition:filter .16s ease,transform .14s ease}
 .auth-submit:hover{filter:brightness(1.06);box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
 .auth-or{display:flex;align-items:center;gap:10px;margin:14px 0 12px;font-size:12px;color:var(--mute)}
 .auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
-.auth-guest{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700}
+.auth-google-btn{width:100%;height:44px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700;margin-bottom:9px;box-shadow:0 2px 8px -4px rgba(10,18,34,.14);transition:background-color .16s ease,border-color .16s ease,transform .14s ease}
+:root[data-theme=dark] .auth-google-btn{background:var(--soft);border-color:rgba(255,255,255,.12);color:var(--ink)}
+.auth-google-btn:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+:root[data-theme=dark] .auth-google-btn:hover{background:color-mix(in srgb,var(--acc) 14%,var(--soft));border-color:color-mix(in srgb,var(--acc) 45%,rgba(255,255,255,.12))}
+.auth-google-btn:disabled{opacity:.72;cursor:wait;transform:none}
+.auth-google-btn[hidden]{display:none!important}
+.auth-google-ic{width:18px;height:18px;flex:none}
+.auth-google-spin{width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);border-top-color:var(--acc);animation:auth-spin .7s linear infinite;flex:none}
+.auth-google-spin[hidden]{display:none!important}
+@keyframes auth-spin{to{transform:rotate(360deg)}}
+.auth-guest{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700}
 .auth-guest span{font-size:11.5px;font-weight:500;color:var(--mute)}
 .auth-guest:hover{background:var(--card);border-color:var(--acc)}
 
@@ -852,12 +871,13 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 
 /* Mobile Parroto Bottom Nav Bar (4 items: Hiện tại | Khung CT | Học phí | Cá nhân) */
 @media(max-width:639px){
-  main{padding-top:10px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  main{padding-top:10px;padding-bottom:calc(102px + env(safe-area-inset-bottom))}
   .top-nav{padding:0;margin:0;border:0;background:transparent;box-shadow:none;height:0;overflow:visible}
-  .nav-tabs{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:6px 8px max(8px,env(safe-area-inset-bottom));background:var(--card);border:0;border-top:1.5px solid var(--line);box-shadow:0 -8px 24px rgba(15,23,42,.08)}
-  :root[data-theme=dark] .nav-tabs{background:#0b0b0d;border-top-color:var(--line);box-shadow:none}
-  .nav-indicator{top:6px;bottom:max(8px,env(safe-area-inset-bottom));left:8px;width:calc((100% - 16px)/4);border-radius:15px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:2px solid var(--acc);box-shadow:none}
-  .nav-tab{flex-direction:column;height:52px;padding:4px 2px;gap:3px;font-size:11px;line-height:1.1}
+  .nav-tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;padding:5px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);box-shadow:0 12px 30px -10px rgba(15,23,42,.22)}
+  :root[data-theme=dark] .nav-tabs{background:rgba(25,41,58,.92);border-color:rgba(255,255,255,.12);box-shadow:0 14px 32px -10px rgba(4,10,18,.68)}
+  .nav-indicator{top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:none}
+  :root[data-theme=dark] .nav-indicator{background:var(--soft);border-color:rgba(255,255,255,.12)}
+  .nav-tab{flex-direction:column;height:50px;padding:4px 2px;gap:3px;font-size:11px;line-height:1.1;border-radius:999px}
   .nav-tab svg{width:19px;height:19px}
   .nav-account .account-avatar{width:22px;height:22px}
   .nav-account .brand-icon,.nav-account .avatar-initial{width:22px;height:22px;font-size:9.5px}
@@ -868,19 +888,22 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .parroto-cta-bar #ai-import-btn,.parroto-cta-bar #add{flex:1 1 150px}
 }
 @media(max-width:479px){
-  .kpi{padding:11px 11px;border-radius:17px}
+  .kpi{padding:11px 11px;border-radius:20px}
   .kpi-ic{width:24px;height:24px;border-radius:8px}
   .kpi-ic svg{width:13px;height:13px}
   .kpi-label{font-size:10.5px}
-  .parroto-mission{padding:10px 12px;border-radius:16px}
+  .parroto-mission{padding:10px 12px;border-radius:20px}
   .parroto-mint-pill{font-size:11.5px;padding:2px 9px}
-  .dropdown-trigger{border-radius:14px}
+  .dropdown-trigger{border-radius:16px}
 }
 /* Desktop Horizontal Top Nav & Web UI Polish */
 @media(min-width:640px){
-  main{max-width:1180px;margin:0 auto;padding:14px 18px 40px}
-  .top-nav{position:sticky;top:10px;z-index:1500;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
-  :root[data-theme=dark] .top-nav{background:rgba(14,14,17,.88)}
+  main{max-width:1180px;margin:auto;padding:14px 18px 40px}
+  .top-nav{position:sticky;top:10px;z-index:1500;border-radius:999px;padding:6px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
+  .nav-tabs{border-radius:999px}
+  .nav-indicator,.nav-tab{border-radius:999px}
+  :root[data-theme=dark] .nav-indicator{background:var(--soft);border-color:rgba(255,255,255,.12)}
   .nav-tab:hover{background:color-mix(in srgb,var(--acc) 7%,transparent);color:var(--ink)}
   .nav-tab:hover svg{transform:scale(1.08)}
   .nav-account{border:1px solid transparent;transition:background-color .18s ease,border-color .18s ease,transform .14s ease}
@@ -956,6 +979,12 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="auth-link" id="auth-reset-back" style="align-self:center;margin-top:4px">← Quay lại đăng nhập</button>
 </form>
 <div class="auth-or" id="auth-or-row">hoặc</div>
+<button type="button" class="auth-google-btn" id="auth-google-btn" aria-live="polite">
+<svg class="auth-google-ic" id="auth-google-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+<span class="auth-google-spin" id="auth-google-spin" aria-hidden="true" hidden></span>
+<span id="auth-google-text">Tiếp tục với Google</span>
+</button>
+<div class="auth-err" id="auth-google-err" role="alert" style="text-align:center;min-height:0;margin-bottom:6px"></div>
 <button type="button" class="auth-guest" id="auth-guest-btn">Tiếp tục với tư cách Khách<span>Không có dữ liệu sẵn · Dùng tạm trong phiên</span></button>
 <div class="auth-cloud-note" id="auth-cloud-note"></div>
 </div>
@@ -967,7 +996,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span class="nav-full">Khung chương trình</span><span class="nav-short">Khung CT</span></button>
 <button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
 <button type="button" class="nav-tab nav-account" id="account-btn" aria-haspopup="dialog" aria-expanded="false" title="Mở trang tài khoản BigBoss">
-<span class="account-avatar"><img class="brand-icon" id="nav-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="nav-avatar-init" hidden>BB</span><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
+<span class="account-avatar"><img class="brand-icon" id="nav-avatar-img" src="icons/dog-icon-180.png" alt="" referrerpolicy="no-referrer"><span class="avatar-initial" id="nav-avatar-init" hidden>BB</span><span class="account-dot" id="account-dot" data-state="busy" aria-hidden="true"></span></span>
 <span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
 </nav>
@@ -1082,14 +1111,14 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </main>
 <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-dialog-title">
 <div class="acc-head">
-<button type="button" class="acc-avatar-btn" id="acc-avatar-btn" title="Chọn ảnh đại diện từ thư viện" aria-label="Chọn ảnh đại diện từ thư viện"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt=""><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><span class="acc-cam" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7.5A2 2 0 0 1 5 5.5h1.6l1.1-1.5h4.6l1.1 1.5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="11" r="2.7"/></svg></span></button>
+<button type="button" class="acc-avatar-btn" id="acc-avatar-btn" title="Chọn ảnh đại diện từ thư viện" aria-label="Chọn ảnh đại diện từ thư viện"><img id="acc-avatar-img" src="icons/dog-icon-180.png" alt="" referrerpolicy="no-referrer"><span class="avatar-initial" id="acc-avatar-init" hidden>BB</span><span class="acc-cam" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7.5A2 2 0 0 1 5 5.5h1.6l1.1-1.5h4.6l1.1 1.5H15a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="10" cy="11" r="2.7"/></svg></span></button>
 <div class="acc-head-info"><h2 id="account-dialog-title">BigBoss</h2><div class="mute" id="acc-meta-line" style="font-size:12px">Hồ sơ học tập</div><div class="acc-head-meta"><span class="acc-role" id="acc-role-badge">Tài khoản chính</span><button type="button" class="acc-mini-btn bad" id="acc-avatar-reset" hidden>Ảnh mặc định</button></div></div>
 <button type="button" class="acc-x" id="account-close" aria-label="Đóng">✕</button>
 <input type="file" id="avatar-file-input" accept="image/*" hidden>
 </div>
 <div class="acc-sec-label">Giao diện</div>
 <div class="acc-group">
-<div class="acc-theme-row"><span>Chế độ màu</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Tự động</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
+<div class="acc-theme-row"><span>Chế độ màu</span><div class="theme-seg" role="group" aria-label="Chế độ giao diện"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="true">Hệ thống</button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Sáng</button><button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Tối</button></div></div>
 <div class="acc-theme-row"><span id="acc-xmas-label">Chủ đề</span><div class="acc-theme-sel"><select class="dropdown-native" data-cselect="dialog" id="acc-xmas-select" aria-labelledby="acc-xmas-label"><option value="0">Mặc định</option><option value="1">🎄 Giáng sinh</option></select></div></div>
 </div>
 <div class="acc-sec-label">Tài khoản &amp; Ứng dụng</div>
@@ -2995,7 +3024,7 @@ const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return(t==='light'||t==='dark')?t:'auto'}catch(e){return'auto'}}
 function getSavedXmas(){try{const x=localStorage.getItem(XMAS_KEY);return x===null?'1':(x==='1'?'1':'0')}catch(e){return'1'}}
 function isDarkActive(){return document.documentElement.dataset.theme==='dark'}
-function syncThemeMeta(){const meta=$('meta-theme-color');if(meta)meta.content=isDarkActive()?'#000000':(document.documentElement.dataset.xmas==='1'?'#FFF8EB':'#F8FAFC')}
+function syncThemeMeta(){const meta=$('meta-theme-color');if(meta)meta.content=isDarkActive()?'#0E1D2B':(document.documentElement.dataset.xmas==='1'?'#FFF8EB':'#F8FAFC')}
 if(accountDialog&&typeof enhanceCustomSelects==='function')enhanceCustomSelects(accountDialog);
 function applyXmas(val,save=true){
  const x=val==='0'?'0':'1';
@@ -3216,10 +3245,13 @@ function applyUserBranding(){
  const name=currentSession?.displayName||'BigBoss';
  const isOwner=currentSession?.role==='owner';
  const isGuest=currentSession?.role==='guest';
+ const isGoogle=currentSession?.provider==='google';
  const init=getUserInitials(name);
+ const sessionAvatar=(typeof currentSession?.avatarUrl==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(currentSession.avatarUrl))?currentSession.avatarUrl:'';
  const hasCustom=!!userAvatar;
- const showImg=hasCustom||isOwner;
- const imgSrc=hasCustom?userAvatar:'icons/dog-icon-180.png';
+ const effectiveAvatar=hasCustom?userAvatar:sessionAvatar;
+ const showImg=!!effectiveAvatar||isOwner;
+ const imgSrc=effectiveAvatar||'icons/dog-icon-180.png';
  document.title=`${name} – Tính GPA mục tiêu`;
  const bn=document.querySelector('.brand-name');if(bn)bn.textContent=name;
  const at=$('account-dialog-title');if(at)at.textContent=name;
@@ -3230,16 +3262,16 @@ function applyUserBranding(){
  const ll=$('acc-logout-label');if(ll)ll.textContent=isGuest?'Đăng nhập / Tạo tài khoản':'Đăng xuất';
  const navImg=$('nav-avatar-img'),navInit=$('nav-avatar-init'),navDot=$('account-dot');
  const accImg=$('acc-avatar-img'),accInit=$('acc-avatar-init'),accReset=$('acc-avatar-reset');
- if(navImg){navImg.src=imgSrc;navImg.hidden=!showImg}
+ if(navImg){navImg.onerror=()=>{navImg.hidden=true;if(navInit){navInit.hidden=false;navInit.textContent=init}};navImg.src=imgSrc;navImg.hidden=!showImg}
  if(navInit){navInit.hidden=showImg;navInit.textContent=init}
  if(navDot)navDot.hidden=!isOwner;
- if(accImg){accImg.src=imgSrc;accImg.hidden=!showImg}
+ if(accImg){accImg.onerror=()=>{accImg.hidden=true;if(accInit){accInit.hidden=false;accInit.textContent=init}};accImg.src=imgSrc;accImg.hidden=!showImg}
  if(accInit){accInit.hidden=showImg;accInit.textContent=init}
  if(accReset)accReset.hidden=!hasCustom;
  const syncBar=document.querySelector('.sync-bar');
  if(syncBar)syncBar.hidden=!isOwner;
  const secBtn=$('acc-security-btn');
- if(secBtn)secBtn.hidden=isGuest||isOwner;
+ if(secBtn)secBtn.hidden=isGuest||isOwner||isGoogle;
 }
 function openAvatarPicker(){
  const inp=$('avatar-file-input');
@@ -3434,11 +3466,27 @@ async function cloudUpdatePassword(newPassword,token){
  if(!res.ok)throw new Error(mapCloudAuthErr(data.msg||data.error_description||data.message||`HTTP ${res.status}`));
  return data;
 }
+function setGoogleAuthBusy(busy,label){
+ const btn=$('auth-google-btn'),ic=$('auth-google-ic'),spin=$('auth-google-spin'),txt=$('auth-google-text');
+ if(btn)btn.disabled=!!busy;
+ if(ic)ic.hidden=!!busy;
+ if(spin)spin.hidden=!busy;
+ if(txt)txt.textContent=label||(busy?'Đang kết nối Google…':'Tiếp tục với Google');
+}
+function showGoogleAuthErr(msg){
+ const el=$('auth-google-err');if(el)el.textContent=msg||'';
+ if(msg){
+  const card=$('auth-card');
+  if(card){card.classList.remove('is-shake');void card.offsetWidth;card.classList.add('is-shake')}
+ }
+}
 function setAuthMode(mode){
  const isLogin=mode==='login',isReg=mode==='register',isForgot=mode==='forgot',isReset=mode==='reset';
  const showTabs=isLogin||isReg;
  if($('auth-tabs'))$('auth-tabs').hidden=!showTabs;
  if($('auth-or-row'))$('auth-or-row').hidden=!showTabs;
+ if($('auth-google-btn'))$('auth-google-btn').hidden=!showTabs;
+ if($('auth-google-err'))$('auth-google-err').hidden=!showTabs;
  if($('auth-guest-btn'))$('auth-guest-btn').hidden=!showTabs;
  $('auth-tabs')?.setAttribute('data-mode',isReg?'register':'login');
  $('auth-tab-login')?.setAttribute('aria-selected',String(isLogin));
@@ -3449,8 +3497,98 @@ function setAuthMode(mode){
  if($('auth-reset-form'))$('auth-reset-form').hidden=!isReset;
  showAuthErr('auth-login-err','');showAuthErr('auth-reg-err','');
  showAuthErr('auth-forgot-err','');showAuthErr('auth-reset-err','');
+ showGoogleAuthErr('');
+ setGoogleAuthBusy(false);
  if($('auth-forgot-ok'))$('auth-forgot-ok').textContent='';
 }
+function getOAuthRedirectUrl(){
+ return location.origin+location.pathname;
+}
+function parseOAuthCallback(){
+ const h=String(location.hash||'').replace(/^#/,'');
+ const q=String(location.search||'').replace(/^\?/,'');
+ const hp=new URLSearchParams(h);
+ const qp=new URLSearchParams(q);
+ if(hp.get('type')==='recovery')return null;
+ const errCode=hp.get('error')||qp.get('error')||hp.get('error_code')||qp.get('error_code');
+ const errDesc=hp.get('error_description')||qp.get('error_description')||'';
+ if(errCode){
+  const lower=(errCode+' '+errDesc).toLowerCase();
+  if(lower.includes('access_denied')||lower.includes('cancel')){
+   return{error:'Bạn đã hủy đăng nhập Google. Bạn có thể thử lại bất cứ lúc nào.'};
+  }
+  return{error:errDesc?decodeURIComponent(errDesc.replace(/\+/g,' ')):'Đăng nhập Google thất bại. Vui lòng thử lại.'};
+ }
+ const accessToken=hp.get('access_token')||'';
+ if(accessToken&&!hp.get('type')){
+  return{
+   accessToken,
+   refreshToken:hp.get('refresh_token')||'',
+   expiresIn:Math.max(60,Number(hp.get('expires_in')||3600))
+  };
+ }
+ if(qp.get('code')){
+  return{error:'Dự án Supabase đang bật chế độ PKCE cho OAuth. Hãy bật Implicit flow hoặc liên hệ quản trị để hoàn tất đăng nhập Google.'};
+ }
+ return null;
+}
+async function finishGoogleOAuth(oauth){
+ const cfg=getCloudCfg();
+ if(!cfg)throw new Error('Chưa cấu hình Supabase.');
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const res=await fetch(`${cfg.url}/auth/v1/user`,{
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+oauth.accessToken},
+   signal:controller.signal
+  });
+  let user={};try{user=await res.json()}catch(e){}
+  if(!res.ok||!user?.id)throw new Error(mapCloudAuthErr(user.msg||user.error_description||user.message||`HTTP ${res.status}`));
+  const meta=user.user_metadata||{};
+  const email=String(user.email||'').trim().toLowerCase();
+  const isOwner=!!(email&&OWNER_LOGIN_EMAIL&&email===OWNER_LOGIN_EMAIL.toLowerCase());
+  const rawUser=String(meta.user_name||meta.preferred_username||email.split('@')[0]||('g_'+String(user.id).slice(0,8))).toLowerCase().replace(/[^a-z0-9._-]/g,'');
+  const username=isOwner?OWNER_USER:(rawUser||('g_'+String(user.id).slice(0,8)));
+  const displayName=String(meta.full_name||meta.name||email.split('@')[0]||'Người dùng Google').trim().slice(0,32);
+  const avatarUrl=(typeof (meta.avatar_url||meta.picture)==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(meta.avatar_url||meta.picture))?(meta.avatar_url||meta.picture):'';
+  return{
+   role:isOwner?'owner':'user',
+   provider:'google',
+   username,
+   displayName,
+   email,
+   avatarUrl,
+   cloud:{
+    userId:user.id,
+    accessToken:oauth.accessToken,
+    refreshToken:oauth.refreshToken||'',
+    expiresAt:Date.now()+oauth.expiresIn*1000
+   }
+  };
+ }finally{clearTimeout(timer)}
+}
+$('auth-google-btn')?.addEventListener('click',()=>{
+ showGoogleAuthErr('');
+ const cfg=getCloudCfg();
+ if(!cfg){showGoogleAuthErr('Chưa cấu hình máy chủ Supabase để đăng nhập Google.');return}
+ if(navigator.onLine===false){showGoogleAuthErr('Không có kết nối mạng. Vui lòng kiểm tra Internet rồi thử lại.');return}
+ setGoogleAuthBusy(true,'Đang chuyển sang Google…');
+ try{
+  sessionStorage.setItem('gpa-oauth-pending','google');
+  const redirectTo=encodeURIComponent(getOAuthRedirectUrl());
+  location.assign(`${cfg.url}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}&prompt=select_account`);
+ }catch(err){
+  try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
+  setGoogleAuthBusy(false);
+  showGoogleAuthErr('Không thể mở đăng nhập Google. Vui lòng thử lại.');
+ }
+});
+window.addEventListener('pageshow',ev=>{
+ if(ev.persisted){
+  setGoogleAuthBusy(false);
+  try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
+ }
+});
 document.querySelectorAll('[data-auth-mode]').forEach(b=>b.addEventListener('click',()=>setAuthMode(b.dataset.authMode)));
 $('auth-forgot-open')?.addEventListener('click',()=>{setAuthMode('forgot');$('forgot-id')?.focus()});
 $('auth-forgot-back')?.addEventListener('click',()=>setAuthMode('login'));
@@ -4296,11 +4434,38 @@ window.addEventListener('hashchange',()=>{
  const info=parseRecoveryHash();
  if(info)handleRecoveryState(info);
 });
-const _recInfo=parseRecoveryHash();
-if(handleRecoveryState(_recInfo)){
+const _oauthInfo=parseOAuthCallback();
+const _recInfo=_oauthInfo?null:parseRecoveryHash();
+if(_oauthInfo){
+ try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ if(_oauthInfo.error){
+  showAuthScreen(false);
+  setAuthMode('login');
+  showGoogleAuthErr(_oauthInfo.error);
+  toastReady=true;
+  runIntroSplash(Promise.resolve());
+ }else{
+  showAuthScreen(false);
+  setAuthMode('login');
+  setGoogleAuthBusy(true,'Đang đồng bộ tài khoản Google…');
+  toastReady=true;
+  const _oauthPromise=finishGoogleOAuth(_oauthInfo).then(session=>{
+   setGoogleAuthBusy(false);
+   enterWorkspace(session,true,{pullCloud:true});
+   showSaveToast(`Chào mừng ${session.displayName}!`);
+  }).catch(err=>{
+   setGoogleAuthBusy(false);
+   const msg=err?.name==='AbortError'?'Kết nối Google quá thời gian. Vui lòng thử lại.':(err?.message||'Không thể hoàn tất đăng nhập Google. Vui lòng thử lại.');
+   showGoogleAuthErr(msg);
+  });
+  runIntroSplash(_oauthPromise);
+ }
+}else if(handleRecoveryState(_recInfo)){
  toastReady=true;
  runIntroSplash(Promise.resolve());
 }else if(currentSession){
+ try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
  applyUserBranding();
  draw();
  if(savedScrollY[activeTab]>0)requestAnimationFrame(()=>window.scrollTo({top:savedScrollY[activeTab],behavior:'instant'}));
@@ -4310,6 +4475,7 @@ if(handleRecoveryState(_recInfo)){
   :(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
  runIntroSplash(initialSyncPromise);
 }else{
+ try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
  showAuthScreen(false);
  toastReady=true;
  runIntroSplash(Promise.resolve());
