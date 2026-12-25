@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script src="config.js"></script>
+<script src="config-utils.js"></script>
 <script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');var xOn=xm===null?'1':(xm==='1'?'1':'0');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=xOn;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#0E1D2B':(xOn==='1'?'#FFF8EB':'#F8FAFC')}catch(e){}})()</script>
 <style>
 :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--peach-bg:#FFF4ED;--peach-line:#FED7AA;--sky-bg:#E0F2FE;--sky-line:#BAE6FD;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
@@ -1452,6 +1453,18 @@ const collapsedSems=new Set();
 let curriculumDirty=true;
 const savedScrollY={calc:0,curriculum:0,tuition:0};
 let tuitionDirty=true;
+const REMOTE_CONFIG_CACHE_KEY='gpa-remote-config-v1';
+function loadCachedRemoteConfig(){
+ try{
+  const raw=localStorage.getItem(REMOTE_CONFIG_CACHE_KEY);
+  if(!raw||!globalThis.TUITION_CONFIG_UTILS)return false;
+  const parsed=JSON.parse(raw);
+  const res=globalThis.TUITION_CONFIG_UTILS.applyRemoteConfigSafely(globalThis.TUITION_CONFIG,parsed);
+  if(res.applied){globalThis.TUITION_CONFIG=res.config;return true}
+ }catch(e){}
+ return false;
+}
+loadCachedRemoteConfig();
 function applyTuitionPriceMigrations(rawPrice,savedVer,cfg=TUITION_CONFIG){
  let price=Math.round(+rawPrice);
  const ver=Number.isFinite(+savedVer)?+savedVer:0;
@@ -1461,7 +1474,7 @@ function applyTuitionPriceMigrations(rawPrice,savedVer,cfg=TUITION_CONFIG){
  }
  return price;
 }
-const tuitionState={rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''};
+const tuitionState={rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,priceVer:TUITION_CONFIG.priceVer,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''};
 let lastValidTarget=NaN,userAvatar='';
 function resetUiDefaults(){
  $('ky').value='2';$('mode').value='ky';$('plan').value='1';$('floor').value='5';
@@ -1471,7 +1484,7 @@ function resetUiDefaults(){
  if($('cur-search'))$('cur-search').value='';
  collapsedSems.clear();curriculumDirty=true;tuitionDirty=true;
  savedScrollY.calc=0;savedScrollY.curriculum=0;savedScrollY.tuition=0;
- Object.assign(tuitionState,{rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''});
+ Object.assign(tuitionState,{rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,priceVer:TUITION_CONFIG.priceVer,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''});
 }
 function buildUiStatePayload(){
  const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):'';
@@ -1490,7 +1503,7 @@ function buildUiStatePayload(){
   curSearch:searchVal,
   collapsedSems:Array.from(collapsedSems),
   scrollY:savedScrollY,
-  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:TUITION_CONFIG.priceVer,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides},
+  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:Math.max(Number(tuitionState.priceVer)||0,TUITION_CONFIG.priceVer),hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides},
   autoBackup:lastAutoBackup||null
  };
 }
@@ -1581,7 +1594,9 @@ function applyUiStateObject(ui){
  }
  if(ui.tuition&&typeof ui.tuition==='object'){
   if(TUITION_CONFIG.rules[ui.tuition.rule])tuitionState.rule=ui.tuition.rule;
-  if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=applyTuitionPriceMigrations(ui.tuition.price,ui.tuition.priceVer,TUITION_CONFIG);
+  const savedPriceVer=Number.isFinite(+ui.tuition.priceVer)?+ui.tuition.priceVer:0;
+  tuitionState.priceVer=Math.max(savedPriceVer,TUITION_CONFIG.priceVer);
+  if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=applyTuitionPriceMigrations(ui.tuition.price,savedPriceVer,TUITION_CONFIG);
   if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
   if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
   if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
@@ -4500,6 +4515,37 @@ if(_oauthInfo){
 setInterval(()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})},60000);
 window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
+async function fetchRemoteTuitionConfig(){
+ const cfg=getCloudCfg();
+ if(!cfg||!globalThis.TUITION_CONFIG_UTILS||navigator.onLine===false)return false;
+ const ctrl=typeof AbortController==='function'?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),3000):0;
+ try{
+  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=eq.tuition&select=value_json,version,updated_at`,{
+   headers:{apikey:cfg.anonKey},
+   signal:ctrl?ctrl.signal:undefined
+  });
+  if(!res.ok)return false;
+  const rows=await res.json();
+  if(!Array.isArray(rows)||!rows.length)return false;
+  const applied=globalThis.TUITION_CONFIG_UTILS.applyRemoteConfigSafely(globalThis.TUITION_CONFIG,rows[0].value_json);
+  if(!applied.applied)return false;
+  globalThis.TUITION_CONFIG=applied.config;
+  try{localStorage.setItem(REMOTE_CONFIG_CACHE_KEY,JSON.stringify(applied.config))}catch(e){}
+  const prevPriceVer=Number(tuitionState.priceVer)||0;
+  if(applied.config.priceVer>prevPriceVer){
+   tuitionState.price=applyTuitionPriceMigrations(tuitionState.price,prevPriceVer,applied.config);
+   tuitionState.priceVer=applied.config.priceVer;
+   saveUiState(true);
+  }
+  renderTuitionPresets();
+  syncTuitionPriceInputs();
+  if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
+  return true;
+ }catch(e){return false}
+ finally{if(timer)clearTimeout(timer)}
+}
+fetchRemoteTuitionConfig();
 </script>
 </body>
 </html>

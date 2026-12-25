@@ -1,7 +1,8 @@
-const CACHE_NAME = 'gpa-simulator-v51';
+const CACHE_NAME = 'gpa-simulator-v52';
 const APP_SHELL = [
   './',
   './config.js',
+  './config-utils.js',
   './tokens.css',
   './manifest.webmanifest',
   './icons/dog-icon-180.png',

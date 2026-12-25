@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản trị cấu hình học phí · MyGPA HaUI</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-rounded-192.png">
+<link rel="stylesheet" href="tokens.css">
+<script src="config.js"></script>
+<script src="config-utils.js"></script>
+<style>
+  :root {
+    --bg: #F8FAFC; --card: #FFFFFF; --ink: #1E293B; --mute: #64748B;
+    --line: #E2E8F0; --soft: #F1F5F9; --acc: #0EA5E9; --acc-deep: #0284C7;
+    --ok: #10B981; --ok-bg: #ECFDF5; --warn: #EF4444; --warn-bg: #FEF2F2;
+    --amber: #D97706; --amber-bg: #FFFBEB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1D2B; --card: #19293A; --ink: #F2F6F9; --mute: #9EB0C2;
+      --line: rgba(255,255,255,.14); --soft: #233C49; --acc: #9BE5C8; --acc-deep: #68C7A4;
+      --ok: #6EE7B7; --ok-bg: rgba(16,185,129,.16); --warn: #FB7185; --warn-bg: rgba(244,63,94,.16);
+      --amber: #FCD34D; --amber-bg: rgba(251,191,36,.15);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 60px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .top h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  .top a { color: var(--acc-deep); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--soft); color: var(--ink); font: inherit;
+  }
+  textarea { min-height: 62px; resize: vertical; }
+  button {
+    cursor: pointer; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--soft); color: var(--ink); font: inherit; font-weight: 700; font-size: 13.5px;
+  }
+  button.primary { background: var(--acc); color: #0B1A26; border-color: transparent; }
+  button.danger { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); background: var(--warn-bg); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--soft); color: var(--mute); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); }
+  .msg { padding: 10px 12px; border-radius: 12px; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); }
+  .msg.err { background: var(--warn-bg); color: var(--warn); }
+  .msg.info { background: var(--amber-bg); color: var(--amber); }
+  .preset-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .rule-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 10px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
+  .cat-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .cat-table th, .cat-table td { border-top: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: middle; }
+  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .diff-item { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--soft); font-size: 13px; }
+  .diff-item b { display: block; margin-bottom: 2px; }
+  .diff-before { color: var(--warn); text-decoration: line-through; margin-right: 8px; }
+  .diff-after { color: var(--ok); font-weight: 700; }
+  .hist-item { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+  .hist-item:first-child { border-top: 0; }
+  .mute { color: var(--mute); font-size: 12.5px; }
+  .hidden { display: none !important; }
+  code { background: var(--soft); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Quản trị cấu hình học phí</h1>
+      <div class="mute">MyGPA HaUI · Supabase trực tiếp (RLS bảo vệ quyền ghi)</div>
+    </div>
+    <a href="./index.html">← Quay lại ứng dụng chính</a>
+  </div>
+
+  <!-- Trạng thái đăng nhập -->
+  <section class="card" id="auth-card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div id="auth-status-text" style="font-weight:700">Đang kiểm tra đăng nhập…</div>
+        <div class="mute" id="auth-user-meta"></div>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="btn-google-login">Đăng nhập với Google</button>
+        <button type="button" id="btn-logout" class="hidden">Đăng xuất</button>
+      </div>
+    </div>
+    <div id="auth-msg" class="msg err hidden" role="alert"></div>
+  </section>
+
+  <!-- Trạng thái cấu hình hiện tại -->
+  <section class="card" id="status-card">
+    <div class="row" style="justify-content:space-between">
+      <div class="row">
+        <span class="badge" id="cfg-source-badge">Nguồn: đang tải…</span>
+        <span class="badge" id="cfg-version-badge">DB version: --</span>
+        <span class="badge" id="cfg-pricever-badge">priceVer: --</span>
+      </div>
+      <div class="row">
+        <button type="button" id="btn-reload">Tải lại từ Supabase</button>
+        <button type="button" id="btn-seed" class="primary hidden">Khởi tạo từ config.js</button>
+      </div>
+    </div>
+    <div class="mute" id="cfg-updated-meta" style="margin-top:8px"></div>
+    <div id="global-msg" class="msg hidden" role="status"></div>
+  </section>
+
+  <!-- Form chỉnh sửa -->
+  <section class="card hidden" id="editor-card">
+    <h2>1. Đơn giá &amp; tùy chọn chung</h2>
+    <div class="grid-2">
+      <div>
+        <label for="f-default-price">Đơn giá mặc định (đ/TCHP, &gt; 0)</label>
+        <input id="f-default-price" type="number" min="1" step="1000">
+      </div>
+      <div>
+        <label for="f-default-hlhp">Hệ số lớp mặc định (0 &lt; H ≤ 5)</label>
+        <input id="f-default-hlhp" type="number" min="0.1" max="5" step="0.1">
+      </div>
+      <div>
+        <label for="f-default-rule">Khóa mặc định</label>
+        <select id="f-default-rule">
+          <option value="k20">k20</option>
+          <option value="k19">k19</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-step-percent">Bước nút tăng nhanh (%)</label>
+        <input id="f-step-percent" type="number" min="1" max="100" step="1">
+      </div>
+    </div>
+
+    <h2 style="margin-top:18px">2. Nút chọn nhanh đơn giá (presets)</h2>
+    <div id="presets-container"></div>
+    <button type="button" id="btn-add-preset">+ Thêm nút giá</button>
+
+    <h2 style="margin-top:18px">3. Hệ số TCHP theo khóa</h2>
+    <div id="rules-container"></div>
+
+    <div style="margin-top:16px">
+      <label for="f-note">Ghi chú xuất bản</label>
+      <input id="f-note" type="text" maxlength="200" placeholder="Ví dụ: Cập nhật đơn giá năm học 2026-2027">
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" id="btn-preview">Kiểm tra &amp; xem trước thay đổi</button>
+      <button type="button" class="primary" id="btn-publish" disabled>Xuất bản cấu hình</button>
+      <button type="button" id="btn-reset-draft">Hủy sửa nháp</button>
+    </div>
+    <div id="validation-msg" class="msg hidden" role="alert"></div>
+  </section>
+
+  <!-- Xem trước thay đổi -->
+  <section class="card hidden" id="preview-card">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h2 style="margin:0" id="preview-title">Xem trước thay đổi</h2>
+      <div class="row">
+        <button type="button" class="primary hidden" id="btn-confirm-restore">Xác nhận khôi phục</button>
+        <button type="button" id="btn-cancel-preview">Đóng xem trước</button>
+      </div>
+    </div>
+    <ul class="diff-list" id="diff-list"></ul>
+  </section>
+
+  <!-- Lịch sử & khôi phục -->
+  <section class="card hidden" id="history-card">
+    <h2>Lịch sử xuất bản (chỉ quản trị viên xem được)</h2>
+    <div class="mute" style="margin-bottom:8px">Khi khôi phục bản cũ, hệ thống tạo version mới, KHÔNG xóa lịch sử và KHÔNG lùi <code>priceVer</code>.</div>
+    <div id="history-list"><div class="mute">Chưa có dữ liệu lịch sử.</div></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const SUPABASE_CONFIG = {
+    url: 'https://tleflryeesxditsxsrvv.supabase.co',
+    anonKey: 'sb_publishable_JuSuzOntpu0wES9K7-omxg_QKygOXZL',
+  };
+  const AUTH_SESSION_KEY = 'gpa-auth-session';
+  const REMOTE_CONFIG_CACHE_KEY = 'gpa-remote-config-v1';
+  const CONFIG_KEY = 'tuition';
+  const CAT_NAMES = {
+    general: 'Đại cương',
+    foundation: 'Cơ sở ngành',
+    major: 'Chuyên ngành',
+    lab: 'Phòng máy',
+    lang: 'Ngoại ngữ',
+    intern: 'Thực tập',
+    project: 'Đồ án / KLTN',
+    pe: 'GDTC / QP-AN',
+  };
+
+  const utils = globalThis.TUITION_CONFIG_UTILS;
+  const $ = id => document.getElementById(id);
+
+  let session = null;
+  let currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
+  let currentDbVersion = 0;
+  let pendingRestore = null;
+  let pendingPublishedCfg = null;
+
+  function showMsg(elId, text, type = 'info') {
+    const el = $(elId);
+    if (!el) return;
+    if (!text) {
+      el.classList.add('hidden');
+      el.textContent = '';
+      return;
+    }
+    el.className = `msg ${type}`;
+    el.textContent = text;
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(AUTH_SESSION_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      return s && typeof s === 'object' ? s : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSession(s) {
+    session = s;
+    try {
+      if (s) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
+      else localStorage.removeItem(AUTH_SESSION_KEY);
+    } catch {}
+  }
+
+  function getOAuthRedirectUrl() {
+    return location.origin + location.pathname;
+  }
+
+  function parseOAuthCallback() {
+    const h = String(location.hash || '').replace(/^#/, '');
+    const hp = new URLSearchParams(h);
+    const err = hp.get('error_description') || hp.get('error');
+    if (err) return { error: decodeURIComponent(err.replace(/\+/g, ' ')) };
+    const accessToken = hp.get('access_token');
+    if (accessToken && !hp.get('type')) {
+      return {
+        accessToken,
+        refreshToken: hp.get('refresh_token') || '',
+        expiresIn: Math.max(60, Number(hp.get('expires_in') || 3600)),
+      };
+    }
+    return null;
+  }
+
+  async function finishOAuth(oauth) {
+    const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/user`, {
+      headers: {
+        apikey: SUPABASE_CONFIG.anonKey,
+        Authorization: 'Bearer ' + oauth.accessToken,
+      },
+    });
+    const user = await res.json().catch(() => ({}));
+    if (!res.ok || !user?.id) {
+      throw new Error(user.msg || user.message || `HTTP ${res.status}`);
+    }
+    const email = String(user.email || '').trim().toLowerCase();
+    const meta = user.user_metadata || {};
+    const displayName = String(meta.full_name || meta.name || email.split('@')[0] || 'User').trim();
+    const newSession = {
+      role: 'user',
+      provider: 'google',
+      username: email.split('@')[0] || user.id.slice(0, 8),
+      displayName,
+      email,
+      cloud: {
+        userId: user.id,
+        accessToken: oauth.accessToken,
+        refreshToken: oauth.refreshToken,
+        expiresAt: Date.now() + oauth.expiresIn * 1000,
+      },
+    };
+    saveSession(newSession);
+    history.replaceState(null, '', location.pathname);
+  }
+
+  async function ensureToken() {
+    const c = session?.cloud;
+    if (!c?.accessToken) return null;
+    if (c.expiresAt && Date.now() < c.expiresAt - 60000) return c.accessToken;
+    if (!c.refreshToken) return c.accessToken;
+    try {
+      const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: c.refreshToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.access_token) {
+        session.cloud = {
+          userId: data.user?.id || c.userId,
+          accessToken: data.access_token,
+          refreshToken: data.refresh_token || c.refreshToken,
+          expiresAt: Date.now() + Math.max(60, Number(data.expires_in || 3600)) * 1000,
+        };
+        saveSession(session);
+        return session.cloud.accessToken;
+      }
+    } catch {}
+    return c.accessToken;
+  }
+
+  function updateAuthUI() {
+    const hasCloud = Boolean(session?.cloud?.userId && session?.cloud?.accessToken);
+    if (hasCloud) {
+      $('auth-status-text').textContent = `Đã đăng nhập: ${session.displayName || session.email || 'Tài khoản'}`;
+      $('auth-user-meta').textContent = `Email: ${session.email || '--'} · User ID: ${session.cloud.userId}`;
+      $('btn-google-login').classList.add('hidden');
+      $('btn-logout').classList.remove('hidden');
+      $('editor-card').classList.remove('hidden');
+      $('history-card').classList.remove('hidden');
+    } else {
+      $('auth-status-text').textContent = 'Chưa đăng nhập Supabase';
+      $('auth-user-meta').textContent = 'Bạn vẫn có thể xem trạng thái cấu hình công khai. Đăng nhập đúng tài khoản quản trị để chỉnh sửa (RLS chặn mọi tài khoản khác).';
+      $('btn-google-login').classList.remove('hidden');
+      $('btn-logout').classList.add('hidden');
+      $('editor-card').classList.add('hidden');
+      $('history-card').classList.add('hidden');
+      $('btn-seed').classList.add('hidden');
+    }
+  }
+
+  function updateStatusBadges(source, version, updatedAt) {
+    const srcBadge = $('cfg-source-badge');
+    srcBadge.textContent = source === 'supabase' ? 'Nguồn: Supabase' : 'Nguồn: config.js (fallback)';
+    srcBadge.className = source === 'supabase' ? 'badge ok' : 'badge amber';
+    $('cfg-version-badge').textContent = `DB version: ${version || 'chưa khởi tạo'}`;
+    $('cfg-pricever-badge').textContent = `priceVer: ${currentCfg.priceVer}`;
+    $('cfg-updated-meta').textContent = updatedAt
+      ? `Cập nhật lần cuối: ${new Date(updatedAt).toLocaleString('vi-VN')}`
+      : 'Chưa có dòng cấu hình trong bảng app_config trên Supabase.';
+  }
+
+  function makeInput(type, val, opts = {}) {
+    const inp = document.createElement('input');
+    inp.type = type;
+    inp.value = String(val ?? '');
+    Object.entries(opts).forEach(([k, v]) => { inp.setAttribute(k, String(v)); });
+    return inp;
+  }
+
+  function renderPresets(presets) {
+    const box = $('presets-container');
+    box.textContent = '';
+    (presets || []).forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'preset-row';
+      const priceInp = makeInput('number', p.price, { min: 0, step: 1000, 'data-preset-price': idx, placeholder: 'Đơn giá' });
+      const labelInp = makeInput('text', p.label, { maxlength: 24, 'data-preset-label': idx, placeholder: 'Nhãn nút (vd: 770k)' });
+      const rmBtn = document.createElement('button');
+      rmBtn.type = 'button';
+      rmBtn.className = 'danger';
+      rmBtn.textContent = 'Xóa';
+      rmBtn.addEventListener('click', () => {
+        const list = readPresetsFromDom();
+        list.splice(idx, 1);
+        renderPresets(list);
+      });
+      row.append(priceInp, labelInp, rmBtn);
+      box.appendChild(row);
+    });
+  }
+
+  function readPresetsFromDom() {
+    const prices = document.querySelectorAll('[data-preset-price]');
+    const out = [];
+    prices.forEach((pEl, idx) => {
+      const lEl = document.querySelector(`[data-preset-label="${idx}"]`);
+      out.push({ price: Number(pEl.value), label: String(lEl?.value || '').trim() });
+    });
+    return out;
+  }
+
+  function renderRules(rules) {
+    const box = $('rules-container');
+    box.textContent = '';
+    for (const [rKey, rVal] of Object.entries(rules || {})) {
+      const card = document.createElement('div');
+      card.className = 'rule-box';
+      card.dataset.ruleKey = rKey;
+
+      const title = document.createElement('div');
+      title.style.fontWeight = '800';
+      title.style.marginBottom = '8px';
+      title.textContent = `Khóa: ${rKey}`;
+      card.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid-2';
+
+      const lblWrap = document.createElement('div');
+      const lblTag = document.createElement('label');
+      lblTag.textContent = 'Nhãn hiển thị';
+      const lblInp = makeInput('text', rVal.label, { 'data-rule-label': rKey });
+      lblWrap.append(lblTag, lblInp);
+
+      const ltWrap = document.createElement('div');
+      const ltTag = document.createElement('label');
+      ltTag.textContent = 'Hệ số mặc định LT';
+      const ltInp = makeInput('number', rVal.defaultMult?.lt ?? 1, { step: 0.1, min: 0.1, 'data-rule-def-lt': rKey });
+      ltWrap.append(ltTag, ltInp);
+
+      const thWrap = document.createElement('div');
+      const thTag = document.createElement('label');
+      thTag.textContent = 'Hệ số mặc định TH';
+      const thInp = makeInput('number', rVal.defaultMult?.th ?? 2.5, { step: 0.1, min: 0.1, 'data-rule-def-th': rKey });
+      thWrap.append(thTag, thInp);
+
+      grid.append(lblWrap, ltWrap, thWrap);
+      card.appendChild(grid);
+
+      const noteWrap = document.createElement('div');
+      noteWrap.style.marginTop = '8px';
+      const noteTag = document.createElement('label');
+      noteTag.textContent = 'Chú thích quy tắc (hiển thị dưới danh sách học phí)';
+      const noteInp = document.createElement('textarea');
+      noteInp.dataset.ruleNote = rKey;
+      noteInp.value = String(rVal.note ?? '');
+      noteWrap.append(noteTag, noteInp);
+      card.appendChild(noteWrap);
+
+      const tbl = document.createElement('table');
+      tbl.className = 'cat-table';
+      const thead = document.createElement('thead');
+      const htr = document.createElement('tr');
+      ['Nhóm học phần', 'Kiểu', 'Flat / LT', 'TH'].forEach(h => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        htr.appendChild(th);
+      });
+      thead.appendChild(htr);
+      tbl.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      const byCat = rVal.byCat || {};
+      for (const catKey of Object.keys(byCat)) {
+        const m = byCat[catKey];
+        const isFlat = m.flat !== undefined;
+        const tr = document.createElement('tr');
+        tr.dataset.ruleCatRow = rKey;
+        tr.dataset.catKey = catKey;
+
+        const tdName = document.createElement('td');
+        tdName.textContent = `${CAT_NAMES[catKey] || catKey} (${catKey})`;
+
+        const tdMode = document.createElement('td');
+        const modeSel = document.createElement('select');
+        modeSel.dataset.catMode = `${rKey}:${catKey}`;
+        [['flat', 'Đồng nhất'], ['split', 'Tách LT/TH']].forEach(([v, txt]) => {
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = txt;
+          if ((isFlat && v === 'flat') || (!isFlat && v === 'split')) opt.selected = true;
+          modeSel.appendChild(opt);
+        });
+        tdMode.appendChild(modeSel);
+
+        const tdA = document.createElement('td');
+        const inpA = makeInput('number', isFlat ? m.flat : m.lt, { step: 0.1, min: 0.1, 'data-cat-a': `${rKey}:${catKey}` });
+        tdA.appendChild(inpA);
+
+        const tdB = document.createElement('td');
+        const inpB = makeInput('number', isFlat ? '' : m.th, { step: 0.1, min: 0.1, 'data-cat-b': `${rKey}:${catKey}`, placeholder: isFlat ? '—' : '' });
+        if (isFlat) inpB.disabled = true;
+        tdB.appendChild(inpB);
+
+        modeSel.addEventListener('change', () => {
+          const flatNow = modeSel.value === 'flat';
+          inpB.disabled = flatNow;
+          if (flatNow) { inpB.value = ''; inpB.placeholder = '—'; }
+          else if (!inpB.value) { inpB.value = String(rVal.defaultMult?.th ?? 2.5); inpB.placeholder = ''; }
+        });
+
+        tr.append(tdName, tdMode, tdA, tdB);
+        tbody.appendChild(tr);
+      }
+      tbl.appendChild(tbody);
+      card.appendChild(tbl);
+      box.appendChild(card);
+    }
+  }
+
+  function fillForm(cfg) {
+    $('f-default-price').value = String(cfg.defaultPrice);
+    $('f-default-hlhp').value = String(cfg.defaultHlhp);
+    $('f-default-rule').value = String(cfg.defaultRule);
+    $('f-step-percent').value = String(cfg.stepPercent);
+    renderPresets(cfg.presets);
+    renderRules(cfg.rules);
+    pendingPublishedCfg = null;
+    pendingRestore = null;
+    $('btn-publish').disabled = true;
+    $('preview-card').classList.add('hidden');
+    showMsg('validation-msg', '');
+  }
+
+  function readDraftFromForm() {
+    const draft = utils.cloneJson(currentCfg);
+    draft.defaultPrice = Number($('f-default-price').value);
+    draft.defaultHlhp = Number($('f-default-hlhp').value);
+    draft.defaultRule = String($('f-default-rule').value);
+    draft.stepPercent = Number($('f-step-percent').value);
+    draft.presets = readPresetsFromDom();
+
+    document.querySelectorAll('[data-rule-key]').forEach(box => {
+      const rKey = box.dataset.ruleKey;
+      draft.rules[rKey].label = String(box.querySelector(`[data-rule-label="${rKey}"]`).value).trim();
+      draft.rules[rKey].note = String(box.querySelector(`[data-rule-note="${rKey}"]`).value).trim();
+      draft.rules[rKey].defaultMult = {
+        lt: Number(box.querySelector(`[data-rule-def-lt="${rKey}"]`).value),
+        th: Number(box.querySelector(`[data-rule-def-th="${rKey}"]`).value),
+      };
+      const byCat = {};
+      box.querySelectorAll(`[data-rule-cat-row="${rKey}"]`).forEach(tr => {
+        const catKey = tr.dataset.catKey;
+        const mode = tr.querySelector(`[data-cat-mode="${rKey}:${catKey}"]`).value;
+        const a = Number(tr.querySelector(`[data-cat-a="${rKey}:${catKey}"]`).value);
+        const b = Number(tr.querySelector(`[data-cat-b="${rKey}:${catKey}"]`).value);
+        byCat[catKey] = mode === 'flat' ? { flat: a } : { lt: a, th: b };
+      });
+      draft.rules[rKey].byCat = byCat;
+    });
+    return draft;
+  }
+
+  function renderDiff(changes, title, isRestore = false) {
+    $('preview-title').textContent = title;
+    const list = $('diff-list');
+    list.textContent = '';
+    if (!changes.length) {
+      const li = document.createElement('li');
+      li.className = 'diff-item';
+      li.textContent = 'Không có thay đổi nào so với cấu hình hiện tại.';
+      list.appendChild(li);
+    } else {
+      changes.forEach(ch => {
+        const li = document.createElement('li');
+        li.className = 'diff-item';
+        const b = document.createElement('b');
+        b.textContent = ch.label;
+        const s1 = document.createElement('span');
+        s1.className = 'diff-before';
+        s1.textContent = ch.before;
+        const arrow = document.createElement('span');
+        arrow.textContent = ' → ';
+        const s2 = document.createElement('span');
+        s2.className = 'diff-after';
+        s2.textContent = ch.after;
+        li.append(b, s1, arrow, s2);
+        list.appendChild(li);
+      });
+    }
+    $('btn-confirm-restore').classList.toggle('hidden', !isRestore);
+    $('preview-card').classList.remove('hidden');
+  }
+
+  async function loadCurrentConfig() {
+    showMsg('global-msg', '');
+    try {
+      const res = await fetch(
+        `${SUPABASE_CONFIG.url}/rest/v1/app_config?key=eq.${CONFIG_KEY}&select=key,version,value_json,note,updated_at`,
+        { headers: { apikey: SUPABASE_CONFIG.anonKey } }
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        const row = rows[0];
+        const check = utils.validateTuitionConfig(row.value_json);
+        if (!check.ok) throw new Error('Cấu hình trên Supabase không hợp lệ: ' + check.errors[0]);
+        currentCfg = utils.cloneJson(row.value_json);
+        currentDbVersion = Number(row.version) || 1;
+        try { localStorage.setItem(REMOTE_CONFIG_CACHE_KEY, JSON.stringify(currentCfg)); } catch {}
+        updateStatusBadges('supabase', currentDbVersion, row.updated_at);
+        $('btn-seed').classList.add('hidden');
+      } else {
+        currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
+        currentDbVersion = 0;
+        updateStatusBadges('fallback', 0, null);
+        if (session?.cloud?.accessToken) $('btn-seed').classList.remove('hidden');
+        showMsg('global-msg', 'Bảng app_config chưa có dữ liệu "tuition". Bấm "Khởi tạo từ config.js" để tạo bản version 1.', 'info');
+      }
+    } catch (err) {
+      currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
+      currentDbVersion = 0;
+      updateStatusBadges('fallback', 0, null);
+      showMsg('global-msg', `Không đọc được Supabase (${err.message}). Đang hiển thị từ public/config.js.`, 'err');
+    }
+    fillForm(currentCfg);
+    await loadHistory();
+  }
+
+  async function loadHistory() {
+    const list = $('history-list');
+    list.textContent = '';
+    const token = await ensureToken();
+    if (!token) {
+      list.textContent = 'Đăng nhập tài khoản quản trị để xem lịch sử.';
+      return;
+    }
+    try {
+      const res = await fetch(
+        `${SUPABASE_CONFIG.url}/rest/v1/app_config_history?config_key=eq.${CONFIG_KEY}&select=version,value_json,note,action,restored_from_version,created_at&order=version.desc&limit=30`,
+        {
+          headers: {
+            apikey: SUPABASE_CONFIG.anonKey,
+            Authorization: 'Bearer ' + token,
+          },
+        }
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        list.textContent = 'Chưa có lịch sử (hoặc tài khoản hiện tại không phải quản trị viên).';
+        return;
+      }
+      rows.forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'hist-item';
+
+        const left = document.createElement('div');
+        const head = document.createElement('div');
+        head.style.fontWeight = '700';
+        const actLabel = r.action === 'restore' ? `Khôi phục từ v${r.restored_from_version}` : 'Xuất bản';
+        head.textContent = `v${r.version} · ${actLabel} · priceVer ${r.value_json?.priceVer ?? '--'} · ${Number(r.value_json?.defaultPrice || 0).toLocaleString('vi-VN')} đ`;
+        const meta = document.createElement('div');
+        meta.className = 'mute';
+        meta.textContent = `${new Date(r.created_at).toLocaleString('vi-VN')}${r.note ? ' · ' + r.note : ''}`;
+        left.append(head, meta);
+
+        const right = document.createElement('div');
+        right.className = 'row';
+        if (r.version !== currentDbVersion) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = 'Xem & khôi phục';
+          btn.addEventListener('click', () => {
+            try {
+              const restored = utils.buildRestoredConfig(currentCfg, r.value_json);
+              pendingRestore = { fromVersion: r.version, cfg: restored };
+              pendingPublishedCfg = null;
+              $('btn-publish').disabled = true;
+              const changes = utils.diffTuitionConfigs(currentCfg, restored);
+              renderDiff(changes, `Xem trước khôi phục từ v${r.version} → v${currentDbVersion + 1}`, true);
+              $('preview-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (e) {
+              showMsg('global-msg', 'Không thể tạo bản khôi phục: ' + e.message, 'err');
+            }
+          });
+          right.appendChild(btn);
+        } else {
+          const badge = document.createElement('span');
+          badge.className = 'badge ok';
+          badge.textContent = 'Đang dùng';
+          right.appendChild(badge);
+        }
+        item.append(left, right);
+        list.appendChild(item);
+      });
+    } catch (err) {
+      list.textContent = `Không tải được lịch sử: ${err.message}`;
+    }
+  }
+
+  async function callPublishRpc(expectedVersion, valueJson, note, action, restoredFromVersion = null) {
+    const token = await ensureToken();
+    if (!token) throw new Error('Vui lòng đăng nhập lại trước khi ghi.');
+    const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/publish_app_config`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_CONFIG.anonKey,
+        Authorization: 'Bearer ' + token,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        p_key: CONFIG_KEY,
+        p_expected_version: expectedVersion,
+        p_value_json: valueJson,
+        p_note: String(note || '').trim(),
+        p_action: action,
+        p_restored_from_version: restoredFromVersion,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = data.message || data.hint || data.details || `HTTP ${res.status}`;
+      throw new Error(msg);
+    }
+    return Array.isArray(data) ? data[0] : data;
+  }
+
+  $('btn-google-login').addEventListener('click', () => {
+    const redirectTo = encodeURIComponent(getOAuthRedirectUrl());
+    location.assign(`${SUPABASE_CONFIG.url}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}&prompt=select_account`);
+  });
+
+  $('btn-logout').addEventListener('click', () => {
+    saveSession(null);
+    updateAuthUI();
+    loadHistory();
+  });
+
+  $('btn-reload').addEventListener('click', () => loadCurrentConfig());
+
+  $('btn-seed').addEventListener('click', async () => {
+    try {
+      const check = utils.validateTuitionConfig(globalThis.TUITION_CONFIG);
+      if (!check.ok) throw new Error(check.errors.join(' '));
+      await callPublishRpc(0, globalThis.TUITION_CONFIG, 'Khởi tạo từ public/config.js', 'publish', null);
+      showMsg('global-msg', 'Đã khởi tạo cấu hình v1 trên Supabase!', 'ok');
+      await loadCurrentConfig();
+    } catch (err) {
+      showMsg('global-msg', 'Khởi tạo thất bại: ' + err.message, 'err');
+    }
+  });
+
+  $('btn-add-preset').addEventListener('click', () => {
+    const list = readPresetsFromDom();
+    list.push({ price: currentCfg.defaultPrice, label: 'Mới' });
+    renderPresets(list);
+  });
+
+  $('btn-reset-draft').addEventListener('click', () => fillForm(currentCfg));
+
+  $('btn-preview').addEventListener('click', () => {
+    try {
+      const draft = readDraftFromForm();
+      const nextCfg = utils.buildPublishedConfig(currentCfg, draft);
+      const changes = utils.diffTuitionConfigs(currentCfg, nextCfg);
+      pendingPublishedCfg = nextCfg;
+      pendingRestore = null;
+      $('btn-publish').disabled = false;
+      showMsg('validation-msg', 'Dữ liệu hợp lệ. Kiểm tra diff bên dưới rồi bấm "Xuất bản cấu hình".', 'ok');
+      renderDiff(changes, `Xem trước xuất bản v${currentDbVersion + 1}`, false);
+    } catch (err) {
+      pendingPublishedCfg = null;
+      $('btn-publish').disabled = true;
+      showMsg('validation-msg', err.errors ? err.errors.join(' · ') : err.message, 'err');
+    }
+  });
+
+  $('btn-publish').addEventListener('click', async () => {
+    if (!pendingPublishedCfg) return;
+    $('btn-publish').disabled = true;
+    try {
+      const note = $('f-note').value;
+      await callPublishRpc(currentDbVersion, pendingPublishedCfg, note, 'publish', null);
+      $('f-note').value = '';
+      showMsg('global-msg', 'Đã xuất bản cấu hình mới lên Supabase!', 'ok');
+      await loadCurrentConfig();
+    } catch (err) {
+      showMsg('global-msg', 'Xuất bản bị từ chối: ' + err.message, 'err');
+      $('btn-publish').disabled = false;
+    }
+  });
+
+  $('btn-confirm-restore').addEventListener('click', async () => {
+    if (!pendingRestore) return;
+    try {
+      const note = `Khôi phục từ v${pendingRestore.fromVersion}`;
+      await callPublishRpc(currentDbVersion, pendingRestore.cfg, note, 'restore', pendingRestore.fromVersion);
+      showMsg('global-msg', `Đã khôi phục từ v${pendingRestore.fromVersion} thành bản mới.`, 'ok');
+      await loadCurrentConfig();
+    } catch (err) {
+      showMsg('global-msg', 'Khôi phục thất bại: ' + err.message, 'err');
+    }
+  });
+
+  $('btn-cancel-preview').addEventListener('click', () => {
+    pendingRestore = null;
+    $('preview-card').classList.add('hidden');
+  });
+
+  (async () => {
+    const oauth = parseOAuthCallback();
+    if (oauth?.error) {
+      showMsg('auth-msg', 'Đăng nhập Google lỗi: ' + oauth.error, 'err');
+      history.replaceState(null, '', location.pathname);
+    } else if (oauth?.accessToken) {
+      try {
+        await finishOAuth(oauth);
+      } catch (err) {
+        showMsg('auth-msg', 'Không hoàn tất đăng nhập Google: ' + err.message, 'err');
+      }
+    }
+    session = loadSession();
+    updateAuthUI();
+    await loadCurrentConfig();
+  })();
+})();
+</script>
+</body>
+</html>
