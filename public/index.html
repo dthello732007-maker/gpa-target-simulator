@@ -19,6 +19,7 @@
 <link rel="manifest" href="manifest.webmanifest?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
+<script src="config.js"></script>
 <script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');var xOn=xm===null?'1':(xm==='1'?'1':'0');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=xOn;var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#0E1D2B':(xOn==='1'?'#FFF8EB':'#F8FAFC')}catch(e){}})()</script>
 <style>
 :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--peach-bg:#FFF4ED;--peach-line:#FED7AA;--sky-bg:#E0F2FE;--sky-line:#BAE6FD;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
@@ -1451,7 +1452,16 @@ const collapsedSems=new Set();
 let curriculumDirty=true;
 const savedScrollY={calc:0,curriculum:0,tuition:0};
 let tuitionDirty=true;
-const tuitionState={rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''};
+function applyTuitionPriceMigrations(rawPrice,savedVer,cfg=TUITION_CONFIG){
+ let price=Math.round(+rawPrice);
+ const ver=Number.isFinite(+savedVer)?+savedVer:0;
+ const list=Array.isArray(cfg?.legacyPriceMigrations)?cfg.legacyPriceMigrations:[];
+ for(const m of list){
+  if(m&&ver<Number(m.beforePriceVer)&&price===Number(m.from))price=Number(m.to);
+ }
+ return price;
+}
+const tuitionState={rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''};
 let lastValidTarget=NaN,userAvatar='';
 function resetUiDefaults(){
  $('ky').value='2';$('mode').value='ky';$('plan').value='1';$('floor').value='5';
@@ -1461,7 +1471,7 @@ function resetUiDefaults(){
  if($('cur-search'))$('cur-search').value='';
  collapsedSems.clear();curriculumDirty=true;tuitionDirty=true;
  savedScrollY.calc=0;savedScrollY.curriculum=0;savedScrollY.tuition=0;
- Object.assign(tuitionState,{rule:'k20',price:770000,hlhp:1,sem:2,selected:[],overrides:{},editingKey:''});
+ Object.assign(tuitionState,{rule:TUITION_CONFIG.defaultRule,price:TUITION_CONFIG.defaultPrice,hlhp:TUITION_CONFIG.defaultHlhp,sem:2,selected:[],overrides:{},editingKey:''});
 }
 function buildUiStatePayload(){
  const tVal=typeof lastValidTarget==='number'&&Number.isFinite(lastValidTarget)?String(lastValidTarget):'';
@@ -1480,7 +1490,7 @@ function buildUiStatePayload(){
   curSearch:searchVal,
   collapsedSems:Array.from(collapsedSems),
   scrollY:savedScrollY,
-  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:2,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides},
+  tuition:{rule:tuitionState.rule,price:tuitionState.price,priceVer:TUITION_CONFIG.priceVer,hlhp:tuitionState.hlhp,sem:tuitionState.sem,selected:tuitionState.selected,overrides:tuitionState.overrides},
   autoBackup:lastAutoBackup||null
  };
 }
@@ -1570,8 +1580,8 @@ function applyUiStateObject(ui){
   if(Number.isFinite(+ui.scrollY.tuition))savedScrollY.tuition=Math.max(0,+ui.scrollY.tuition);
  }
  if(ui.tuition&&typeof ui.tuition==='object'){
-  if(ui.tuition.rule==='k19'||ui.tuition.rule==='k20')tuitionState.rule=ui.tuition.rule;
-  if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=(ui.tuition.priceVer!==2&&Math.round(+ui.tuition.price)===700000)?770000:Math.round(+ui.tuition.price);
+  if(TUITION_CONFIG.rules[ui.tuition.rule])tuitionState.rule=ui.tuition.rule;
+  if(Number.isFinite(+ui.tuition.price)&&+ui.tuition.price>=0)tuitionState.price=applyTuitionPriceMigrations(ui.tuition.price,ui.tuition.priceVer,TUITION_CONFIG);
   if(Number.isFinite(+ui.tuition.hlhp)&&+ui.tuition.hlhp>0)tuitionState.hlhp=Math.min(5,Math.max(.1,+ui.tuition.hlhp));
   if(Number.isInteger(+ui.tuition.sem)&&+ui.tuition.sem>=0&&+ui.tuition.sem<D.length)tuitionState.sem=+ui.tuition.sem;
   if(Array.isArray(ui.tuition.selected))tuitionState.selected=ui.tuition.selected.filter(k=>typeof k==='string');
@@ -2770,29 +2780,17 @@ function computeCourseTuition(semIdx,course){
  const autoTh=getCoursePracticeCr(course);
  const th=ov.th!==undefined&&Number.isFinite(+ov.th)?Math.min(c,Math.max(0,+ov.th)):autoTh;
  const lt=Math.max(0,+(c-th).toFixed(2));
- const rule=tuitionState.rule;
+ const rule=TUITION_CONFIG.rules[tuitionState.rule]?tuitionState.rule:TUITION_CONFIG.defaultRule;
+ const ruleCfg=TUITION_CONFIG.rules[rule];
+ const mult=ruleCfg.byCat?.[cat]||ruleCfg.defaultMult;
+ const fmtMult=x=>Number.isInteger(x)?x.toFixed(1):String(x);
  let tchp=0,formula='';
- if(rule==='k20'){
-  if(cat==='pe'){tchp=c*1.0;formula=`${c}×1.0`}
-  else if(cat==='lang'||cat==='intern'||cat==='project'){tchp=c*1.5;formula=`${c}×1.5`}
-  else{
-   tchp=lt*1.0+th*2.5;
-   formula=th>0?`${lt}×1.0 + ${th}×2.5`:`${c}×1.0`;
-  }
+ if(mult.flat!==undefined){
+  tchp=c*mult.flat;
+  formula=`${c}×${fmtMult(mult.flat)}`;
  }else{
-  if(cat==='pe'){tchp=c*1.0;formula=`${c}×1.0`}
-  else if(cat==='lang'||cat==='project'){tchp=c*1.5;formula=`${c}×1.5`}
-  else if(cat==='intern'){tchp=c*1.1;formula=`${c}×1.1`}
-  else if(cat==='general'){
-   tchp=lt*1.0+th*2.0;
-   formula=th>0?`${lt}×1.0 + ${th}×2.0`:`${c}×1.0`;
-  }else if(cat==='lab'){
-   tchp=lt*1.5+th*2.5;
-   formula=th>0?`${lt}×1.5 + ${th}×2.5`:`${c}×1.5`;
-  }else{
-   tchp=lt*1.1+th*2.5;
-   formula=th>0?`${lt}×1.1 + ${th}×2.5`:`${c}×1.1`;
-  }
+  tchp=lt*mult.lt+th*mult.th;
+  formula=th>0?`${lt}×${fmtMult(mult.lt)} + ${th}×${fmtMult(mult.th)}`:`${c}×${fmtMult(mult.lt)}`;
  }
  tchp=Math.round(tchp*100)/100;
  const amount=Math.round(tchp*tuitionState.hlhp*tuitionState.price);
@@ -2800,11 +2798,23 @@ function computeCourseTuition(semIdx,course){
 }
 function fmtVnd(n){return Math.round(n||0).toLocaleString('vi-VN')+' đ'}
 function fmtNum(n){return Number.isInteger(n)?String(n):String(Math.round(n*100)/100)}
+function renderTuitionPresets(){
+ const box=document.querySelector('.tu-presets');
+ if(!box)return;
+ const presetsHtml=TUITION_CONFIG.presets.map(p=>`<button type="button" class="tu-preset" data-tu-preset="${p.price}">${esc(p.label)}</button>`).join('');
+ const step=TUITION_CONFIG.stepPercent;
+ box.innerHTML=presetsHtml+`<button type="button" class="tu-preset" id="tu-plus-10" title="Tăng thêm ${step}% từ đơn giá hiện tại">+${step}%</button>`;
+ box.setAttribute('aria-label',`Mức thu theo lộ trình +${step}% mỗi năm từ ${TUITION_CONFIG.presets[0]?.label||''}`);
+}
 function syncTuitionPriceInputs(){
  const pEl=$('tu-price'),hEl=$('tu-hlhp');
  if(pEl&&document.activeElement!==pEl)pEl.value=Math.round(tuitionState.price).toLocaleString('vi-VN');
  if(hEl&&document.activeElement!==hEl)hEl.value=String(tuitionState.hlhp);
- document.querySelectorAll('[data-tu-rule]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tuRule===tuitionState.rule)));
+ document.querySelectorAll('[data-tu-rule]').forEach(b=>{
+  const rCfg=TUITION_CONFIG.rules[b.dataset.tuRule];
+  if(rCfg?.label)b.textContent=rCfg.label;
+  b.setAttribute('aria-pressed',String(b.dataset.tuRule===tuitionState.rule));
+ });
  document.querySelectorAll('[data-tu-preset]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.tuPreset)===tuitionState.price)));
 }
 let tuDisplayedTotal=0,tuAnimFrame=0,tuRenderedSem=-1;
@@ -2839,7 +2849,9 @@ function updateTuitionSummaryAndRail(){
    totalAmt+=info.amount;totalOrig+=info.c;totalHp+=info.tchp;
    if(info.cat==='project'||info.cat==='intern'||info.cat==='lang')spHp+=info.tchp;
    else if(info.th>0){
-    const thPart=info.th*(tuitionState.rule==='k19'&&info.cat==='general'?2:2.5);
+    const ruleCfg=TUITION_CONFIG.rules[tuitionState.rule]||TUITION_CONFIG.rules[TUITION_CONFIG.defaultRule];
+    const thMult=(ruleCfg.byCat?.[info.cat]||ruleCfg.defaultMult).th??ruleCfg.defaultMult.th;
+    const thPart=info.th*thMult;
     thHp+=thPart;ltHp+=Math.max(0,info.tchp-thPart);
    }else ltHp+=info.tchp;
    selectedItems.push({sIdx,course,info});
@@ -2851,7 +2863,8 @@ function updateTuitionSummaryAndRail(){
  $('tu-orig-cr').textContent=`${fmtNum(totalOrig)} TC`;
  $('tu-hp-cr').textContent=`${fmtNum(totalHp)} TCHP`;
  const cfgSum=$('tu-cfg-sum');
- if(cfgSum)cfgSum.textContent=`${Math.round(tuitionState.price).toLocaleString('vi-VN')} đ/TCHP · ${tuitionState.rule==='k20'?'K20+':'≤ K19'} · H=${fmtNum(tuitionState.hlhp)}`;
+ const activeRuleCfg=TUITION_CONFIG.rules[tuitionState.rule]||TUITION_CONFIG.rules[TUITION_CONFIG.defaultRule];
+ if(cfgSum)cfgSum.textContent=`${Math.round(tuitionState.price).toLocaleString('vi-VN')} đ/TCHP · ${activeRuleCfg.label} · H=${fmtNum(tuitionState.hlhp)}`;
  const barEl=$('tu-bar');
  if(barEl){
   if(totalHp>0){
@@ -2867,9 +2880,7 @@ function updateTuitionSummaryAndRail(){
  if(selSemBtn)selSemBtn.textContent=allCurSel?'Bỏ chọn kỳ':'Chọn cả kỳ';
  const clearBtn=$('tu-clear-all');
  if(clearBtn)clearBtn.hidden=selCount===0;
- $('tu-rule-note').textContent=tuitionState.rule==='k20'
-  ?'HaUI K20+: Lý thuyết ×1.0 · Thực hành ×2.5 · Ngoại ngữ, Thực tập, Đồ án ×1.5 · GDTC/QP-AN ×1.0. Bấm ✎ trên từng môn để chỉnh riêng.'
-  :'HaUI ≤ K19: Đại cương LT×1.0/TH×2.0 · Chuyên ngành LT×1.1/TH×2.5 · Phòng máy LT×1.5/TH×2.5 · Ngoại ngữ & Đồ án ×1.5 · Thực tập ×1.1.';
+ $('tu-rule-note').textContent=activeRuleCfg.note;
  const existingPills=railEl.querySelectorAll('[data-tu-sem]');
  if(existingPills.length===D.length){
   existingPills.forEach((pill,idx)=>{
@@ -2918,22 +2929,28 @@ $('tu-cfg-toggle')?.addEventListener('click',()=>{
  btn.setAttribute('aria-expanded',String(open));
 });
 document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('click',()=>{
- tuitionState.rule=btn.dataset.tuRule==='k19'?'k19':'k20';
+ tuitionState.rule=TUITION_CONFIG.rules[btn.dataset.tuRule]?btn.dataset.tuRule:TUITION_CONFIG.defaultRule;
  saveUiState();renderTuition();
 }));
-document.querySelectorAll('[data-tu-preset]').forEach(btn=>btn.addEventListener('click',()=>{
- tuitionState.price=Number(btn.dataset.tuPreset)||770000;
- $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
- saveUiState();renderTuition();
-}));
+renderTuitionPresets();
+document.querySelector('.tu-presets')?.addEventListener('click',e=>{
+ const presetBtn=e.target.closest('[data-tu-preset]');
+ if(presetBtn){
+  tuitionState.price=Number(presetBtn.dataset.tuPreset)||TUITION_CONFIG.defaultPrice;
+  $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
+  saveUiState();renderTuition();
+  return;
+ }
+ if(e.target.closest('#tu-plus-10')){
+  const mult=1+TUITION_CONFIG.stepPercent/100;
+  tuitionState.price=Math.round((tuitionState.price||TUITION_CONFIG.defaultPrice)*mult);
+  $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
+  saveUiState();renderTuition();
+ }
+});
 $('tu-price')?.addEventListener('input',e=>{
  const digits=String(e.target.value||'').replace(/[^0-9]/g,'');
  tuitionState.price=digits?Number(digits):0;
- saveUiState();renderTuition();
-});
-$('tu-plus-10')?.addEventListener('click',()=>{
- tuitionState.price=Math.round((tuitionState.price||770000)*1.1);
- $('tu-price').value=tuitionState.price.toLocaleString('vi-VN');
  saveUiState();renderTuition();
 });
 $('tu-price')?.addEventListener('focus',e=>e.target.select());

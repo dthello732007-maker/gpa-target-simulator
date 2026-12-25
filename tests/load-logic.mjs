@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 
+const cfgSrc = fs.readFileSync(new URL('../public/config.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const src = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
 function grab(start) {
@@ -24,7 +25,7 @@ const code = [
 
 function sandbox(extra) {
   const ctx = vm.createContext({ ...extra });
-  vm.runInContext(code + '\nthis.api={grade,L,P,gpaRankLabel,calc,computeCourseTuition};', ctx);
+  vm.runInContext(cfgSrc + '\n' + code + '\nthis.api={grade,L,P,gpaRankLabel,calc,computeCourseTuition};', ctx);
   return ctx.api;
 }
 
