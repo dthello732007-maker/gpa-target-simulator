@@ -16,7 +16,7 @@
 <meta name="theme-color" id="meta-theme-color" content="#FFF8EB">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-rounded-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/dog-icon-180.png">
-<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script src="config.js"></script>
@@ -519,9 +519,9 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 }
 
 /* Intro splash: Minimalist monoline BigBoss dog + Be Vietnam Pro 800 Italic + reverse thread-unravel */
-:root{--sp-bg:#fff;--sp-ink:#000;--sp-sub:#888}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2}}
-:root[data-theme=dark]{--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2}
+:root{--sp-bg:#FFF8EB;--sp-ink:#0B1E3B;--sp-sub:#6E5A44;--sp-accent:#E9B46E;--sp-glow:rgba(233,180,110,.30)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2;--sp-accent:#E9B46E;--sp-glow:rgba(233,180,110,.22)}}
+:root[data-theme=dark]{--sp-bg:#0E1D2B;--sp-ink:#F2F6F9;--sp-sub:#9EB0C2;--sp-accent:#E9B46E;--sp-glow:rgba(233,180,110,.22)}
 .acc-avatar-btn{position:relative;flex:none;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
 .acc-avatar-btn:hover{box-shadow:none;transform:none}
 .acc-avatar-btn:hover .acc-cam{transform:scale(1.08)}
@@ -680,9 +680,8 @@ body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transitio
 :root[data-theme=dark] .auth-card{border-color:rgba(255,255,255,.12);box-shadow:0 26px 64px -22px rgba(4,10,18,.68)}
 .auth-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:20px}
 .auth-logo-row{display:inline-flex;align-items:center;gap:10px;margin-bottom:6px}
-.auth-dog{width:38px;height:38px;overflow:visible}
-.auth-dog path{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.auth-dog .is-eye{stroke-width:4.2}
+.auth-dog{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:none;box-shadow:0 6px 16px -6px rgba(11,30,59,.28);border:1.5px solid rgba(255,255,255,.85)}
+:root[data-theme=dark] .auth-dog{border-color:rgba(255,255,255,.16);box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
 .auth-title{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-style:italic;font-size:27px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .auth-sub{font-size:13px;color:var(--mute)}
 .auth-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:16px;isolation:isolate}
@@ -728,28 +727,33 @@ body.has-splash.is-revealing .auth-screen{opacity:1;transform:scale(1);transitio
 body.has-splash main{opacity:0;transform:scale(.985);transform-origin:50% 35%;will-change:transform,opacity}
 body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .34s cubic-bezier(.22,1,.36,1)}
 .splash{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:hidden}
-.splash-bg{position:absolute;inset:0;background:var(--sp-bg);transition:opacity .3s cubic-bezier(.22,1,.36,1);will-change:opacity}
+.splash-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,var(--sp-glow) 0%,transparent 48%),var(--sp-bg);transition:opacity .32s cubic-bezier(.22,1,.36,1);will-change:opacity}
 .splash.is-reveal .splash-bg{opacity:0}
-.splash-lockup{position:relative;display:inline-flex;align-items:center;gap:14px;animation:sp-in .26s cubic-bezier(.22,1,.36,1) both;will-change:transform,opacity}
-@keyframes sp-in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
-.splash-dog-wrap{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;will-change:transform,opacity;transition:transform .38s cubic-bezier(.4,0,.2,1)}
-.splash-dog{width:58px;height:58px;overflow:visible}
-.sp-line{fill:none;stroke:var(--sp-ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,220);stroke-dashoffset:0;will-change:stroke-dashoffset,opacity}
-.sp-line.is-ring{stroke-width:2.8}
-.sp-line.is-eye{stroke-width:4.2}
-.splash.is-coil .sp-line{animation:sp-retract var(--rdur,260ms) cubic-bezier(.55,0,.85,.35) var(--rdelay,0ms) forwards}
-@keyframes sp-retract{to{stroke-dashoffset:var(--len,220)}}
-.splash-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--sp-ink);opacity:0;transform:scale(0);will-change:transform,opacity}
-.splash.is-dot .splash-dot{animation:sp-dot .28s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes sp-dot{0%{opacity:1;transform:scale(1.15)}45%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(0)}}
-.splash-brand{display:inline-flex;align-items:baseline;font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-style:italic;font-size:38px;line-height:1;letter-spacing:-.03em;color:var(--sp-ink);user-select:none}
-.sp-ch{display:inline-block;transform-origin:0 55%;will-change:transform,opacity}
-.splash.is-unravel .sp-ch{animation:sp-ch-pull .21s cubic-bezier(.55,0,.85,.35) var(--cdelay,0ms) forwards}
-@keyframes sp-ch-pull{0%{opacity:1;transform:none}100%{opacity:0;transform:translate3d(-18px,0,0) scaleX(.35) scaleY(.72)}}
+.splash-lockup{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .26s ease;will-change:transform,opacity}
+.splash.is-reveal .splash-lockup{opacity:0;transform:scale(1.06)}
+.splash-mascot-wrap{position:relative;width:104px;height:104px;display:grid;place-items:center;will-change:transform,opacity}
+@media(min-width:640px){.splash-mascot-wrap{width:116px;height:116px}}
+.splash-halo{position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,var(--sp-glow) 0%,transparent 68%);animation:sp-halo .7s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+@keyframes sp-halo{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{opacity:.92;transform:scale(1)}}
+.splash-mascot{position:relative;width:100%;height:100%;border-radius:26%;object-fit:cover;box-shadow:0 18px 38px -14px rgba(11,30,59,.34),0 0 0 3px rgba(255,255,255,.78);animation:sp-pop .56s cubic-bezier(.22,1.28,.36,1) both;will-change:transform,opacity}
+:root[data-theme=dark] .splash-mascot{box-shadow:0 20px 44px -14px rgba(0,0,0,.62),0 0 0 2.5px rgba(233,180,110,.38)}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.62) rotate(-7deg)}55%{opacity:1;transform:scale(1.05) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+.splash-spark{position:absolute;width:18px;height:18px;fill:var(--sp-accent);opacity:0;pointer-events:none;animation:sp-spark .62s ease-out both;will-change:transform,opacity}
+.splash-spark.s1{top:-6px;right:-14px;width:20px;height:20px;animation-delay:.18s}
+.splash-spark.s2{bottom:10px;left:-18px;width:14px;height:14px;animation-delay:.28s}
+@keyframes sp-spark{0%{opacity:0;transform:scale(.3) rotate(-20deg)}45%{opacity:1;transform:scale(1.1) rotate(8deg)}100%{opacity:.85;transform:scale(.95) rotate(0deg)}}
+.splash-text{display:flex;flex-direction:column;align-items:center;gap:4px;animation:sp-rise .42s cubic-bezier(.22,1,.36,1) .10s both;will-change:transform,opacity}
+@keyframes sp-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.splash-brand{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:32px;line-height:1.05;letter-spacing:-.03em;color:var(--sp-ink);user-select:none}
+.splash-tagline{font-size:13px;font-weight:600;color:var(--sp-sub);letter-spacing:.01em}
+.splash-bar{width:88px;height:4px;margin-top:4px;border-radius:999px;background:color-mix(in srgb,var(--sp-accent) 26%,transparent);overflow:hidden;animation:sp-rise .36s cubic-bezier(.22,1,.36,1) .16s both}
+.splash-bar>span{display:block;width:100%;height:100%;border-radius:inherit;background:var(--sp-accent);transform-origin:left center;transform:scaleX(0);animation:sp-bar var(--sp-dur,520ms) cubic-bezier(.22,1,.36,1) forwards}
+@keyframes sp-bar{to{transform:scaleX(1)}}
 .splash-footer{position:absolute;left:0;right:0;bottom:max(32px,calc(22px + env(safe-area-inset-bottom)));display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;transition:opacity .24s ease,transform .26s ease;will-change:opacity,transform}
-.splash-from{font-size:12.5px;font-weight:500;color:var(--sp-sub);letter-spacing:.01em}
-.splash-org{font-size:15.5px;font-weight:800;color:var(--sp-ink);letter-spacing:-.02em}
-.splash.is-unravel .splash-footer{opacity:0;transform:translateY(6px)}
+.splash-from{font-size:12px;font-weight:500;color:var(--sp-sub);letter-spacing:.01em}
+.splash-org{font-size:14.5px;font-weight:800;color:var(--sp-ink);letter-spacing:-.02em}
+.splash.is-reveal .splash-footer{opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce){.splash-halo,.splash-mascot,.splash-spark,.splash-text,.splash-bar,.splash-bar>span{animation:none!important;opacity:1!important;transform:none!important}}
 
 /* === Parroto Gamified Tactile EdTech Design System (Light Parroto + OLED Dark) === */
 .top-nav{display:block;padding:6px;margin-bottom:14px;border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
@@ -1189,12 +1193,12 @@ button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin
 </style>
 </head>
 <body class="has-splash">
-<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-lockup" id="splash-lockup"><div class="splash-dog-wrap" id="splash-dog-wrap"><svg class="splash-dog" id="splash-dog" viewBox="0 0 80 80" aria-hidden="true"><path class="sp-line is-ring" data-order="3" d="M 40 7 A 33 33 0 1 1 39.99 7"/><path class="sp-line" data-order="2" d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="sp-line is-eye" data-order="1" d="M 31 40 L 31 41.5"/><path class="sp-line is-eye" data-order="1" d="M 49 40 L 49 41.5"/><path class="sp-line" data-order="0" d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path class="sp-line" data-order="0" d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="splash-dot" id="splash-dot" aria-hidden="true"></span></div><div class="splash-brand" id="splash-brand" aria-label="BigBoss"><span class="sp-ch">B</span><span class="sp-ch">i</span><span class="sp-ch">g</span><span class="sp-ch">B</span><span class="sp-ch">o</span><span class="sp-ch">s</span><span class="sp-ch">s</span></div></div><div class="splash-footer"><span class="splash-from">from</span><span class="splash-org">BigBoss GPA</span></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-bg"></div><div class="splash-lockup" id="splash-lockup"><div class="splash-mascot-wrap"><span class="splash-halo" aria-hidden="true"></span><img class="splash-mascot" src="icons/icon-rounded-512.png" alt="" width="116" height="116" decoding="async"><svg class="splash-spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg><svg class="splash-spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"/></svg></div><div class="splash-text"><div class="splash-brand" id="splash-brand" aria-label="BigBoss">BigBoss</div><div class="splash-tagline">Tính GPA · Dự toán học phí</div><div class="splash-bar" aria-hidden="true"><span></span></div></div></div><div class="splash-footer"><span class="splash-from">from</span><span class="splash-org">BigBoss GPA</span></div></div>
 <section class="auth-screen" id="auth-screen" aria-label="Đăng nhập" hidden>
 <button type="button" class="auth-theme-btn" id="auth-theme-toggle" aria-label="Đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">◐</button>
 <div class="auth-card" id="auth-card">
 <div class="auth-brand">
-<div class="auth-logo-row"><svg class="auth-dog" viewBox="0 0 80 80" aria-hidden="true"><path d="M 40 7 A 33 33 0 1 1 39.99 7"/><path d="M 21 48 C 19 41 20 34 23 30 L 18 16 C 17.5 14 20 13 22 15 L 32 25 C 36 23.5 44 23.5 48 25 L 58 15 C 60 13 62.5 14 62 16 L 57 30 C 60 34 61 41 59 48 C 57 57 49 62 40 62 C 31 62 23 57 21 48"/><path class="is-eye" d="M 31 40 L 31 41.5"/><path class="is-eye" d="M 49 40 L 49 41.5"/><path d="M 37.5 47.5 Q 40 50.5 42.5 47.5"/><path d="M 40 49.5 C 40 54.5 45 56 46.5 52.5 C 47.5 50.5 45.5 49 43 49.5"/></svg><span class="auth-title">BigBoss</span></div>
+<div class="auth-logo-row"><img class="auth-dog" src="icons/icon-rounded-512.png" alt="" width="46" height="46" decoding="async"><span class="auth-title">BigBoss</span></div>
 <div class="auth-sub">Mô phỏng GPA &amp; Học phí cá nhân</div>
 </div>
 <div class="auth-tabs" id="auth-tabs" data-mode="login" role="tablist">
@@ -4746,8 +4750,8 @@ $('ai-apply-btn')?.addEventListener('click',()=>{
 });
 
 function runIntroSplash(syncPromise){
- const splash=$('splash'),dogWrap=$('splash-dog-wrap'),dogSvg=$('splash-dog'),brand=$('splash-brand');
- if(!splash||!dogWrap||!dogSvg||!brand){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing');splash?.remove();return}
+ const splash=$('splash');
+ if(!splash){releaseSplashDigits();document.body.classList.remove('has-splash','is-revealing');return}
  let finished=false;
  const cleanup=()=>{
   if(finished)return;
@@ -4761,53 +4765,25 @@ function runIntroSplash(syncPromise){
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const minHoldMs=seenInSession?130:480,maxHoldMs=seenInSession?240:680;
- const chStaggerMs=seenInSession?26:45;
- const coilWaitMs=seenInSession?240:380,doneWaitMs=seenInSession?440:700;
- const chars=Array.from(brand.querySelectorAll('.sp-ch'));
- const totalCh=chars.length;
- chars.forEach((el,i)=>{
-  const revIdx=totalCh-1-i;
-  el.style.setProperty('--cdelay',(revIdx*chStaggerMs)+'ms');
- });
- const lines=Array.from(dogSvg.querySelectorAll('.sp-line'));
- lines.forEach(el=>{
-  let len=180;
-  try{len=Math.max(4,el.getTotalLength())}catch(e){}
-  const ord=Number(el.dataset.order||0);
-  el.style.setProperty('--len',(len+1).toFixed(1));
-  el.style.setProperty('--rdelay',(ord*(seenInSession?40:65))+'ms');
-  el.style.setProperty('--rdur',(ord===3?(seenInSession?170:260):(seenInSession?110:170))+'ms');
- });
+ const minHoldMs=seenInSession?180:540,maxHoldMs=seenInSession?320:760;
+ splash.style.setProperty('--sp-dur',minHoldMs+'ms');
  let syncDone=!autoSyncEnabled,started=false;
  Promise.resolve(syncPromise).finally(()=>{syncDone=true});
  const t0=performance.now();
- const failsafe=setTimeout(cleanup,maxHoldMs+1300);
- function beginUnravel(){
+ const failsafe=setTimeout(cleanup,maxHoldMs+900);
+ function beginReveal(){
   if(started||finished)return;
   started=true;
-  splash.classList.add('is-unravel');
-  const dogDelay=totalCh*chStaggerMs+20;
-  setTimeout(()=>{
-   if(finished)return;
-   const wrapRect=dogWrap.getBoundingClientRect();
-   const dx=window.innerWidth/2-(wrapRect.left+wrapRect.width/2);
-   dogWrap.style.transform=`translate3d(${dx.toFixed(2)}px,0,0) scale(.88)`;
-   splash.classList.add('is-coil');
-   releaseSplashDigits();
-  },dogDelay);
-  setTimeout(()=>{
-   if(finished)return;
-   splash.classList.add('is-dot','is-reveal');
-   splash.style.pointerEvents='none';
-   document.body.classList.add('is-revealing');
-  },dogDelay+coilWaitMs);
-  setTimeout(()=>{clearTimeout(failsafe);cleanup()},dogDelay+doneWaitMs);
+  releaseSplashDigits();
+  splash.style.pointerEvents='none';
+  splash.classList.add('is-reveal');
+  document.body.classList.add('is-revealing');
+  setTimeout(()=>{clearTimeout(failsafe);cleanup()},340);
  }
  function waitHold(now){
   if(finished||started)return;
   const elapsed=now-t0;
-  if((elapsed>=minHoldMs&&syncDone)||elapsed>=maxHoldMs){beginUnravel();return}
+  if((elapsed>=minHoldMs&&syncDone)||elapsed>=maxHoldMs){beginReveal();return}
   requestAnimationFrame(waitHold);
  }
  requestAnimationFrame(waitHold);
