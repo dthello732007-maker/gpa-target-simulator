@@ -285,6 +285,16 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     </div>
   </section>
 
+  <section class="card" id="not-admin-card" hidden>
+    <div class="card-h">
+      <div>
+        <h2>Bạn không có quyền quản trị</h2>
+        <p class="mute" id="not-admin-desc">Tài khoản này không được phép chỉnh sửa cấu hình hoặc xem lịch sử quản trị.</p>
+      </div>
+      <button type="button" class="btn danger" id="btn-logout-denied">Đăng xuất</button>
+    </div>
+  </section>
+
   <!-- ========== TAB HỌC PHÍ ========== -->
   <section id="panel-tuition" class="panel" role="tabpanel" aria-labelledby="tab-tuition" data-key="tuition">
     <div class="card">
@@ -580,6 +590,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   });
   let activeKey = 'tuition';
   let session = null;
+  let adminStatus = 'guest'; // 'guest' | 'checking' | 'admin' | 'denied' | 'missing_rpc'
 
   /* ---------- Tiện ích UI ---------- */
   function el(tag, props = {}, children = []) {
@@ -626,6 +637,38 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     try { if (s) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_SESSION_KEY); } catch {}
   }
   function hasCloud() { return Boolean(session?.cloud?.userId && session?.cloud?.accessToken); }
+  function isAdminAllowed() { return hasCloud() && adminStatus === 'admin'; }
+  async function checkAdminRole() {
+    if (!hasCloud()) { adminStatus = 'guest'; updateAuthUI(); return false; }
+    adminStatus = 'checking';
+    updateAuthUI();
+    try {
+      const token = await ensureToken();
+      if (!token) { adminStatus = 'guest'; updateAuthUI(); return false; }
+      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/is_admin`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: '{}',
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const data = await res.json().catch(() => false);
+        adminStatus = data === true ? 'admin' : 'denied';
+      } else {
+        const err = await res.json().catch(() => ({}));
+        const msg = String(err.message || err.code || '');
+        if (res.status === 404 || /PGRST202|is_admin/i.test(msg)) {
+          adminStatus = 'missing_rpc';
+        } else {
+          adminStatus = 'denied';
+        }
+      }
+    } catch {
+      adminStatus = 'denied';
+    }
+    updateAuthUI();
+    return adminStatus === 'admin';
+  }
   function getOAuthRedirectUrl() { return location.origin + location.pathname; }
   function parseOAuthCallback() {
     const hp = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
@@ -677,13 +720,22 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
   function updateAuthUI() {
     const on = hasCloud();
+    const allow = isAdminAllowed();
     const labelParts = on ? [session.displayName, session.email].filter((v, i, a) => v && a.indexOf(v) === i) : [];
     $('hdr-user').textContent = on ? (labelParts.length ? labelParts.join(' · ') : 'Tài khoản') : 'Chưa đăng nhập · chỉ xem';
     $('hdr-user').title = on ? `User ID: ${session.cloud.userId}` : '';
     $('btn-google-login').hidden = on;
     $('btn-logout').hidden = !on;
     $('login-card').hidden = on;
-    document.querySelectorAll('[data-editor],[data-history]').forEach(n => { n.hidden = !on; });
+    const deniedCard = $('not-admin-card');
+    if (deniedCard) deniedCard.hidden = !(on && (adminStatus === 'denied' || adminStatus === 'missing_rpc'));
+    const deniedDesc = $('not-admin-desc');
+    if (deniedDesc) {
+      deniedDesc.textContent = adminStatus === 'missing_rpc'
+        ? 'Chưa có hàm SQL is_admin() trên Supabase. Hãy thay <YOUR_ADMIN_USER_ID> và chạy supabase/migrations/app_config_is_admin.sql rồi tải lại trang.'
+        : 'Tài khoản này không được phép chỉnh sửa cấu hình hoặc xem lịch sử quản trị.';
+    }
+    document.querySelectorAll('[data-editor],[data-history]').forEach(n => { n.hidden = !allow; });
     KEYS.forEach(updateSeedButton);
     updateBar();
   }
@@ -728,7 +780,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
   function updateSeedButton(key) {
     const b = panel(key).querySelector(`[data-seed="${key}"]`);
-    if (b) b.hidden = !(hasCloud() && state[key].reachable && state[key].version === 0);
+    if (b) b.hidden = !(isAdminAllowed() && state[key].reachable && state[key].version === 0);
   }
 
   /* ---------- Form HỌC PHÍ ---------- */
@@ -1205,7 +1257,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 
   function updateBar() {
     const st = state[activeKey];
-    const show = hasCloud() && st.dirty;
+    const show = isAdminAllowed() && st.dirty;
     $('action-bar').hidden = !show;
     document.body.classList.toggle('has-bar', show);
     $('btn-publish').disabled = !st.pending || !st.reachable;
@@ -1367,6 +1419,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   async function loadHistory(key) {
     const list = q(key, '[data-history-list]');
     list.replaceChildren();
+    if (!isAdminAllowed()) return;
     const token = await ensureToken();
     if (!token) { list.appendChild(el('li', { class: 'mute', text: 'Đăng nhập tài khoản quản trị để xem lịch sử.' })); return; }
     try {
@@ -1414,11 +1467,19 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   /* ---------- Sự kiện chung ---------- */
   $('btn-google-login').addEventListener('click', googleLogin);
   $('btn-google-login-2').addEventListener('click', googleLogin);
-  $('btn-logout').addEventListener('click', () => {
+  function doLogout() {
     saveSession(null);
+    adminStatus = 'guest';
     updateAuthUI();
-    KEYS.forEach(loadHistory);
-  });
+    KEYS.forEach(k => {
+      state[k].dirty = false; state[k].pending = null; state[k].restore = null;
+      q(k, '[data-history-list]')?.replaceChildren();
+      updateMeta(k);
+    });
+    updateBar();
+  }
+  $('btn-logout').addEventListener('click', doLogout);
+  $('btn-logout-denied')?.addEventListener('click', doLogout);
   const hdrEl = $('admin-hdr');
   let hdrScrollRaf = 0;
   const syncHdrScroll = () => { if (hdrEl) hdrEl.classList.toggle('is-scrolled', window.scrollY > 8); };
@@ -1441,7 +1502,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     session = loadSession();
     const initial = String(location.hash || '').replace('#', '');
     setTab(KEYS.includes(initial) ? initial : 'tuition');
-    updateAuthUI();
+    await checkAdminRole();
     await loadAll();
   })();
 })();
