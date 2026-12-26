@@ -162,8 +162,12 @@ Deno.serve(async (req: Request) => {
       return jsonResp({ error: INVALID_LOGIN_MSG }, 401, origin);
     }
 
-    // Đăng nhập thành công => xóa bộ đếm lỗi của cặp (IP + username)
-    await admin.rpc('reset_auth_rate_limit', { p_key: userKey });
+    // Đăng nhập thành công => xóa bộ đếm lỗi ở nền (không bắt người dùng chờ)
+    const resetTask = admin.rpc('reset_auth_rate_limit', { p_key: userKey }).then(() => {}, () => {});
+    const rt = (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } }).EdgeRuntime;
+    if (typeof rt?.waitUntil === 'function') {
+      rt.waitUntil(resetTask);
+    }
 
     // Trả phiên đăng nhập kèm user.email sau khi xác thực mật khẩu đúng
     return jsonResp({

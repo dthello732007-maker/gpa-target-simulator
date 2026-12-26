@@ -3495,7 +3495,7 @@ async function cloudAuthReq(path,body,token){
 async function callUsernameAuth(payload){
  const cfg=getCloudCfg();
  if(!cfg)throw new Error('Chưa cấu hình Supabase.');
- const res=await fetch(`${cfg.url}/functions/v1/username-auth`,{
+ const res=await fetch(`${cfg.url}/functions/v1/username-auth?forceFunctionRegion=eu-west-1`,{
   method:'POST',
   headers:{apikey:cfg.anonKey,'Content-Type':'application/json'},
   body:JSON.stringify(payload)
@@ -3593,21 +3593,39 @@ function scheduleCloudSave(){
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>pushCloudWorkspace(),800);
 }
-async function pullCloudWorkspace({silent=true,isInitial=false}={}){
+async function fetchCloudWorkspaceRow(userId,token){
+ const cfg=getCloudCfg();
+ if(!cfg||!userId||!token)return{ok:false,row:null};
+ try{
+  const uid=encodeURIComponent(userId);
+  const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?user_id=eq.${uid}&select=username,display_name,courses_json,ui_state_json,updated_at`,{
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token}
+  });
+  if(!res.ok)return{ok:false,row:null};
+  const rows=await res.json();
+  return{ok:true,row:Array.isArray(rows)?(rows[0]||null):null};
+ }catch(e){return{ok:false,row:null}}
+}
+async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}={}){
  if(!isCloudSession()||cloudPulling)return false;
  const cfg=getCloudCfg();if(!cfg)return false;
  cloudPulling=true;
  cloudSyncState='syncing';updateCloudBadgeUI();
  try{
-  const token=await ensureCloudToken();
-  if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
-  const uid=encodeURIComponent(currentSession.cloud.userId);
-  const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?user_id=eq.${uid}&select=username,display_name,courses_json,ui_state_json,updated_at`,{
-   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token}
-  });
-  if(!res.ok)throw new Error(`HTTP ${res.status}`);
-  const rows=await res.json();
-  const row=Array.isArray(rows)?rows[0]:null;
+  let row;
+  if(prefetched&&prefetched.ok===true){
+   row=prefetched.row;
+  }else{
+   const token=await ensureCloudToken();
+   if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
+   const uid=encodeURIComponent(currentSession.cloud.userId);
+   const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?user_id=eq.${uid}&select=username,display_name,courses_json,ui_state_json,updated_at`,{
+    headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token}
+   });
+   if(!res.ok)throw new Error(`HTTP ${res.status}`);
+   const rows=await res.json();
+   row=Array.isArray(rows)?rows[0]:null;
+  }
   if(!row){
    cloudPulling=false;
    await pushCloudWorkspace();
@@ -3758,7 +3776,7 @@ function setAuthBusy(btnId,busy,busyText,idleText){
  btn.disabled=busy;
  btn.textContent=busy?busyText:idleText;
 }
-function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}={}){
+function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false,prefetchedCloud=null}={}){
  persistSession(session);
  loadCourseDataForSession();
  restoreUiState();
@@ -3781,18 +3799,18 @@ function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}
    scheduleNavIndicator(false);
    triggerPanelEnter($('view-calc'));
    if(canUseGoogleSheet()){
-    if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true}).finally(()=>syncFromSheet());
+    if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true,prefetched:prefetchedCloud}).finally(()=>syncFromSheet());
     else if(pushCloud&&isCloudSession())pushCloudWorkspace().finally(()=>syncFromSheet());
     else syncFromSheet();
    }else if(pushCloud&&isCloudSession())pushCloudWorkspace();
-   else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true});
+   else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true,prefetched:prefetchedCloud});
   },220);
  }else{
   if(authEl)authEl.hidden=true;
   document.body.classList.remove('is-auth');
   scheduleNavIndicator(false);
   if(pushCloud&&isCloudSession())pushCloudWorkspace();
-  else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:true,isInitial:false});
+  else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:true,isInitial:false,prefetched:prefetchedCloud});
  }
  if(typeof renderSiteBanner==='function')renderSiteBanner();
 }
@@ -3953,15 +3971,17 @@ async function finishGoogleOAuth(oauth){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),15000);
  try{
-  const res=await fetch(`${cfg.url}/auth/v1/user`,{
-   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+oauth.accessToken},
-   signal:controller.signal
-  });
+  const [res,adminRes]=await Promise.all([
+   fetch(`${cfg.url}/auth/v1/user`,{
+    headers:{apikey:cfg.anonKey,Authorization:'Bearer '+oauth.accessToken},
+    signal:controller.signal
+   }),
+   checkServerIsAdmin(oauth.accessToken)
+  ]);
   let user={};try{user=await res.json()}catch(e){}
   if(!res.ok||!user?.id)throw new Error(mapCloudAuthErr(user.msg||user.error_description||user.message||`HTTP ${res.status}`));
   const meta=user.user_metadata||{};
   const email=String(user.email||'').trim().toLowerCase();
-  const adminRes=await checkServerIsAdmin(oauth.accessToken);
   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===user.id);
   const rawUser=String(meta.user_name||meta.preferred_username||email.split('@')[0]||('g_'+String(user.id).slice(0,8))).toLowerCase().replace(/[^a-z0-9._-]/g,'');
   const username=isOwner?OWNER_USER:(rawUser||('g_'+String(user.id).slice(0,8)));
@@ -4098,8 +4118,10 @@ secForm?.addEventListener('submit',async e=>{
  if(hit){hit.cred=await derivePasswordHash(p1);saveRegisteredUsers(users);secDialog.close();showSaveToast('Đã đổi mật khẩu thành công')}
  else{$('sec-err').textContent='Không tìm thấy tài khoản cục bộ.'}
 });
+let loginInFlight=false;
 $('auth-login-form')?.addEventListener('submit',async e=>{
  e.preventDefault();
+ if(loginInFlight)return;
  const rawU=($('auth-user').value||'').trim().toLowerCase();
  const pw=$('auth-pass').value||'';
  if(!rawU||!pw){showAuthErr('auth-login-err','Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');return}
@@ -4108,6 +4130,7 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
  if(rawU===OWNER_USER){
   if(getCloudCfg()){
    // Owner được xác thực qua Supabase (server-side), KHÔNG so sánh mật khẩu ở client nữa.
+   loginInFlight=true;
    setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
    showAuthErr('auth-login-err','');
    try{
@@ -4115,7 +4138,7 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     if(!cloud){recordLoginFail();showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return}
     recordLoginSuccess();
     enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss',cloud},true,{pullCloud:true});
-   }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
+   }finally{loginInFlight=false;setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
    return;
   }
   // Không có cấu hình cloud: lưu mật khẩu owner cục bộ (có salt), KHÔNG có giá trị mặc định hard-code.
@@ -4135,6 +4158,7 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
   return;
  }
  if(getCloudCfg()){
+  loginInFlight=true;
   setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
   showAuthErr('auth-login-err','');
   try{
@@ -4143,7 +4167,10 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     ?await cloudAuthReq('token?grant_type=password',{email:rawU,password:pw})
     :await callUsernameAuth({action:'login',username:rawU,password:pw});
    const meta=data.user?.user_metadata||{};
-   const adminRes=await checkServerIsAdmin(data.access_token);
+   const [adminRes,prefetchedCloud]=await Promise.all([
+    checkServerIsAdmin(data.access_token),
+    fetchCloudWorkspaceRow(data.user.id,data.access_token)
+   ]);
    const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
    const uname=isOwner?OWNER_USER:(meta.username||rawU.split('@')[0]).trim().toLowerCase();
    const displayName=(meta.display_name||(isOwner?'BigBoss':uname)).trim();
@@ -4154,11 +4181,11 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    recordLoginSuccess();
-   enterWorkspace(session,true,{pullCloud:true});
+   enterWorkspace(session,true,{pullCloud:true,prefetchedCloud});
   }catch(err){
    recordLoginFail();
    showAuthErr('auth-login-err',err.message||'Tên đăng nhập hoặc mật khẩu không đúng.');
-  }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
+  }finally{loginInFlight=false;setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
   return;
  }
  const found=loadRegisteredUsers().find(x=>x.u===rawU||(x.email&&x.email===rawU));
