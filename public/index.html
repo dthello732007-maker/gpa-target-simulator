@@ -1947,8 +1947,11 @@ function setControlValue(select,value){select.value=value;select.dispatchEvent(n
 let openDropdown=null;
 document.addEventListener('pointerdown',e=>{if(openDropdown&&!openDropdown.root.contains(e.target))openDropdown.close(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openDropdown){e.preventDefault();openDropdown.close(true)}});
-window.addEventListener('resize',()=>openDropdown?.place());
-window.addEventListener('scroll',()=>openDropdown?.place(),true);
+function debounceFn(fn,ms){let t=0;return function(...a){clearTimeout(t);t=setTimeout(()=>fn.apply(this,a),ms)}}
+let ddPlaceRaf=0;
+function scheduleDropdownPlace(){if(!openDropdown)return;cancelAnimationFrame(ddPlaceRaf);ddPlaceRaf=requestAnimationFrame(()=>openDropdown?.place())}
+window.addEventListener('resize',scheduleDropdownPlace,{passive:true});
+window.addEventListener('scroll',scheduleDropdownPlace,{capture:true,passive:true});
 function setupDropdown(selectId,label){
  const select=$(selectId),root=$(selectId+'-dropdown'),trigger=$(selectId+'-trigger'),value=$(selectId+'-value'),list=$(selectId+'-list'),options=[];
  let active=select.selectedIndex,typed='',typeTimer=0;
@@ -2143,8 +2146,8 @@ cselectMenu.addEventListener('keydown',e=>{
 document.addEventListener('pointerdown',e=>{
  if(cselectActive&&!cselectMenu.contains(e.target)&&!cselectActive.btn.contains(e.target))closeCustomSelectMenu(false);
 });
-window.addEventListener('resize',()=>closeCustomSelectMenu(false));
-window.addEventListener('scroll',e=>{if(cselectActive&&e.target!==cselectMenu&&!cselectMenu.contains(e.target)&&Date.now()-cselectOpenedAt>200&&Math.abs(window.scrollY-cselectScrollY)>24)closeCustomSelectMenu(false)},true);
+window.addEventListener('resize',()=>closeCustomSelectMenu(false),{passive:true});
+window.addEventListener('scroll',e=>{if(cselectActive&&e.target!==cselectMenu&&!cselectMenu.contains(e.target)&&Date.now()-cselectOpenedAt>200&&Math.abs(window.scrollY-cselectScrollY)>24)closeCustomSelectMenu(false)},{capture:true,passive:true});
 function enhanceCustomSelects(root=document){
  root.querySelectorAll('select[data-cselect]').forEach(sel=>{
   if(sel._cbtn&&sel._cbtn.isConnected){syncCustomSelect(sel);return}
@@ -2427,10 +2430,11 @@ document.addEventListener('input',e=>{const t=e.target,c=D[$('ky').value],q=t.da
  if(q.j){userEditedInSession=true;c[q.j].d=t.value===''?'':String(Math.min(10,Math.max(0,+t.value)));calc()}
  else if(q.l){userEditedInSession=true;c[q.l].d=t.value===''?'':String(MIN[t.value]);draw()}
  else if(q.on){c[q.on].off=!t.checked;draw()}
- else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;const tagEl=t.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(c[q.n],+q.n);calc()}
+ else if(q.n){userEditedInSession=true;c[q.n].n=t.value;t.title=t.value;debouncedCourseNameSync(t,c[q.n],+q.n)}
  else if(q.c){userEditedInSession=true;c[q.c].c=Math.max(1,Math.round(+t.value)||1);calc()}
  else if(q.k){c[q.k].k=t.value;calc()}
  else if(t.id=='ky'){saveUiState();draw();const r=$('rows');if(r){r.classList.remove('is-swap');void r.offsetWidth;r.classList.add('is-swap')}}else if(t.id==='target')return;else{if(t.id==='mode'||t.id==='plan'||t.id==='floor')saveUiState();calc()}});
+const debouncedCourseNameSync=debounceFn((inp,item,idx)=>{const tagEl=inp.parentElement?.querySelector('.tag');if(tagEl)tagEl.outerHTML=tags(item,idx);calc()},120);
 const TAG_CYCLE=['Bắt buộc','Kỳ xuân','Kỳ hè','Tự chọn'];
 document.addEventListener('click',e=>{const t=e.target,i=+$('ky').value,q=t.dataset;
  if(q.del){userEditedInSession=true;removed=[i,+q.del,D[i].splice(+q.del,1)[0]];$('undo').hidden=false;draw()}
@@ -2821,7 +2825,8 @@ function syncCurFilterUI(){
  document.querySelectorAll('[data-cur-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.curFilter===curFilter)));
 }
 document.querySelectorAll('.nav-tab[data-tab]').forEach(btn=>btn.addEventListener('click',()=>setActiveTab(btn.dataset.tab,true)));
-$('cur-search')?.addEventListener('input',e=>{curSearchText=e.target.value;saveUiState();renderCurriculum(false)});
+const debouncedCurSearch=debounceFn(()=>{saveUiState();renderCurriculum(false)},140);
+$('cur-search')?.addEventListener('input',e=>{curSearchText=e.target.value;debouncedCurSearch()});
 $('cur-search-clear')?.addEventListener('click',()=>{
  const inp=$('cur-search');if(!inp)return;
  inp.value='';curSearchText='';inp.focus();saveUiState();renderCurriculum(true);
@@ -3221,16 +3226,17 @@ document.querySelector('.tu-presets')?.addEventListener('click',e=>{
   saveUiState();renderTuition();
  }
 });
+const debouncedTuitionUpdate=debounceFn(()=>{saveUiState();renderTuition()},120);
 $('tu-price')?.addEventListener('input',e=>{
  const digits=String(e.target.value||'').replace(/[^0-9]/g,'');
  tuitionState.price=digits?Number(digits):0;
- saveUiState();renderTuition();
+ debouncedTuitionUpdate();
 });
 $('tu-price')?.addEventListener('focus',e=>e.target.select());
 $('tu-price')?.addEventListener('blur',()=>{syncTuitionPriceInputs()});
 $('tu-hlhp')?.addEventListener('input',e=>{
  const v=Number(String(e.target.value||'').replace(',','.'));
- if(Number.isFinite(v)&&v>0&&v<=5){tuitionState.hlhp=v;saveUiState();renderTuition()}
+ if(Number.isFinite(v)&&v>0&&v<=5){tuitionState.hlhp=v;debouncedTuitionUpdate()}
 });
 $('tu-sem-rail')?.addEventListener('click',e=>{
  const btn=e.target.closest('[data-tu-sem]');
@@ -4757,7 +4763,7 @@ if(_oauthInfo){
  toastReady=true;
  runIntroSplash(Promise.resolve());
 }
-setInterval(()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})},60000);
+setInterval(()=>{if(document.hidden)return;syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})},60000);
 window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
 /* === Cấu hình từ Supabase (key tuition | site | prompts): nạp nền, áp dụng ngay trong phiên === */
