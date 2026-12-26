@@ -604,7 +604,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 .ai-mode-tab.is-active{background:var(--card);color:var(--acc);box-shadow:0 2px 0 var(--line-deep)}
 .ai-pane{display:flex;flex-direction:column;gap:10px}
 .ai-pane[hidden]{display:none!important}
-.ai-scan-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--card) 82%,transparent);text-align:center}
+.ai-scan-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--card) 82%,transparent);text-align:center;transition:border-color .15s ease,background-color .15s ease}
+.ai-scan-drop.is-drag{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
 .ai-scan-drop .ai-scan-actions{justify-content:center}
 .topup-badge{position:absolute;top:-8px;right:10px;padding:2px 8px;border-radius:999px;background:var(--cta);color:#fff;font-size:10px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
 .topup-pkg-cr{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:19px;font-weight:900;color:var(--acc);line-height:1.1}
@@ -1468,8 +1469,8 @@ summary:active,.ai-rev-del:active,.x:active,.tu-cart-chip button:active,.tu-cat-
 <div class="ai-pane" id="ai-pane-scan" role="tabpanel">
 <div class="ai-scan-card" id="ai-scan-card">
 <div class="ai-scan-head"><span class="ai-scan-title">Quét bảng điểm bằng AI</span><span class="ai-quota-wrap"><span class="ai-quota-pill" id="ai-scan-quota">3/3 lượt · 24h</span><button type="button" class="ai-topup-btn" id="ai-topup-open" hidden>+ Nạp thêm</button></span></div>
-<div class="ai-scan-drop">
-<p class="ai-scan-note">Chọn tối đa <b>4 ảnh</b> (không cần API Key).<br>Mẹo: cắt gọn vùng bảng môn, tránh lộ MSSV / CCCD.</p>
+<div class="ai-scan-drop" id="ai-scan-drop">
+<p class="ai-scan-note">Chọn, <b>kéo thả</b> hoặc <b>dán ảnh (Ctrl+V)</b> · tối đa <b>4 ảnh</b>.<br>Mẹo: cắt gọn vùng bảng môn, tránh lộ MSSV / CCCD.</p>
 <div class="ai-scan-actions">
 <button type="button" class="ai-chip-btn" id="ai-scan-pick">🖼 Chọn ảnh (0/4)</button>
 <input type="file" id="ai-scan-input" accept="image/*" multiple hidden>
@@ -4372,8 +4373,10 @@ $('ai-scan-pick')?.addEventListener('click',()=>{
  if(!isCloudSession()){$('ai-err-1').textContent='Hãy đăng nhập tài khoản để dùng 3 lượt quét ảnh AI/24h (hoặc dùng nút Copy Prompt cho ChatGPT miễn phí bên dưới).';return}
  $('ai-scan-input').value='';$('ai-scan-input').click();
 });
-$('ai-scan-input')?.addEventListener('change',async e=>{
- const files=Array.from(e.target.files||[]).filter(f=>/^image\//.test(f.type||''));
+async function addAiScanFiles(fileList){
+ if(!isCloudSession()){$('ai-err-1').textContent='Hãy đăng nhập tài khoản để dùng 3 lượt quét ảnh AI/24h (hoặc dùng nút Copy Prompt cho ChatGPT miễn phí bên dưới).';return}
+ if(!siteFeature('aiScan')){$('ai-err-1').textContent='Tính năng quét ảnh AI đang tạm bảo trì. Bạn hãy dùng tab Dán / ChatGPT.';return}
+ const files=Array.from(fileList||[]).filter(f=>f&&/^image\//.test(f.type||''));
  if(!files.length)return;
  $('ai-err-1').textContent='';
  const room=Math.max(0,AI_SCAN_MAX-aiScanFiles.length);
@@ -4387,6 +4390,22 @@ $('ai-scan-input')?.addEventListener('change',async e=>{
   }catch(err){$('ai-err-1').textContent='Có ảnh không đọc được, hãy thử chọn ảnh khác.'}
  }
  updateAiScanUI();
+}
+$('ai-scan-input')?.addEventListener('change',e=>{addAiScanFiles(e.target.files)});
+const aiDropEl=$('ai-scan-drop');
+if(aiDropEl){
+ ['dragenter','dragover'].forEach(ev=>aiDropEl.addEventListener(ev,e=>{e.preventDefault();aiDropEl.classList.add('is-drag')}));
+ ['dragleave','drop'].forEach(ev=>aiDropEl.addEventListener(ev,e=>{e.preventDefault();aiDropEl.classList.remove('is-drag')}));
+ aiDropEl.addEventListener('drop',e=>{addAiScanFiles(e.dataTransfer?.files)});
+}
+document.addEventListener('paste',e=>{
+ if(!aiDialog?.open||aiInputTab!=='scan'||!$('ai-step-1')||$('ai-step-1').hidden)return;
+ const items=Array.from(e.clipboardData?.items||[]);
+ const imgFiles=items.filter(it=>it.kind==='file'&&/^image\//.test(it.type||'')).map(it=>it.getAsFile()).filter(Boolean);
+ const fallbackFiles=imgFiles.length?imgFiles:Array.from(e.clipboardData?.files||[]).filter(f=>/^image\//.test(f.type||''));
+ if(!fallbackFiles.length)return;
+ e.preventDefault();
+ addAiScanFiles(fallbackFiles);
 });
 $('ai-scan-thumbs')?.addEventListener('click',e=>{
  const rm=e.target.closest('[data-ai-scan-rm]');

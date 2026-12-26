@@ -421,7 +421,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
             <div class="bn-section-h"><span class="bn-section-t">2. Ảnh đính kèm (tùy chọn)</span><span class="mute">PNG/JPG/WebP/GIF · tối đa 5 MB</span></div>
             <label class="bn-drop" id="s-img-drop">
               <input type="file" id="s-img-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Chọn ảnh thông báo">
-              <span class="bn-drop-title">📷 Chọn ảnh từ máy hoặc kéo thả vào đây</span>
+              <span class="bn-drop-title">📷 Chọn ảnh, kéo thả hoặc dán (Ctrl+V) vào đây</span>
               <span class="mute">Ảnh tải lên Supabase Storage (<code>site-assets</code>), chỉ admin được ghi.</span>
             </label>
             <div class="bn-upload-status" id="s-img-status" hidden></div>
@@ -1252,6 +1252,15 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     ['dragleave', 'drop'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.remove('is-drag'); }));
     dropEl.addEventListener('drop', e => { uploadBannerImage(e.dataTransfer?.files?.[0]); });
   }
+  document.addEventListener('paste', e => {
+    if (activeKey !== 'site' || !isAdminAllowed()) return;
+    const items = Array.from(e.clipboardData?.items || []);
+    const imgItem = items.find(it => it.kind === 'file' && /^image\//.test(it.type || ''));
+    const file = imgItem ? imgItem.getAsFile() : Array.from(e.clipboardData?.files || []).find(f => /^image\//.test(f.type || ''));
+    if (!file) return;
+    e.preventDefault();
+    uploadBannerImage(file);
+  });
 
   /* ---------- Form PROMPTS ---------- */
   function fillPrompts(cfg) {
