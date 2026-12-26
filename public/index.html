@@ -3518,10 +3518,55 @@ async function checkServerIsAdmin(accessToken){
   return typeof val==='boolean'?val:null;
  }catch(e){return null}
 }
+const ADMIN_ROLE_CACHE_KEY='gpa-admin-role-v1';
+function loadAdminRoleCache(){try{const o=JSON.parse(localStorage.getItem(ADMIN_ROLE_CACHE_KEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function getCachedAdminRole(userId){
+ if(!userId)return null;
+ const v=loadAdminRoleCache()[userId];
+ return typeof v==='boolean'?v:null;
+}
+function setCachedAdminRole(userId,isAdmin){
+ if(!userId||typeof isAdmin!=='boolean')return;
+ try{const m=loadAdminRoleCache();m[userId]=isAdmin;localStorage.setItem(ADMIN_ROLE_CACHE_KEY,JSON.stringify(m))}catch(e){}
+}
+async function verifyAdminRoleInBackground(userId,accessToken){
+ if(!userId||!accessToken)return null;
+ const adminRes=await checkServerIsAdmin(accessToken);
+ if(adminRes===null)return null;
+ setCachedAdminRole(userId,adminRes);
+ if(!currentSession||currentSession.cloud?.userId!==userId)return adminRes;
+ if(adminRes===true&&currentSession.role!=='owner'){
+  currentSession={...currentSession,role:'owner',username:OWNER_USER};
+  try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(currentSession))}catch(e){}
+  applyUserBranding();draw();
+ }else if(adminRes===false&&currentSession.role==='owner'){
+  const fallbackU=('u_'+String(userId).slice(0,8)).toLowerCase();
+  currentSession={...currentSession,role:'user',username:fallbackU};
+  try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(currentSession))}catch(e){}
+  applyUserBranding();draw();
+ }
+ return adminRes;
+}
+async function loginWithUsernameFast(username,password){
+ const u=String(username||'').trim().toLowerCase();
+ const cachedEmail=String(loadEmailMap()[u]||'').trim().toLowerCase();
+ if(cachedEmail&&cachedEmail.includes('@')){
+  try{
+   const direct=await cloudAuthReq('token?grant_type=password',{email:cachedEmail,password});
+   if(direct?.access_token&&direct?.user?.id){
+    rememberUserEmail(u,direct.user.email||cachedEmail);
+    return direct;
+   }
+  }catch(e){}
+ }
+ const data=await callUsernameAuth({action:'login',username:u,password});
+ if(data?.user?.email)rememberUserEmail(u,data.user.email);
+ return data;
+}
 async function connectOwnerCloud(pw){
  if(!getCloudCfg())return null;
  try{
-  const data=await callUsernameAuth({action:'login',username:OWNER_USER,password:pw});
+  const data=await loginWithUsernameFast(OWNER_USER,pw);
   if(data?.access_token&&data?.user?.id){
    return{
     userId:data.user.id,
@@ -3553,17 +3598,20 @@ async function ensureCloudToken(){
  }catch(e){console.error('Không thể làm mới phiên đám mây.',e)}
  return c.accessToken||null;
 }
+let cloudSyncEpoch=0,cloudInitialPullPending=false;
 async function pushCloudWorkspace(){
- if(!isCloudSession())return false;
+ if(!isCloudSession()||cloudPulling||cloudInitialPullPending)return false;
  const cfg=getCloudCfg();if(!cfg)return false;
+ const myEpoch=cloudSyncEpoch,myUserId=currentSession.cloud.userId,myUsername=currentSession.username;
  cloudSyncState='syncing';updateCloudBadgeUI();
  try{
   const token=await ensureCloudToken();
   if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
+  if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId||cloudPulling||cloudInitialPullPending)return false;
   const nowIso=new Date().toISOString();
   const payload={
-   user_id:currentSession.cloud.userId,
-   username:currentSession.username,
+   user_id:myUserId,
+   username:myUsername,
    display_name:currentSession.displayName,
    courses_json:D,
    ui_state_json:buildUiStatePayload(),
@@ -3578,10 +3626,12 @@ async function pushCloudWorkspace(){
   let res=await postWs(payload);
   if(!res.ok&&res.status===400&&payload.email){delete payload.email;res=await postWs(payload)}
   if(!res.ok)throw new Error(`HTTP ${res.status}`);
-  try{localStorage.setItem('gpa-cloud-ts:'+currentSession.username,nowIso)}catch(e){}
+  if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId)return false;
+  try{localStorage.setItem('gpa-cloud-ts:'+myUsername,nowIso)}catch(e){}
   cloudSyncState='ok';updateCloudBadgeUI();
   return true;
  }catch(e){
+  if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId)return false;
   cloudSyncState=navigator.onLine===false?'offline':'err';
   updateCloudBadgeUI();
   console.error('Không thể lưu dữ liệu lên đám mây.',e);
@@ -3589,7 +3639,7 @@ async function pushCloudWorkspace(){
  }
 }
 function scheduleCloudSave(){
- if(!isCloudSession())return;
+ if(!isCloudSession()||cloudPulling||cloudInitialPullPending)return;
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>pushCloudWorkspace(),800);
 }
@@ -3609,6 +3659,7 @@ async function fetchCloudWorkspaceRow(userId,token){
 async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}={}){
  if(!isCloudSession()||cloudPulling)return false;
  const cfg=getCloudCfg();if(!cfg)return false;
+ const myEpoch=cloudSyncEpoch,myUserId=currentSession.cloud.userId,myUsername=currentSession.username;
  cloudPulling=true;
  cloudSyncState='syncing';updateCloudBadgeUI();
  try{
@@ -3618,7 +3669,8 @@ async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}=
   }else{
    const token=await ensureCloudToken();
    if(!token)throw new Error('Thiếu phiên đăng nhập đám mây.');
-   const uid=encodeURIComponent(currentSession.cloud.userId);
+   if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId)return false;
+   const uid=encodeURIComponent(myUserId);
    const res=await fetch(`${cfg.url}/rest/v1/user_workspaces?user_id=eq.${uid}&select=username,display_name,courses_json,ui_state_json,updated_at`,{
     headers:{apikey:cfg.anonKey,Authorization:'Bearer '+token}
    });
@@ -3626,12 +3678,14 @@ async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}=
    const rows=await res.json();
    row=Array.isArray(rows)?rows[0]:null;
   }
+  if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId)return false;
   if(!row){
    cloudPulling=false;
+   cloudInitialPullPending=false;
    await pushCloudWorkspace();
    return true;
   }
-  const localTs=localStorage.getItem('gpa-cloud-ts:'+currentSession.username)||'';
+  const localTs=localStorage.getItem('gpa-cloud-ts:'+myUsername)||'';
   const remoteTs=String(row.updated_at||'');
   const shouldApply=isInitial||!localTs||(remoteTs&&new Date(remoteTs).getTime()>new Date(localTs).getTime());
   if(shouldApply){
@@ -3653,7 +3707,7 @@ async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}=
     persistSession(currentSession);
     applyUserBranding();
    }
-   if(remoteTs)try{localStorage.setItem('gpa-cloud-ts:'+currentSession.username,remoteTs)}catch(e){}
+   if(remoteTs)try{localStorage.setItem('gpa-cloud-ts:'+myUsername,remoteTs)}catch(e){}
    suppressSaveToast=true;
    try{
     setActiveTab(activeTab,false);
@@ -3662,14 +3716,16 @@ async function pullCloudWorkspace({silent=true,isInitial=false,prefetched=null}=
    }finally{suppressSaveToast=false}
    if(!silent)showSaveToast('Đã đồng bộ dữ liệu đám mây');
   }
+  cloudInitialPullPending=false;
   cloudSyncState='ok';updateCloudBadgeUI();
   return true;
  }catch(e){
+  if(myEpoch!==cloudSyncEpoch||currentSession?.cloud?.userId!==myUserId)return false;
   cloudSyncState=navigator.onLine===false?'offline':'err';
   updateCloudBadgeUI();
   console.error('Không thể tải dữ liệu từ đám mây.',e);
   return false;
- }finally{cloudPulling=false}
+ }finally{if(myEpoch===cloudSyncEpoch)cloudPulling=false}
 }
 
 function applyUserBranding(){
@@ -3777,6 +3833,10 @@ function setAuthBusy(btnId,busy,busyText,idleText){
  btn.textContent=busy?busyText:idleText;
 }
 function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false,prefetchedCloud=null}={}){
+ cloudSyncEpoch++;
+ clearTimeout(cloudSaveTimer);
+ cloudPulling=false;
+ cloudInitialPullPending=!!(pullCloud&&session?.cloud?.userId);
  persistSession(session);
  loadCourseDataForSession();
  restoreUiState();
@@ -3982,7 +4042,9 @@ async function finishGoogleOAuth(oauth){
   if(!res.ok||!user?.id)throw new Error(mapCloudAuthErr(user.msg||user.error_description||user.message||`HTTP ${res.status}`));
   const meta=user.user_metadata||{};
   const email=String(user.email||'').trim().toLowerCase();
-  const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===user.id);
+  if(typeof adminRes==='boolean')setCachedAdminRole(user.id,adminRes);
+  const cachedRole=getCachedAdminRole(user.id);
+  const isOwner=adminRes===true||(adminRes===null&&(cachedRole===true||(currentSession?.role==='owner'&&currentSession?.cloud?.userId===user.id)));
   const rawUser=String(meta.user_name||meta.preferred_username||email.split('@')[0]||('g_'+String(user.id).slice(0,8))).toLowerCase().replace(/[^a-z0-9._-]/g,'');
   const username=isOwner?OWNER_USER:(rawUser||('g_'+String(user.id).slice(0,8)));
   const displayName=String(meta.full_name||meta.name||email.split('@')[0]||'Người dùng Google').trim().slice(0,32);
@@ -4138,6 +4200,7 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     if(!cloud){recordLoginFail();showAuthErr('auth-login-err','Tên đăng nhập hoặc mật khẩu không đúng.');return}
     recordLoginSuccess();
     enterWorkspace({role:'owner',username:OWNER_USER,displayName:'BigBoss',cloud},true,{pullCloud:true});
+    verifyAdminRoleInBackground(cloud.userId,cloud.accessToken).catch(()=>{});
    }finally{loginInFlight=false;setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
    return;
   }
@@ -4165,23 +4228,31 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
    const isEmail=rawU.includes('@');
    const data=isEmail
     ?await cloudAuthReq('token?grant_type=password',{email:rawU,password:pw})
-    :await callUsernameAuth({action:'login',username:rawU,password:pw});
+    :await loginWithUsernameFast(rawU,pw);
    const meta=data.user?.user_metadata||{};
-   const [adminRes,prefetchedCloud]=await Promise.all([
-    checkServerIsAdmin(data.access_token),
-    fetchCloudWorkspaceRow(data.user.id,data.access_token)
-   ]);
-   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   const uid=data.user.id;
+   const cachedRole=getCachedAdminRole(uid);
+   let isOwner;
+   let needBgVerify=false;
+   if(cachedRole!==null){
+    isOwner=cachedRole===true;
+    needBgVerify=true;
+   }else{
+    const adminRes=await checkServerIsAdmin(data.access_token);
+    if(typeof adminRes==='boolean')setCachedAdminRole(uid,adminRes);
+    isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===uid);
+   }
    const uname=isOwner?OWNER_USER:(meta.username||rawU.split('@')[0]).trim().toLowerCase();
    const displayName=(meta.display_name||(isOwner?'BigBoss':uname)).trim();
    const sessionEmail=isEmail?rawU:String(data.user?.email||'').trim().toLowerCase();
    if(isEmail)rememberUserEmail(uname,rawU);
    const session={
     role:isOwner?'owner':'user',username:uname,displayName,email:sessionEmail,
-    cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
+    cloud:{userId:uid,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    recordLoginSuccess();
-   enterWorkspace(session,true,{pullCloud:true,prefetchedCloud});
+   enterWorkspace(session,true,{pullCloud:true});
+   if(needBgVerify)verifyAdminRoleInBackground(uid,data.access_token).catch(()=>{});
   }catch(err){
    recordLoginFail();
    showAuthErr('auth-login-err',err.message||'Tên đăng nhập hoặc mật khẩu không đúng.');
@@ -4940,14 +5011,8 @@ if(_oauthInfo){
   ?(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}).finally(()=>syncFromSheet()):syncFromSheet())
   :(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
  if(isCloudSession()){
-  ensureCloudToken().then(tok=>tok?checkServerIsAdmin(tok):null).then(adminRes=>{
-   if(adminRes===true&&currentSession&&currentSession.role!=='owner'){
-    currentSession={...currentSession,role:'owner',username:OWNER_USER};
-    try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(currentSession))}catch(e){}
-    applyUserBranding();
-    draw();
-   }
-  }).catch(()=>{});
+  const restoreUid=currentSession.cloud.userId;
+  ensureCloudToken().then(tok=>tok?verifyAdminRoleInBackground(restoreUid,tok):null).catch(()=>{});
  }
  runIntroSplash(initialSyncPromise);
 }else{
