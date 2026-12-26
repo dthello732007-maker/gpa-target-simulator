@@ -1184,6 +1184,9 @@ dialog.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint
 .site-banner-x{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:var(--acc);color:var(--on-acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 var(--acc-deep);cursor:pointer;touch-action:manipulation}
 .site-banner-x:hover{filter:brightness(1.04)}
 .site-banner-x:active{transform:translateY(2px);box-shadow:0 1px 0 var(--acc-deep)}
+.site-banner-never{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:36px;padding:6px 12px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:13px;cursor:pointer;touch-action:manipulation;transition:color .15s ease,background-color .15s ease}
+.site-banner-never:hover{color:var(--ink);background:var(--soft)}
+.site-banner-never:active{transform:scale(.98)}
 @keyframes sb-pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){dialog.site-banner[open]{animation:none}}
 .acc-theme-row[hidden]{display:none!important}
@@ -1264,7 +1267,7 @@ button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin
 <span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
 </header>
-<dialog class="site-banner" id="site-banner" aria-labelledby="site-banner-msg" data-style="info"><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><p class="site-banner-msg" id="site-banner-msg"></p><div class="site-banner-actions"><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close">Đã hiểu</button></div></dialog>
+<dialog class="site-banner" id="site-banner" aria-labelledby="site-banner-msg" data-style="info"><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><p class="site-banner-msg" id="site-banner-msg"></p><div class="site-banner-actions"><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close">Đã hiểu</button><button type="button" class="site-banner-never" id="site-banner-never">Không hiện lại</button></div></dialog>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
 <div class="parroto-hero">
 <div class="parroto-hero-text">
@@ -4765,7 +4768,7 @@ function runIntroSplash(syncPromise){
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const minHoldMs=seenInSession?180:540,maxHoldMs=seenInSession?320:760;
+ const minHoldMs=seenInSession?180:1480,maxHoldMs=seenInSession?320:1750;
  splash.style.setProperty('--sp-dur',minHoldMs+'ms');
  let syncDone=!autoSyncEnabled,started=false;
  Promise.resolve(syncPromise).finally(()=>{syncDone=true});
@@ -4861,9 +4864,19 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* === Cấu hình từ Supabase (key tuition | site | prompts): nạp nền, áp dụng ngay trong phiên === */
 let siteBannerTimer=0,siteBannerPending=false,siteBannerAutoHiddenSig='',siteBannerRetryTimer=0;
 function siteBannerSignature(b){return [b.style,b.message,b.linkUrl,b.linkLabel].join('\u0001')}
-function dismissSiteBanner(){
+function isSiteBannerDismissed(sig){
+ let perm='',sess='';
+ try{perm=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
+ try{sess=sessionStorage.getItem('gpa-site-banner-session-dismissed')||''}catch(e){}
+ return perm===sig||sess===sig||siteBannerAutoHiddenSig===sig;
+}
+function dismissSiteBanner(permanent=false){
  const b=globalThis.SITE_CONFIG?.banner;
- if(b){try{localStorage.setItem('gpa-site-banner-dismissed',siteBannerSignature(b))}catch(e){}}
+ if(b){
+  const sig=siteBannerSignature(b);
+  try{sessionStorage.setItem('gpa-site-banner-session-dismissed',sig)}catch(e){}
+  if(permanent){try{localStorage.setItem('gpa-site-banner-dismissed',sig)}catch(e){}}
+ }
  siteBannerPending=false;
  clearTimeout(siteBannerTimer);siteBannerTimer=0;
  const box=$('site-banner');
@@ -4882,8 +4895,7 @@ function tryOpenSiteBanner(){
  const cfg=globalThis.SITE_CONFIG,b=cfg?.banner;
  if(!b||b.enabled!==true)return;
  const sig=siteBannerSignature(b);
- let dismissed='';try{dismissed=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
- if(dismissed===sig||siteBannerAutoHiddenSig===sig){siteBannerPending=false;return}
+ if(isSiteBannerDismissed(sig)){siteBannerPending=false;return}
  siteBannerPending=false;
  box.showModal();
  if(typeof syncModalScrollLock==='function')syncModalScrollLock();
@@ -4906,8 +4918,7 @@ function renderSiteBanner(){
   return;
  }
  const sig=siteBannerSignature(b);
- let dismissed='';try{dismissed=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
- if(dismissed===sig||siteBannerAutoHiddenSig===sig){
+ if(isSiteBannerDismissed(sig)){
   siteBannerPending=false;
   if(box.open)box.close();
   return;
@@ -4927,9 +4938,10 @@ function renderSiteBanner(){
  siteBannerPending=true;
  if(!box.open)tryOpenSiteBanner();
 }
-$('site-banner-close')?.addEventListener('click',dismissSiteBanner);
-$('site-banner')?.addEventListener('cancel',e=>{e.preventDefault();dismissSiteBanner()});
-$('site-banner')?.addEventListener('click',e=>{if(e.target===$('site-banner'))dismissSiteBanner()});
+$('site-banner-close')?.addEventListener('click',()=>dismissSiteBanner(false));
+$('site-banner-never')?.addEventListener('click',()=>dismissSiteBanner(true));
+$('site-banner')?.addEventListener('cancel',e=>{e.preventDefault();dismissSiteBanner(false)});
+$('site-banner')?.addEventListener('click',e=>{if(e.target===$('site-banner'))dismissSiteBanner(false)});
 $('site-banner')?.addEventListener('close',()=>{
  clearTimeout(siteBannerTimer);siteBannerTimer=0;
  if(typeof syncModalScrollLock==='function')syncModalScrollLock();
