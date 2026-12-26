@@ -1171,7 +1171,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 }
 
 /* Popup thông báo nổi <dialog> giữa màn hình (cấu hình key `site` trên Supabase) */
-dialog.site-banner{width:min(420px,calc(100vw - 28px));max-height:min(82vh,560px);margin:auto;padding:24px 22px 20px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));border-radius:24px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 24px 60px -18px rgba(10,18,34,.38);overflow:auto;overscroll-behavior:contain}
+dialog.site-banner{width:min(420px,calc(100vw - 28px));max-height:min(88vh,680px);margin:auto;padding:24px 22px 20px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));border-radius:24px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 24px 60px -18px rgba(10,18,34,.38);overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+dialog.site-banner::-webkit-scrollbar{display:none}
 dialog.site-banner::backdrop{background:rgba(10,18,34,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 dialog.site-banner[open]{display:flex;flex-direction:column;align-items:center;gap:14px;animation:sb-pop .2s cubic-bezier(.22,1,.36,1) both}
 dialog.site-banner[data-style=warning]{border-color:var(--cream-line);border-bottom-color:color-mix(in srgb,var(--cream-line) 80%,var(--cream-ink))}
