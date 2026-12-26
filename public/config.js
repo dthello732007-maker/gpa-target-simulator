@@ -99,3 +99,13 @@ Quy tắc bắt buộc:
 3 | Mạng máy tính | 3 | 1 | Chuyên ngành | Bắt buộc |
 5 | Đồ án cơ sở ngành | 2 | 0 | Đồ án | Bắt buộc |`,
 };
+
+globalThis.BILLING_CONFIG = {
+  dailyFreeLimit: 3,
+  packages: [
+    { id: 'p3k', amount: 3000, credits: 8, label: '3.000đ · +8 lượt', sub: '~375đ / lượt quét', hot: false, enabled: true },
+    { id: 'p6k', amount: 6000, credits: 16, label: '6.000đ · +16 lượt', sub: '~375đ / lượt quét', hot: false, enabled: true },
+    { id: 'p15k', amount: 15000, credits: 40, label: '15.000đ · +40 lượt', sub: 'Dùng cả năm', hot: true, enabled: true },
+    { id: 'p30k', amount: 30000, credits: 80, label: '30.000đ · +80 lượt', sub: 'Tiết kiệm cho nhóm', hot: false, enabled: true },
+  ],
+};

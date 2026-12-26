@@ -443,6 +443,92 @@
     return changes;
   }
 
+  /* ===== key `billing`: gói nạp AI + lượt miễn phí mỗi ngày ===== */
+  const BILLING_PKG_ID_RE = /^[a-z0-9_-]{2,20}$/;
+
+  function validateBillingConfig(cfg) {
+    const errors = [];
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+      return { ok: false, errors: ['Cấu hình gói nạp phải là một đối tượng JSON.'] };
+    }
+    if (!isNonNegInt(cfg.dailyFreeLimit) || cfg.dailyFreeLimit > 50) {
+      errors.push('Lượt miễn phí mỗi ngày phải là số nguyên từ 0 đến 50.');
+    }
+    if (!Array.isArray(cfg.packages) || cfg.packages.length < 1 || cfg.packages.length > 8) {
+      errors.push('Danh sách gói nạp phải có từ 1 đến 8 gói.');
+      return { ok: false, errors };
+    }
+    const seen = new Set();
+    let enabledCount = 0;
+    cfg.packages.forEach((p, idx) => {
+      const no = idx + 1;
+      if (!p || typeof p !== 'object' || Array.isArray(p)) {
+        errors.push(`Gói #${no} phải là đối tượng.`);
+        return;
+      }
+      const id = String(p.id || '').trim();
+      if (!BILLING_PKG_ID_RE.test(id)) {
+        errors.push(`Gói #${no}: mã gói "${id}" chỉ gồm a-z, 0-9, "_" hoặc "-" (2–20 ký tự).`);
+      } else if (seen.has(id)) {
+        errors.push(`Mã gói "${id}" bị trùng.`);
+      } else {
+        seen.add(id);
+      }
+      if (!isPositiveInt(p.amount) || p.amount < 1000 || p.amount > 10000000) {
+        errors.push(`Gói ${id || `#${no}`}: giá phải là số nguyên từ 1.000đ đến 10.000.000đ.`);
+      }
+      if (!isPositiveInt(p.credits) || p.credits > 10000) {
+        errors.push(`Gói ${id || `#${no}`}: số lượt phải là số nguyên từ 1 đến 10.000.`);
+      }
+      if (typeof p.label !== 'string' || p.label.length > 60) {
+        errors.push(`Gói ${id || `#${no}`}: nhãn tối đa 60 ký tự.`);
+      }
+      if (typeof p.sub !== 'string' || p.sub.length > 60) {
+        errors.push(`Gói ${id || `#${no}`}: mô tả phụ tối đa 60 ký tự.`);
+      }
+      if (typeof p.hot !== 'boolean') {
+        errors.push(`Gói ${id || `#${no}`}: hot phải là true/false.`);
+      }
+      if (typeof p.enabled !== 'boolean') {
+        errors.push(`Gói ${id || `#${no}`}: enabled phải là true/false.`);
+      } else if (p.enabled) {
+        enabledCount++;
+      }
+    });
+    if (enabledCount < 1) {
+      errors.push('Phải bật ít nhất 1 gói nạp.');
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  function diffBillingConfigs(prevCfg, nextCfg) {
+    const changes = [];
+    if (!prevCfg || !nextCfg) return changes;
+    if (prevCfg.dailyFreeLimit !== nextCfg.dailyFreeLimit) {
+      changes.push({
+        label: 'Lượt miễn phí / 24h',
+        before: String(prevCfg.dailyFreeLimit ?? ''),
+        after: String(nextCfg.dailyFreeLimit ?? ''),
+      });
+    }
+    const fmtPkg = p => `${p.id}: ${Number(p.amount).toLocaleString('vi-VN')}đ / +${p.credits} lượt${p.hot ? ' [Phổ biến]' : ''}${p.enabled ? '' : ' [Tắt]'}${p.sub ? ` (${p.sub})` : ''}`;
+    const prevMap = new Map((prevCfg.packages || []).map(p => [p.id, p]));
+    const nextMap = new Map((nextCfg.packages || []).map(p => [p.id, p]));
+    const allIds = Array.from(new Set([...prevMap.keys(), ...nextMap.keys()]));
+    for (const id of allIds) {
+      const a = prevMap.get(id);
+      const b = nextMap.get(id);
+      if (!a && b) {
+        changes.push({ label: `Thêm gói ${id}`, before: '', after: fmtPkg(b) });
+      } else if (a && !b) {
+        changes.push({ label: `Xóa gói ${id}`, before: fmtPkg(a), after: '' });
+      } else if (stableStringify(a) !== stableStringify(b)) {
+        changes.push({ label: `Gói ${id}`, before: fmtPkg(a), after: fmtPkg(b) });
+      }
+    }
+    return changes;
+  }
+
   root.TUITION_CONFIG_UTILS = {
     validateTuitionConfig,
     buildPublishedConfig,
@@ -459,6 +545,9 @@
     diffSiteConfigs,
     validatePromptsConfig,
     diffPromptsConfigs,
+    validateBillingConfig,
+    diffBillingConfigs,
     RULE_KEY_RE,
+    BILLING_PKG_ID_RE,
   };
 })(globalThis);

@@ -175,4 +175,29 @@ assert.equal(diffPromptsConfigs(promptsDefault, { ...promptsDefault, aiSampleTex
 assert.equal(configsEqual({ a: 1, b: { c: 2, d: 3 } }, { b: { d: 3, c: 2 }, a: 1 }), true, 'configsEqual phải bỏ qua thứ tự key');
 assert.equal(configsEqual({ a: 1 }, { a: 2 }), false);
 
+// 11. key `billing` (Gói nạp AI & lượt miễn phí mỗi ngày)
+const { validateBillingConfig, diffBillingConfigs } = ctx.utils;
+const billingDefault = vm.runInContext('BILLING_CONFIG', ctx);
+assert.equal(validateBillingConfig(billingDefault).ok, true, 'BILLING_CONFIG mặc định phải hợp lệ');
+assert.equal(validateBillingConfig({ ...billingDefault, dailyFreeLimit: 0 }).ok, true, 'dailyFreeLimit = 0 phải hợp lệ');
+assert.equal(validateBillingConfig({ ...billingDefault, dailyFreeLimit: -1 }).ok, false, 'dailyFreeLimit âm phải bị chặn');
+assert.equal(validateBillingConfig({ ...billingDefault, dailyFreeLimit: 51 }).ok, false, 'dailyFreeLimit > 50 phải bị chặn');
+assert.equal(validateBillingConfig({ ...billingDefault, packages: [] }).ok, false, 'danh sách gói rỗng phải bị chặn');
+const allDisabled = { ...billingDefault, packages: billingDefault.packages.map(p => ({ ...p, enabled: false })) };
+assert.equal(validateBillingConfig(allDisabled).ok, false, 'tắt hết gói phải bị chặn');
+const dupId = { ...billingDefault, packages: [billingDefault.packages[0], { ...billingDefault.packages[0] }] };
+assert.equal(validateBillingConfig(dupId).ok, false, 'trùng mã gói phải bị chặn');
+const badAmt = { ...billingDefault, packages: [{ ...billingDefault.packages[0], amount: 500 }] };
+assert.equal(validateBillingConfig(badAmt).ok, false, 'giá < 1000đ phải bị chặn');
+const badCr = { ...billingDefault, packages: [{ ...billingDefault.packages[0], credits: 0 }] };
+assert.equal(validateBillingConfig(badCr).ok, false, 'số lượt <= 0 phải bị chặn');
+const billingMod = {
+  ...billingDefault,
+  dailyFreeLimit: 5,
+  packages: billingDefault.packages.map(p => (p.id === 'p3k' ? { ...p, amount: 4000, credits: 10 } : p)),
+};
+const bDiff = diffBillingConfigs(billingDefault, billingMod);
+assert.ok(bDiff.some(d => d.label === 'Lượt miễn phí / 24h' && d.before === '3' && d.after === '5'), 'diff billing phải báo đổi lượt miễn phí');
+assert.ok(bDiff.some(d => d.label === 'Gói p3k'), 'diff billing phải báo đổi gói p3k');
+
 console.log('OK: tất cả test admin-config đều pass.');
