@@ -897,9 +897,9 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 }
 /* Desktop Horizontal Top Nav & Web UI Polish */
 @media(min-width:640px){
-  main{max-width:1180px;margin:auto;padding:14px 18px 40px}
-  .top-nav{position:sticky;top:10px;z-index:1500;border-radius:999px;padding:6px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
+  main{max-width:1180px;margin:auto;padding:0 18px 40px}
+  .top-nav{position:sticky;top:0;z-index:1500;border:0;border-bottom:0;border-radius:0;padding:12px 0 10px;margin-bottom:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:none}
+  :root[data-theme=dark] .top-nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border:0;box-shadow:none}
   .nav-tabs{border-radius:999px}
   .nav-indicator,.nav-tab{border-radius:999px}
   :root[data-theme=dark] .nav-indicator{background:var(--soft);border:1px solid rgba(255,255,255,.12);box-shadow:none}
@@ -1030,22 +1030,26 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 
 /* --- Tablet (640px–767px) --- */
 @media(min-width:640px) and (max-width:767px){
-  .top-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;border-radius:9999px}
+  .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
   .nav-brand-desk{display:none}
   .nav-tabs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;border-radius:9999px}
-  .nav-indicator{top:0;left:0;bottom:auto;border-radius:9999px}
-  .nav-account{flex:none;max-width:165px;overflow:hidden;border-radius:9999px}
+  .nav-indicator{top:4px;bottom:4px;left:4px;border-radius:9999px}
+  .nav-tab{height:36px;padding:0 10px;border-radius:9999px;font-size:13px}
+  .nav-account{flex:none;max-width:170px;height:46px;padding:0 12px 0 7px;overflow:hidden;border-radius:9999px}
 }
 
-/* --- Desktop (≥ 768px): balanced 3-zone top nav --- */
+/* --- Desktop (≥ 768px): clean borderless 3-zone floating header --- */
 @media(min-width:768px){
-  .top-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:6px 10px;border-radius:9999px}
-  .nav-brand-desk{display:inline-flex;grid-column:1;justify-self:start}
-  .nav-tabs{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;min-width:410px;border-radius:9999px}
-  .nav-indicator{top:0;left:0;bottom:auto;border-radius:9999px}
-  .nav-tab{height:38px;padding:0 16px;border-radius:9999px}
-  .nav-account{grid-column:3;justify-self:end;max-width:210px;height:38px;padding:0 10px 0 6px;border-radius:9999px;overflow:hidden;background:transparent}
-  .nav-account .nav-acc-label{max-width:160px;overflow:hidden}
+  .top-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:12px 0 10px}
+  .nav-brand-desk{display:inline-flex;grid-column:1;justify-self:start;padding:0;gap:9px;font-size:17px;letter-spacing:-.02em}
+  .nav-brand-desk img{width:30px;height:30px;border:1.5px solid var(--card);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+  .nav-tabs{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;min-width:440px;max-width:540px;border-radius:9999px}
+  .nav-indicator{top:4px;bottom:4px;left:4px;border-radius:9999px}
+  .nav-tab{height:36px;padding:0 18px;border-radius:9999px;font-size:13.5px}
+  .nav-account{grid-column:3;justify-self:end;max-width:230px;height:46px;padding:0 14px 0 8px;border-radius:9999px;overflow:hidden}
+  .nav-account .account-avatar{width:28px;height:28px}
+  .nav-account .brand-icon,.nav-account .avatar-initial{width:28px;height:28px;font-size:11px}
+  .nav-account .nav-acc-label{max-width:165px;overflow:hidden}
   .nav-account .brand-name,.nav-account .account-sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(min-width:640px){
@@ -1079,12 +1083,33 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .nav-tab[aria-selected=true]:hover{color:var(--on-acc);background:transparent}
   .nav-tab[aria-selected=true] svg{transform:none}
   .nav-tab[aria-selected=true]:hover svg{transform:none}
-  :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
+  .nav-account{
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,23,42,.06);
+    color:var(--ink);
+  }
+  .nav-account:hover{
+    background:var(--card);
+    border-color:color-mix(in srgb,var(--acc) 45%,var(--line));
+    box-shadow:0 4px 12px rgba(15,23,42,.08);
+  }
+  .nav-account:active{transform:scale(.98)}
+  :root[data-theme=dark] .top-nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border:0;box-shadow:none}
+  :root[data-theme=dark] .nav-brand-desk img{border-color:rgba(255,255,255,.14);box-shadow:none}
   :root[data-theme=dark] .nav-tabs{background:var(--card);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}
   :root[data-theme=dark] .nav-indicator{background:var(--acc);border:0;box-shadow:none}
   :root[data-theme=dark] .nav-tab[aria-selected=true]{color:var(--on-acc)}
-  :root[data-theme=dark] .nav-account{color:var(--ink)}
-  :root[data-theme=dark] .nav-account:hover{background:var(--soft);border-color:rgba(255,255,255,.12)}
+  :root[data-theme=dark] .nav-account{
+    background:var(--card);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 2px 10px rgba(0,0,0,.28);
+    color:var(--ink);
+  }
+  :root[data-theme=dark] .nav-account:hover{
+    background:var(--soft);
+    border-color:rgba(255,255,255,.20);
+  }
 }
 
 /* --- Dark Mode micro-polish (based on Samsung Browser screenshot) --- */
