@@ -1623,10 +1623,6 @@ const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wd
 let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
 let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
 const AUTH_SESSION_KEY='gpa-auth-session',AUTH_USERS_KEY='gpa-users-v1',OWNER_USER='bigboss';
-/* Email THẬT để nhận mail khôi phục mật khẩu cho tài khoản chính (bigboss).
-   Đây không phải thông tin bí mật (chỉ là địa chỉ email), nên để thẳng ở đây là ổn —
-   KHÁC với mật khẩu, tuyệt đối không được để mật khẩu ở đây. */
-const OWNER_LOGIN_EMAIL='dthello732007@gmail.com';
 const SUPABASE_CONFIG={url:'https://tleflryeesxditsxsrvv.supabase.co',anonKey:'sb_publishable_JuSuzOntpu0wES9K7-omxg_QKygOXZL'};
 function getCloudCfg(){
  const c=window.__SUPABASE_CONFIG__||SUPABASE_CONFIG;
@@ -3508,6 +3504,20 @@ async function callUsernameAuth(payload){
  if(!res.ok)throw new Error(data.error||data.msg||data.message||`HTTP ${res.status}`);
  return data;
 }
+async function checkServerIsAdmin(accessToken){
+ const cfg=getCloudCfg();
+ if(!cfg||!accessToken)return null;
+ try{
+  const res=await fetch(`${cfg.url}/rest/v1/rpc/is_admin`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},
+   body:'{}'
+  });
+  if(!res.ok)return null;
+  const val=await res.json();
+  return typeof val==='boolean'?val:null;
+ }catch(e){return null}
+}
 async function connectOwnerCloud(pw){
  if(!getCloudCfg())return null;
  try{
@@ -3837,7 +3847,6 @@ async function resolveLoginEmail(rawId){
  const s=String(rawId||'').trim().toLowerCase();
  if(!s)return'';
  if(s.includes('@'))return s;
- if(s===OWNER_USER&&OWNER_LOGIN_EMAIL.includes('@')&&!OWNER_LOGIN_EMAIL.includes('DIEN_EMAIL_THAT'))return OWNER_LOGIN_EMAIL;
  const cfg=getCloudCfg();
  if(cfg){
   try{
@@ -3952,7 +3961,8 @@ async function finishGoogleOAuth(oauth){
   if(!res.ok||!user?.id)throw new Error(mapCloudAuthErr(user.msg||user.error_description||user.message||`HTTP ${res.status}`));
   const meta=user.user_metadata||{};
   const email=String(user.email||'').trim().toLowerCase();
-  const isOwner=!!(email&&OWNER_LOGIN_EMAIL&&email===OWNER_LOGIN_EMAIL.toLowerCase());
+  const adminRes=await checkServerIsAdmin(oauth.accessToken);
+  const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===user.id);
   const rawUser=String(meta.user_name||meta.preferred_username||email.split('@')[0]||('g_'+String(user.id).slice(0,8))).toLowerCase().replace(/[^a-z0-9._-]/g,'');
   const username=isOwner?OWNER_USER:(rawUser||('g_'+String(user.id).slice(0,8)));
   const displayName=String(meta.full_name||meta.name||email.split('@')[0]||'Người dùng Google').trim().slice(0,32);
@@ -4133,12 +4143,14 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
     ?await cloudAuthReq('token?grant_type=password',{email:rawU,password:pw})
     :await callUsernameAuth({action:'login',username:rawU,password:pw});
    const meta=data.user?.user_metadata||{};
-   const uname=(meta.username||rawU.split('@')[0]).trim().toLowerCase();
-   const displayName=(meta.display_name||uname).trim();
+   const adminRes=await checkServerIsAdmin(data.access_token);
+   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   const uname=isOwner?OWNER_USER:(meta.username||rawU.split('@')[0]).trim().toLowerCase();
+   const displayName=(meta.display_name||(isOwner?'BigBoss':uname)).trim();
    const sessionEmail=isEmail?rawU:String(data.user?.email||'').trim().toLowerCase();
    if(isEmail)rememberUserEmail(uname,rawU);
    const session={
-    role:'user',username:uname,displayName,email:sessionEmail,
+    role:isOwner?'owner':'user',username:uname,displayName,email:sessionEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    recordLoginSuccess();
@@ -4900,6 +4912,16 @@ if(_oauthInfo){
  const initialSyncPromise=canUseGoogleSheet()
   ?(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}).finally(()=>syncFromSheet()):syncFromSheet())
   :(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
+ if(isCloudSession()){
+  ensureCloudToken().then(tok=>tok?checkServerIsAdmin(tok):null).then(adminRes=>{
+   if(adminRes===true&&currentSession&&currentSession.role!=='owner'){
+    currentSession={...currentSession,role:'owner',username:OWNER_USER};
+    try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(currentSession))}catch(e){}
+    applyUserBranding();
+    draw();
+   }
+  }).catch(()=>{});
+ }
  runIntroSplash(initialSyncPromise);
 }else{
  try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
