@@ -3,6 +3,8 @@
  * Được dùng bởi public/index.html, public/admin.html và tests/admin-config.mjs.
  */
 (function (root) {
+  const RULE_KEY_RE = /^[a-z0-9_-]{2,24}$/;
+
   function cloneJson(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -72,12 +74,19 @@
     if (!cfg.rules || typeof cfg.rules !== 'object' || Array.isArray(cfg.rules)) {
       errors.push('rules phải là một đối tượng.');
     } else {
-      for (const reqRule of ['k20', 'k19']) {
-        if (!cfg.rules[reqRule]) {
-          errors.push(`rules thiếu khóa bắt buộc "${reqRule}".`);
+      const ruleKeys = Object.keys(cfg.rules);
+      if (ruleKeys.length < 1) {
+        errors.push('rules phải có ít nhất 1 khóa học phí.');
+      }
+      if (ruleKeys.length > 12) {
+        errors.push('rules tối đa 12 khóa học phí.');
+      }
+      for (const rk of ruleKeys) {
+        if (!RULE_KEY_RE.test(rk)) {
+          errors.push(`Mã khóa "${rk}" chỉ gồm a-z, 0-9, "_" hoặc "-" (2–24 ký tự).`);
         }
       }
-      if (typeof cfg.defaultRule !== 'string' || !cfg.rules[cfg.defaultRule]) {
+      if (typeof cfg.defaultRule !== 'string' || !Object.prototype.hasOwnProperty.call(cfg.rules, cfg.defaultRule)) {
         errors.push('defaultRule phải tồn tại trong rules.');
       }
       for (const [rKey, rVal] of Object.entries(cfg.rules)) {
@@ -221,25 +230,33 @@
     for (const rk of ruleKeys) {
       const pr = prevCfg.rules?.[rk];
       const nr = nextCfg.rules?.[rk];
-      if (JSON.stringify(pr) !== JSON.stringify(nr)) {
+      if (!pr && nr) {
+        changes.push({ label: `Thêm khóa ${rk}`, before: '', after: `${nr.label} · ${stableStringify(nr.defaultMult)}` });
+        continue;
+      }
+      if (pr && !nr) {
+        changes.push({ label: `Xóa khóa ${rk}`, before: `${pr.label} · ${stableStringify(pr.defaultMult)}`, after: '' });
+        continue;
+      }
+      if (stableStringify(pr) !== stableStringify(nr)) {
         if (pr?.label !== nr?.label) {
           changes.push({ label: `Nhãn khóa ${rk}`, before: String(pr?.label ?? ''), after: String(nr?.label ?? '') });
         }
         if (pr?.note !== nr?.note) {
           changes.push({ label: `Chú thích ${rk}`, before: String(pr?.note ?? ''), after: String(nr?.note ?? '') });
         }
-        if (JSON.stringify(pr?.defaultMult) !== JSON.stringify(nr?.defaultMult)) {
+        if (stableStringify(pr?.defaultMult) !== stableStringify(nr?.defaultMult)) {
           changes.push({
             label: `Hệ số mặc định ${rk}`,
-            before: JSON.stringify(pr?.defaultMult),
-            after: JSON.stringify(nr?.defaultMult),
+            before: stableStringify(pr?.defaultMult),
+            after: stableStringify(nr?.defaultMult),
           });
         }
-        if (JSON.stringify(pr?.byCat) !== JSON.stringify(nr?.byCat)) {
+        if (stableStringify(pr?.byCat) !== stableStringify(nr?.byCat)) {
           changes.push({
             label: `Hệ số theo nhóm ${rk}`,
-            before: JSON.stringify(pr?.byCat),
-            after: JSON.stringify(nr?.byCat),
+            before: stableStringify(pr?.byCat),
+            after: stableStringify(nr?.byCat),
           });
         }
       }
@@ -258,6 +275,174 @@
     return { applied: true, config: cloneJson(candidateCfg), reason: null };
   }
 
+  /* ===== So sánh ổn định (Postgres jsonb có thể đổi thứ tự key) ===== */
+  function stableStringify(v) {
+    if (v === undefined) return 'undefined';
+    if (v === null || typeof v !== 'object') return JSON.stringify(v);
+    if (Array.isArray(v)) return '[' + v.map(stableStringify).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + stableStringify(v[k])).join(',') + '}';
+  }
+
+  function configsEqual(a, b) {
+    return stableStringify(a) === stableStringify(b);
+  }
+
+  /* ===== Thêm / xóa khóa học phí ===== */
+  function addTuitionRule(cfg, opts) {
+    const o = opts || {};
+    const key = String(o.key || '').trim();
+    if (!RULE_KEY_RE.test(key)) {
+      throw new Error('Mã khóa chỉ gồm a-z, 0-9, "_" hoặc "-" (2–24 ký tự), ví dụ: k21.');
+    }
+    if (cfg.rules && Object.prototype.hasOwnProperty.call(cfg.rules, key)) {
+      throw new Error(`Khóa "${key}" đã tồn tại.`);
+    }
+    const base = cfg.rules?.[cfg.defaultRule] || Object.values(cfg.rules || {})[0] || {};
+    const next = cloneJson(cfg);
+    next.rules = next.rules || {};
+    const lt = o.lt !== undefined ? Number(o.lt) : Number(base.defaultMult?.lt ?? 1);
+    const th = o.th !== undefined ? Number(o.th) : Number(base.defaultMult?.th ?? 1);
+    next.rules[key] = {
+      label: String(o.label ?? key.toUpperCase()).trim() || key.toUpperCase(),
+      note: String(o.note ?? `HaUI ${key.toUpperCase()}: hệ số học phí theo quy định.`).trim(),
+      defaultMult: { lt, th },
+      byCat: cloneJson(base.byCat || {}),
+    };
+    const check = validateTuitionConfig(next);
+    if (!check.ok) {
+      const err = new Error(check.errors[0]);
+      err.errors = check.errors;
+      throw err;
+    }
+    return next;
+  }
+
+  function removeTuitionRule(cfg, key) {
+    if (!cfg.rules || !Object.prototype.hasOwnProperty.call(cfg.rules, key)) {
+      throw new Error(`Không có khóa "${key}".`);
+    }
+    if (key === cfg.defaultRule) {
+      throw new Error('Không thể xóa khóa mặc định. Hãy đổi khóa mặc định trước.');
+    }
+    if (Object.keys(cfg.rules).length <= 1) {
+      throw new Error('Phải giữ lại ít nhất 1 khóa học phí.');
+    }
+    const next = cloneJson(cfg);
+    delete next.rules[key];
+    return next;
+  }
+
+  /* ===== key `site`: banner + công tắc tính năng ===== */
+  const BANNER_STYLES = ['info', 'warning', 'success'];
+
+  function isSafeLinkUrl(url) {
+    if (typeof url !== 'string') return false;
+    if (url === '') return true;
+    if (url.length > 500 || /\s/.test(url)) return false;
+    if (/^https?:\/\/[^\s]+$/i.test(url)) return true;
+    return /^\/[^\s]*$/.test(url) && !/^\/\//.test(url) && !/^\/\\/.test(url);
+  }
+
+  function validateSiteConfig(cfg) {
+    const errors = [];
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+      return { ok: false, errors: ['Cấu hình site phải là một đối tượng JSON.'] };
+    }
+    const b = cfg.banner;
+    const f = cfg.features;
+    if (!b || typeof b !== 'object' || Array.isArray(b)) {
+      errors.push('banner phải là đối tượng.');
+    } else {
+      if (typeof b.enabled !== 'boolean') errors.push('banner.enabled phải là true/false.');
+      if (typeof b.message !== 'string') {
+        errors.push('banner.message phải là chuỗi.');
+      } else {
+        if (b.message.length > 500) errors.push('Nội dung banner tối đa 500 ký tự.');
+        if (b.enabled === true && !b.message.trim()) errors.push('Bật banner thì phải có nội dung.');
+      }
+      if (!BANNER_STYLES.includes(b.style)) errors.push('Kiểu màu banner phải là info, warning hoặc success.');
+      if (typeof b.linkUrl !== 'string' || !isSafeLinkUrl(b.linkUrl)) {
+        errors.push('Link banner phải để trống, bắt đầu bằng http(s):// hoặc / (không dùng //, javascript:...).');
+      }
+      if (typeof b.linkLabel !== 'string' || b.linkLabel.length > 60) {
+        errors.push('Chữ trên link tối đa 60 ký tự.');
+      }
+      if (!isNonNegInt(b.autoHideSec) || b.autoHideSec > 3600) {
+        errors.push('Thời gian tự ẩn phải là số nguyên giây từ 0 đến 3600 (0 = không tự ẩn).');
+      }
+    }
+    if (!f || typeof f !== 'object' || Array.isArray(f)) {
+      errors.push('features phải là đối tượng.');
+    } else {
+      for (const k of ['aiScan', 'aiTopup', 'seasonalTheme']) {
+        if (typeof f[k] !== 'boolean') errors.push(`features.${k} phải là true/false.`);
+      }
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  function diffSiteConfigs(prevCfg, nextCfg) {
+    const changes = [];
+    if (!prevCfg || !nextCfg) return changes;
+    const fmtBool = v => (v === true ? 'Bật' : v === false ? 'Tắt' : String(v ?? ''));
+    const bannerFields = [
+      ['enabled', 'Banner: bật/tắt', fmtBool],
+      ['message', 'Banner: nội dung', String],
+      ['style', 'Banner: kiểu màu', String],
+      ['linkUrl', 'Banner: link', String],
+      ['linkLabel', 'Banner: chữ trên link', String],
+      ['autoHideSec', 'Banner: tự ẩn (giây)', String],
+    ];
+    for (const [k, label, fmt] of bannerFields) {
+      const a = prevCfg.banner?.[k];
+      const b = nextCfg.banner?.[k];
+      if (a !== b) changes.push({ label, before: fmt(a ?? ''), after: fmt(b ?? '') });
+    }
+    const featureFields = [
+      ['aiScan', 'Tính năng: Quét ảnh AI'],
+      ['aiTopup', 'Tính năng: Nạp lượt'],
+      ['seasonalTheme', 'Tính năng: Theme sự kiện'],
+    ];
+    for (const [k, label] of featureFields) {
+      const a = prevCfg.features?.[k];
+      const b = nextCfg.features?.[k];
+      if (a !== b) changes.push({ label, before: fmtBool(a), after: fmtBool(b) });
+    }
+    return changes;
+  }
+
+  /* ===== key `prompts`: Copy Prompt + Mẫu thử ===== */
+  function validatePromptsConfig(cfg) {
+    const errors = [];
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) {
+      return { ok: false, errors: ['Cấu hình prompts phải là một đối tượng JSON.'] };
+    }
+    const fields = [
+      ['chatgptPrompt', 'Nội dung Copy Prompt'],
+      ['aiSampleText', 'Dữ liệu Mẫu thử'],
+    ];
+    for (const [k, label] of fields) {
+      if (typeof cfg[k] !== 'string' || !cfg[k].trim()) {
+        errors.push(`${label} không được để trống.`);
+      } else if (cfg[k].length > 8000) {
+        errors.push(`${label} tối đa 8000 ký tự.`);
+      }
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  function diffPromptsConfigs(prevCfg, nextCfg) {
+    const changes = [];
+    if (!prevCfg || !nextCfg) return changes;
+    if (prevCfg.chatgptPrompt !== nextCfg.chatgptPrompt) {
+      changes.push({ label: 'Copy Prompt', before: String(prevCfg.chatgptPrompt ?? ''), after: String(nextCfg.chatgptPrompt ?? '') });
+    }
+    if (prevCfg.aiSampleText !== nextCfg.aiSampleText) {
+      changes.push({ label: 'Mẫu thử', before: String(prevCfg.aiSampleText ?? ''), after: String(nextCfg.aiSampleText ?? '') });
+    }
+    return changes;
+  }
+
   root.TUITION_CONFIG_UTILS = {
     validateTuitionConfig,
     buildPublishedConfig,
@@ -265,5 +450,15 @@
     diffTuitionConfigs,
     applyRemoteConfigSafely,
     cloneJson,
+    stableStringify,
+    configsEqual,
+    addTuitionRule,
+    removeTuitionRule,
+    isSafeLinkUrl,
+    validateSiteConfig,
+    diffSiteConfigs,
+    validatePromptsConfig,
+    diffPromptsConfigs,
+    RULE_KEY_RE,
   };
 })(globalThis);

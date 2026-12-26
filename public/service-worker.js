@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gpa-simulator-v55';
+const CACHE_NAME = 'gpa-simulator-v53';
 const APP_SHELL = [
   './',
   './config.js',
@@ -36,9 +36,13 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
+  const path = new URL(request.url).pathname;
+  const isAdmin = path === '/admin' || path === '/admin.html' || path.endsWith('/admin') || path.endsWith('/admin.html');
+
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      // Trang quản trị: luôn lấy bản mới từ mạng (bỏ qua HTTP cache), chỉ dùng bản đã lưu khi offline.
+      const response = isAdmin ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
       if (response.ok) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
@@ -47,7 +51,8 @@ self.addEventListener('fetch', event => {
     } catch (error) {
       const cached = await caches.match(request);
       if (cached) return cached;
-      if (request.mode === 'navigate') {
+      // Không bao giờ trả trang chính thay cho trang quản trị.
+      if (request.mode === 'navigate' && !isAdmin) {
         const appShell = await caches.match(new URL('./index.html', self.registration.scope).href);
         if (appShell) return appShell;
       }
