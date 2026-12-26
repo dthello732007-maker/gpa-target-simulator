@@ -100,4 +100,79 @@ const restoredPrice = offlineCtx.apply(savedUserPrice, savedUserPriceVer, active
 assert.equal(restoredPrice, 770000, 'đã lên priceVer 3 và tự nhập 770000 thì mở lại offline vẫn giữ 770000');
 assert.equal(savedUserPriceVer, 3, 'không bao giờ hạ priceVer đã lưu của người dùng');
 
+// 7. Khóa học phí không còn khóa cứng k20/k19: thêm khóa mới, chặn mã sai / trùng, chặn xóa khóa mặc định / khóa cuối
+const { addTuitionRule, removeTuitionRule, validateSiteConfig, validatePromptsConfig, isSafeLinkUrl, configsEqual, diffSiteConfigs, diffPromptsConfigs } = ctx.utils;
+const withK21 = addTuitionRule(baseCfg, { key: 'k21', label: 'K21+', lt: 1.0, th: 2.5 });
+assert.equal(validateTuitionConfig(withK21).ok, true, 'thêm khóa k21 phải hợp lệ');
+assert.equal(withK21.rules.k21.label, 'K21+');
+assert.deepEqual(
+  JSON.parse(JSON.stringify(withK21.rules.k21.byCat)),
+  JSON.parse(JSON.stringify(baseCfg.rules[baseCfg.defaultRule].byCat)),
+  'khóa mới phải sao chép hệ số theo nhóm từ khóa mặc định'
+);
+assert.equal(baseCfg.rules.k21, undefined, 'addTuitionRule không được sửa cấu hình gốc');
+assert.ok(diffTuitionConfigs(baseCfg, withK21).some(d => d.label === 'Thêm khóa k21'), 'diff phải báo "Thêm khóa k21"');
+const publishedK21 = buildPublishedConfig(baseCfg, withK21);
+assert.equal(publishedK21.priceVer, baseCfg.priceVer, 'thêm khóa (không đổi giá) thì giữ nguyên priceVer');
+assert.throws(() => addTuitionRule(baseCfg, { key: 'k20' }), /đã tồn tại/, 'trùng mã khóa phải bị chặn');
+assert.throws(() => addTuitionRule(baseCfg, { key: 'K 21' }), 'mã khóa có chữ hoa/khoảng trắng phải bị chặn');
+assert.throws(() => addTuitionRule(baseCfg, { key: '<b>' }), 'mã khóa có ký tự lạ phải bị chặn');
+assert.throws(() => addTuitionRule(baseCfg, { key: 'k22', lt: 0 }), 'hệ số LT = 0 của khóa mới phải bị chặn');
+assert.throws(() => removeTuitionRule(baseCfg, baseCfg.defaultRule), /mặc định/, 'không được xóa khóa mặc định');
+const onlyK20 = removeTuitionRule(baseCfg, 'k19');
+assert.equal(validateTuitionConfig(onlyK20).ok, true, 'cấu hình chỉ còn k20 (không có k19) vẫn hợp lệ');
+assert.ok(diffTuitionConfigs(baseCfg, onlyK20).some(d => d.label === 'Xóa khóa k19'), 'diff phải báo "Xóa khóa k19"');
+assert.throws(() => removeTuitionRule(onlyK20, 'k20'), 'không được xóa khóa cuối cùng / khóa mặc định');
+const noDefault = ctx.utils.cloneJson(baseCfg);
+noDefault.defaultRule = 'k99';
+assert.equal(validateTuitionConfig(noDefault).ok, false, 'defaultRule không tồn tại phải bị chặn');
+const emptyRules = ctx.utils.cloneJson(baseCfg);
+emptyRules.rules = {};
+assert.equal(validateTuitionConfig(emptyRules).ok, false, 'rules rỗng phải bị chặn');
+
+// 8. key `site`
+const siteDefault = vm.runInContext('SITE_CONFIG', ctx);
+assert.equal(validateSiteConfig(siteDefault).ok, true, 'SITE_CONFIG mặc định trong config.js phải hợp lệ');
+const site = o => {
+  const s = JSON.parse(JSON.stringify(siteDefault));
+  Object.assign(s.banner, o.banner || {});
+  Object.assign(s.features, o.features || {});
+  return s;
+};
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Lịch đăng ký mở 05/01', style: 'warning', linkUrl: 'https://sv.haui.edu.vn', linkLabel: 'Xem', autoHideSec: 30 } })).ok, true, 'banner hợp lệ phải qua');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, linkUrl: '/#tuition', message: 'x' } })).ok, true, 'link nội bộ bắt đầu bằng / phải qua');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: '   ' } })).ok, false, 'bật banner mà nội dung trống phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { message: 'a'.repeat(501) } })).ok, false, 'nội dung > 500 ký tự phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { style: 'danger' } })).ok, false, 'kiểu màu lạ phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { autoHideSec: -1 } })).ok, false, 'autoHideSec âm phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { autoHideSec: 3601 } })).ok, false, 'autoHideSec > 3600 phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { autoHideSec: 1.5 } })).ok, false, 'autoHideSec lẻ phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { enabled: 'true' } })).ok, false, 'enabled phải là boolean');
+assert.equal(validateSiteConfig(site({ banner: { linkLabel: 'x'.repeat(61) } })).ok, false, 'linkLabel > 60 ký tự phải bị chặn');
+for (const bad of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', '//evil.example', '/\\evil.example', 'data:text/html,x', 'http://a b', 'evil.example']) {
+  assert.equal(isSafeLinkUrl(bad), false, `link "${bad}" phải bị coi là không an toàn`);
+  assert.equal(validateSiteConfig(site({ banner: { linkUrl: bad } })).ok, false, `link "${bad}" phải bị chặn`);
+}
+assert.equal(validateSiteConfig(site({ features: { aiScan: 'no' } })).ok, false, 'features phải là boolean');
+const noFeatures = JSON.parse(JSON.stringify(siteDefault));
+delete noFeatures.features;
+assert.equal(validateSiteConfig(noFeatures).ok, false, 'thiếu features phải bị chặn');
+assert.equal(validateSiteConfig(null).ok, false, 'site null phải bị chặn');
+const siteOff = site({ features: { aiScan: false } });
+assert.ok(diffSiteConfigs(siteDefault, siteOff).some(d => d.label === 'Tính năng: Quét ảnh AI' && d.before === 'Bật' && d.after === 'Tắt'), 'diff site phải báo tắt Quét ảnh AI');
+
+// 9. key `prompts`
+const promptsDefault = vm.runInContext('PROMPTS_CONFIG', ctx);
+assert.equal(validatePromptsConfig(promptsDefault).ok, true, 'PROMPTS_CONFIG mặc định trong config.js phải hợp lệ');
+assert.match(promptsDefault.chatgptPrompt, /Kỳ \| Tên môn học \| TC \| TH \| Nhóm \| Nhãn \| Điểm/, 'prompt mặc định phải giữ đúng định dạng bảng');
+assert.equal(validatePromptsConfig({ ...promptsDefault, chatgptPrompt: '' }).ok, false, 'prompt trống phải bị chặn');
+assert.equal(validatePromptsConfig({ ...promptsDefault, aiSampleText: '   \n ' }).ok, false, 'mẫu thử chỉ có khoảng trắng phải bị chặn');
+assert.equal(validatePromptsConfig({ ...promptsDefault, aiSampleText: 'x'.repeat(8001) }).ok, false, 'mẫu thử > 8000 ký tự phải bị chặn');
+assert.equal(validatePromptsConfig({ chatgptPrompt: 'a' }).ok, false, 'thiếu aiSampleText phải bị chặn');
+assert.equal(diffPromptsConfigs(promptsDefault, { ...promptsDefault, aiSampleText: 'Mới' }).length, 1, 'diff prompts phải báo 1 thay đổi');
+
+// 10. So sánh ổn định bỏ qua thứ tự key (jsonb trên Postgres có thể đổi thứ tự)
+assert.equal(configsEqual({ a: 1, b: { c: 2, d: 3 } }, { b: { d: 3, c: 2 }, a: 1 }), true, 'configsEqual phải bỏ qua thứ tự key');
+assert.equal(configsEqual({ a: 1 }, { a: 2 }), false);
+
 console.log('OK: tất cả test admin-config đều pass.');
