@@ -1,6 +1,7 @@
 /* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
    Every element reads its colors from these --ux-* tokens and uses the .ux base rules below. */
 :root{
+  --bg-canvas:var(--bg);
   --ux-page:var(--bg);
   --ux-surface:var(--card);
   --ux-surface-2:var(--soft);
@@ -32,27 +33,69 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ux-accent-soft:rgba(155,229,200,.16);
-    --ux-accent-ink:#162A3A;
-    --ux-mint:#9BE5C8;
-    --ux-warn:#fbbf24;
-    --ux-glass:rgba(25,41,58,.72);
-    --ux-glass-line:rgba(255,255,255,.12);
+    --bg-canvas:#0D1B2A;
+    --bg-surface:#1B2D45;
+    --bg-surface-elevated:#223752;
+    --bg-hero-gradient:linear-gradient(160deg,#21424F 0%,#23334B 100%);
+    --accent-primary:#B6E0FE;
+    --accent-primary-ink:#13293D;
+    --accent-primary-shadow:#8FC7F2;
+    --bg-warm-tint:#3B341E;
+    --border-warm:#6E5630;
+    --warm-ink:#FCD34D;
+    --nav-bg:#132234;
+    --nav-active-bg:#243F52;
+    --text-primary:#F4F7FA;
+    --text-secondary:#94A3B8;
+    --border-subtle:rgba(255,255,255,0.08);
+    --border-nav:rgba(255,255,255,0.14);
+    --border-target:rgba(182,224,254,0.45);
+    --tag-neutral-bg:rgba(148,163,184,0.14);
+    --tag-neutral-ink:#CBD5E1;
+    --tag-accent-bg:rgba(182,224,254,0.14);
+    --tag-accent-ink:#B6E0FE;
+    --ux-accent-soft:rgba(182,224,254,0.14);
+    --ux-accent-ink:#13293D;
+    --ux-mint:#B6E0FE;
+    --ux-warn:#FCD34D;
+    --ux-glass:rgba(19,34,52,0.92);
+    --ux-glass-line:rgba(255,255,255,0.14);
     --ux-shadow:rgba(5,12,20,.45);
     --ux-shadow-strong:rgba(5,12,20,.72);
-    --ux-grad:linear-gradient(120deg,#9BE5C8,#63C7B2 55%,#38BDF8);
+    --ux-grad:linear-gradient(160deg,#21424F 0%,#23334B 100%);
   }
 }
 :root[data-theme="dark"]{
-  --ux-accent-soft:rgba(155,229,200,.16);
-  --ux-accent-ink:#162A3A;
-  --ux-mint:#9BE5C8;
-  --ux-warn:#fbbf24;
-  --ux-glass:rgba(25,41,58,.72);
-  --ux-glass-line:rgba(255,255,255,.12);
+  --bg-canvas:#0D1B2A;
+  --bg-surface:#1B2D45;
+  --bg-surface-elevated:#223752;
+  --bg-hero-gradient:linear-gradient(160deg,#21424F 0%,#23334B 100%);
+  --accent-primary:#B6E0FE;
+  --accent-primary-ink:#13293D;
+  --accent-primary-shadow:#8FC7F2;
+  --bg-warm-tint:#3B341E;
+  --border-warm:#6E5630;
+  --warm-ink:#FCD34D;
+  --nav-bg:#132234;
+  --nav-active-bg:#243F52;
+  --text-primary:#F4F7FA;
+  --text-secondary:#94A3B8;
+  --border-subtle:rgba(255,255,255,0.08);
+  --border-nav:rgba(255,255,255,0.14);
+  --border-target:rgba(182,224,254,0.45);
+  --tag-neutral-bg:rgba(148,163,184,0.14);
+  --tag-neutral-ink:#CBD5E1;
+  --tag-accent-bg:rgba(182,224,254,0.14);
+  --tag-accent-ink:#B6E0FE;
+  --ux-accent-soft:rgba(182,224,254,0.14);
+  --ux-accent-ink:#13293D;
+  --ux-mint:#B6E0FE;
+  --ux-warn:#FCD34D;
+  --ux-glass:rgba(19,34,52,0.92);
+  --ux-glass-line:rgba(255,255,255,0.14);
   --ux-shadow:rgba(5,12,20,.45);
   --ux-shadow-strong:rgba(5,12,20,.72);
-  --ux-grad:linear-gradient(120deg,#9BE5C8,#63C7B2 55%,#38BDF8);
+  --ux-grad:linear-gradient(160deg,#21424F 0%,#23334B 100%);
 }
 
 :is(.u098,.u435),:is(.u098,.u435) *,:is(.u098,.u435)::before,:is(.u098,.u435) *::before,:is(.u098,.u435)::after,:is(.u098,.u435) *::after{box-sizing:border-box}
