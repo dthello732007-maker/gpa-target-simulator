@@ -1180,7 +1180,7 @@ dialog.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint
 .site-banner-ic{width:56px;height:56px;border-radius:9999px;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--sky-bg);border:1.5px solid var(--sky-line);flex:none}
 .site-banner[data-style=warning] .site-banner-ic{background:var(--cream-bg);border-color:var(--cream-line)}
 .site-banner[data-style=success] .site-banner-ic{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
-.site-banner-img{width:100%;max-height:220px;border-radius:16px;object-fit:cover;display:block;border:1px solid var(--line);background:var(--soft)}
+.site-banner-img{width:auto;max-width:100%;height:auto;max-height:min(56vh,420px);border-radius:16px;object-fit:contain;display:block;border:1px solid var(--line);background:var(--soft)}
 .site-banner-img[hidden],.site-banner-ic[hidden],.site-banner-msg[hidden]{display:none!important}
 .site-banner-msg{width:100%;margin:0;font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
 .site-banner-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
