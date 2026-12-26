@@ -39,10 +39,9 @@
 main{max-width:1180px;margin:auto;padding:12px 14px}h1{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:24px;font-weight:900;margin:0}h2{font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:16.5px;font-weight:800;margin:20px 0 6px}
 header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .top-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(20,32,58,.045)}
-.nav-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--line);isolation:isolate}
-.nav-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:10px;background:var(--card);box-shadow:0 3px 10px rgba(20,32,58,.09);transition:transform .34s cubic-bezier(.34,1.28,.64,1);z-index:0;pointer-events:none;will-change:transform}
-.nav-tabs[data-active=curriculum] .nav-indicator{transform:translateX(100%)}
-.nav-tabs[data-active=tuition] .nav-indicator{transform:translateX(200%)}
+.nav-tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:4px;border-radius:13px;background:var(--soft);border:1px solid var(--line)}
+.nav-indicator{position:absolute;top:0;left:0;width:0;height:0;border-radius:9999px;background:var(--card);box-shadow:0 3px 10px rgba(20,32,58,.09);transform:translate3d(0,0,0);transition:transform .32s cubic-bezier(.34,1.25,.64,1),width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none;will-change:transform,width,height;box-sizing:border-box;opacity:0}
+/* .nav-indicator position is computed dynamically in JS via offsetLeft/offsetWidth */
 .nav-short{display:none}
 .nav-tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13.5px;font-weight:700;white-space:nowrap;transition:color .22s ease,transform .14s ease;-webkit-tap-highlight-color:transparent}
 .nav-tab:hover{color:var(--ink);box-shadow:none;transform:none}
@@ -903,7 +902,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
   .nav-tabs{border-radius:999px}
   .nav-indicator,.nav-tab{border-radius:999px}
-  :root[data-theme=dark] .nav-indicator{background:var(--soft);border-color:rgba(255,255,255,.12)}
+  :root[data-theme=dark] .nav-indicator{background:var(--soft);border:1px solid rgba(255,255,255,.12);box-shadow:none}
   .nav-tab:hover{background:color-mix(in srgb,var(--acc) 7%,transparent);color:var(--ink)}
   .nav-tab:hover svg{transform:scale(1.08)}
   .nav-account{border:1px solid transparent;transition:background-color .18s ease,border-color .18s ease,transform .14s ease}
@@ -934,6 +933,9 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
    NAV ALIGNMENT & ADMIN SHORTCUT (Light + Dark)
    Original Light Mode & Dark Mode palettes/3D borders preserved.
    ========================================================= */
+.nav-indicator.is-ready{opacity:1}
+.nav-indicator.no-anim{transition:none!important}
+@media(min-width:640px){.nav-indicator{z-index:1}.nav-tab{position:relative;z-index:2}.nav-tabs{position:relative;z-index:auto;isolation:auto}.nav-brand-desk,.nav-account{position:relative;z-index:2}}
 .nav-brand-desk{display:none;align-items:center;gap:8px;padding:0 6px 0 4px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:15px;color:var(--ink);white-space:nowrap;user-select:none}
 .nav-brand-desk img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
 .acc-admin-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:0 0 8px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--sky-line);border-bottom:3px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));background:var(--sky-bg);color:var(--acc-deep);font-weight:900;font-size:13.5px;text-decoration:none}
@@ -978,7 +980,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   }
   .nav-brand-desk{display:none!important}
   .nav-tabs{display:contents;width:auto;border:0;background:transparent;padding:0;box-shadow:none}
-  .nav-indicator{display:none!important}
+  .nav-indicator{display:block;top:0;left:0;bottom:auto;border-radius:9999px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:none}
   .nav-tab{
     display:flex;
     flex-direction:column;
@@ -1001,16 +1003,21 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .nav-tab svg{width:22px;height:22px;padding:1.5px;box-sizing:border-box;flex:none}
   .nav-tab span:not(.account-avatar):not(.account-dot):not(.avatar-initial):not(.nav-acc-label){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
   .nav-tab[aria-selected=true]{
-    background:color-mix(in srgb,var(--acc) 14%,var(--card));
-    border-color:color-mix(in srgb,var(--acc) 35%,transparent);
+    background:transparent;
+    border-color:transparent;
     color:var(--acc);
   }
   .nav-tab[aria-selected=true] svg{transform:none}
   :root[data-theme=dark] .nav-tab{color:var(--mute)}
   :root[data-theme=dark] .nav-tab[aria-selected=true]{
-    background:var(--soft);
-    border-color:rgba(255,255,255,.12);
+    background:transparent;
+    border-color:transparent;
     color:var(--acc);
+  }
+  :root[data-theme=dark] .nav-indicator{
+    background:var(--soft);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:none;
   }
   .nav-account{gap:4px;color:var(--mute)}
   .nav-account .account-avatar{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center}
@@ -1026,7 +1033,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .top-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;border-radius:9999px}
   .nav-brand-desk{display:none}
   .nav-tabs{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;border-radius:9999px}
-  .nav-indicator{width:calc((100% - 8px)/3);border-radius:9999px}
+  .nav-indicator{top:0;left:0;bottom:auto;border-radius:9999px}
   .nav-account{flex:none;max-width:165px;overflow:hidden;border-radius:9999px}
 }
 
@@ -1035,7 +1042,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .top-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:6px 10px;border-radius:9999px}
   .nav-brand-desk{display:inline-flex;grid-column:1;justify-self:start}
   .nav-tabs{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto;min-width:410px;border-radius:9999px}
-  .nav-indicator{width:calc((100% - 8px)/3);border-radius:9999px}
+  .nav-indicator{top:0;left:0;bottom:auto;border-radius:9999px}
   .nav-tab{height:38px;padding:0 16px;border-radius:9999px}
   .nav-account{grid-column:3;justify-self:end;max-width:210px;height:38px;padding:0 10px 0 6px;border-radius:9999px;overflow:hidden;background:transparent}
   .nav-account .nav-acc-label{max-width:160px;overflow:hidden}
@@ -1175,8 +1182,9 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 </section>
 <main>
 <header class="top-nav">
+<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
 <span class="nav-brand-desk" aria-hidden="true"><img src="icons/dog-icon-180.png" alt=""><span>MyGPA</span></span>
-<nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính"><span class="nav-indicator" aria-hidden="true"></span>
+<nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính">
 <button type="button" class="nav-tab" id="nav-calc" role="tab" data-tab="calc" aria-selected="true" aria-controls="view-calc"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h3"/></svg><span>Hiện tại</span></button>
 <button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span class="nav-full">Khung chương trình</span><span class="nav-short">Khung CT</span></button>
 <button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
@@ -2748,6 +2756,37 @@ function openAppDialog(dialog){
  }
  pushNavHash('modal','#modal-'+dialog.id);
 }
+let navIndInit=false;
+function updateNavIndicator(animate=true){
+ const ind=$('nav-indicator'),topNav=document.querySelector('.top-nav');
+ const btn=document.querySelector(`.nav-tab[data-tab="${activeTab}"]`);
+ if(!ind||!topNav||!btn)return;
+ const tr=topNav.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ if(!br.width||!br.height)return;
+ const sx=tr.width?topNav.offsetWidth/tr.width:1;
+ const sy=tr.height?topNav.offsetHeight/tr.height:1;
+ const x=(br.left-tr.left)*sx-topNav.clientLeft;
+ const y=(br.top-tr.top)*sy-topNav.clientTop;
+ const w=br.width*sx,h=br.height*sy;
+ const noAnim=!animate||!navIndInit;
+ if(noAnim)ind.classList.add('no-anim');
+ ind.style.width=w+'px';
+ ind.style.height=h+'px';
+ ind.style.transform=`translate3d(${x}px,${y}px,0)`;
+ ind.classList.add('is-ready');
+ if(noAnim){void ind.offsetWidth;ind.classList.remove('no-anim');navIndInit=true}
+}
+let navIndRaf=0;
+function scheduleNavIndicator(animate=false){
+ cancelAnimationFrame(navIndRaf);
+ navIndRaf=requestAnimationFrame(()=>updateNavIndicator(animate));
+}
+window.addEventListener('resize',()=>scheduleNavIndicator(false),{passive:true});
+document.fonts?.ready?.then(()=>scheduleNavIndicator(false));
+if(typeof ResizeObserver==='function'){
+ const tn=document.querySelector('.top-nav');
+ if(tn)new ResizeObserver(()=>scheduleNavIndicator(false)).observe(tn);
+}
 function setActiveTab(tab,persist=true,fromBack=false){
  const prev=activeTab;
  const next=tab==='curriculum'?'curriculum':(tab==='tuition'?'tuition':'calc');
@@ -2761,6 +2800,7 @@ function setActiveTab(tab,persist=true,fromBack=false){
  $('nav-calc').setAttribute('aria-selected',String(activeTab==='calc'));
  $('nav-curriculum').setAttribute('aria-selected',String(activeTab==='curriculum'));
  $('nav-tuition')?.setAttribute('aria-selected',String(activeTab==='tuition'));
+ scheduleNavIndicator(persist&&prev!==activeTab);
  if(activeTab==='curriculum'&&(curriculumDirty||prev!==activeTab)){curriculumDirty=false;renderCurriculum(prev!==activeTab&&persist)}
  if(activeTab==='tuition'&&(tuitionDirty||prev!==activeTab)){tuitionDirty=false;renderTuition()}
  if(persist&&prev!==activeTab){
@@ -3619,6 +3659,7 @@ function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}
   setTimeout(()=>{
    authEl.hidden=true;authEl.classList.remove('is-leaving','is-entering');
    document.body.classList.remove('is-auth');
+   scheduleNavIndicator(false);
    triggerPanelEnter($('view-calc'));
    if(canUseGoogleSheet()){
     if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:false,isInitial:true}).finally(()=>syncFromSheet());
@@ -3630,6 +3671,7 @@ function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}
  }else{
   if(authEl)authEl.hidden=true;
   document.body.classList.remove('is-auth');
+  scheduleNavIndicator(false);
   if(pushCloud&&isCloudSession())pushCloudWorkspace();
   else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:true,isInitial:false});
  }
