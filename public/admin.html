@@ -1845,21 +1845,55 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
         const act = r.action === 'restore' ? `Khôi phục từ v${r.restored_from_version}` : 'Xuất bản';
         let right;
         if (isCur) right = el('span', { class: 'badge ok', text: 'Đang dùng' });
-        else right = el('button', {
-          type: 'button', class: 'btn sm', text: 'Xem diff & khôi phục',
-          on: { click: () => {
-            try {
-              const cfg = SPEC[key].restore(st.current, r.value_json);
-              st.restore = { fromVersion: r.version, cfg };
-              st.pending = null;
-              renderDiff(key, SPEC[key].diff(st.current, cfg), `Khôi phục v${r.version} → tạo v${st.version + 1}`, true);
-              updateBar();
-              q(key, '[data-diff]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } catch (e) {
-              showMsg('global-msg', 'Không thể tạo bản khôi phục: ' + (e.errors ? e.errors.join(' · ') : e.message), 'err');
-            }
-          } },
-        });
+        else {
+          const restoreBtn = el('button', {
+            type: 'button', class: 'btn sm', text: 'Xem diff & khôi phục',
+            on: { click: () => {
+              try {
+                const cfg = SPEC[key].restore(st.current, r.value_json);
+                st.restore = { fromVersion: r.version, cfg };
+                st.pending = null;
+                renderDiff(key, SPEC[key].diff(st.current, cfg), `Khôi phục v${r.version} → tạo v${st.version + 1}`, true);
+                updateBar();
+                q(key, '[data-diff]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              } catch (e) {
+                showMsg('global-msg', 'Không thể tạo bản khôi phục: ' + (e.errors ? e.errors.join(' · ') : e.message), 'err');
+              }
+            } },
+          });
+          const delBtn = el('button', {
+            type: 'button', class: 'btn sm danger', text: 'Xóa',
+            on: { click: async () => {
+              if (!confirm(`Xóa bản lịch sử v${r.version} của “${key}”?\nThao tác này không hoàn tác được.`)) return;
+              delBtn.disabled = true;
+              try {
+                const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/delete_app_config_history`, {
+                  method: 'POST',
+                  headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ p_key: key, p_version: r.version }),
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                  const msg = data.message || data.hint || `HTTP ${res.status}`;
+                  if (res.status === 404 || /PGRST202|Could not find/i.test(msg)) {
+                    throw new Error('Chưa có hàm SQL delete_app_config_history. Hãy chạy supabase/migrations/app_config_history_delete.sql trên Supabase.');
+                  }
+                  throw new Error(msg);
+                }
+                if (st.restore?.fromVersion === r.version) {
+                  st.restore = null;
+                  hideDiff(key);
+                }
+                showMsg('global-msg', `Đã xóa bản lịch sử v${r.version} của “${key}”.`, 'ok');
+                await loadHistory(key);
+              } catch (e) {
+                showMsg('global-msg', 'Xóa lịch sử thất bại: ' + e.message, 'err');
+                delBtn.disabled = false;
+              }
+            } },
+          });
+          right = el('div', { class: 'row' }, [restoreBtn, delBtn]);
+        }
         list.appendChild(el('li', { class: isCur ? 'cur' : '' }, [
           el('div', { class: 'tl-head' }, [el('span', { class: 'tl-title', text: `v${r.version} · ${act}` }), right]),
           el('div', { class: 'mute', text: SPEC[key].summary(r.value_json) }),
