@@ -143,7 +143,7 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);tou
 .cur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .sem-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);content-visibility:auto;contain-intrinsic-size:220px;transition:border-color .2s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .sem-card:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 10px 26px rgba(20,32,58,.07)}
-.sem-card.is-anim{animation:sem-in .32s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*32ms) both}
+.sem-card.is-anim{animation:sem-in .22s cubic-bezier(.22,1,.36,1) min(calc(var(--i,0)*22ms),160ms) both}
 @keyframes sem-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 .sem-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--soft);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:background-color .18s ease}
 .sem-head:hover{background:color-mix(in srgb,var(--acc) 5%,var(--soft))}
@@ -225,7 +225,7 @@ dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);tou
 .tu-act-btn[hidden]{display:none!important}
 .tu-list-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 18px rgba(20,32,58,.04);margin-bottom:10px}
 .tu-row{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .2s ease}
-.tu-row.is-anim{animation:sem-in .26s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*22ms) both}
+.tu-row.is-anim{animation:sem-in .18s cubic-bezier(.22,1,.36,1) min(calc(var(--i,0)*16ms),120ms) both}
 .tu-row:last-child{border-bottom:0}
 .tu-row.is-sel{background:color-mix(in srgb,var(--acc) 6%,transparent)}
 .tu-row-main{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .14s ease}
@@ -436,7 +436,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1
 @media(prefers-reduced-motion:reduce){.u436,.u436 *,.u436 *::before,.u436 *::after,.nav-indicator,.tab-panel,.sem-card,.sem-body,.sem-chev{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media(max-width:899px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.cur-grid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:640px){
-  .top-nav{position:sticky;top:10px;z-index:1500;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  .top-nav{position:sticky;top:10px;z-index:1500;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 }
 @media(max-width:639px){
   main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -872,7 +872,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 @media(max-width:639px){
   main{padding-top:10px;padding-bottom:calc(102px + env(safe-area-inset-bottom))}
   .top-nav{padding:0;margin:0;border:0;background:transparent;box-shadow:none;height:0;overflow:visible}
-  .nav-tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;padding:5px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);box-shadow:0 12px 30px -10px rgba(15,23,42,.22)}
+  /* old fixed .nav-tabs removed; active floating pill is .top-nav */
   :root[data-theme=dark] .nav-tabs{background:rgba(25,41,58,.92);border-color:rgba(255,255,255,.12);box-shadow:0 14px 32px -10px rgba(4,10,18,.68)}
   .nav-indicator{top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:none}
   :root[data-theme=dark] .nav-indicator{background:var(--soft);border-color:rgba(255,255,255,.12)}
@@ -898,7 +898,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 /* Desktop Horizontal Top Nav & Web UI Polish */
 @media(min-width:640px){
   main{max-width:1180px;margin:auto;padding:14px 18px 40px}
-  .top-nav{position:sticky;top:10px;z-index:1500;border-radius:999px;padding:6px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  .top-nav{position:sticky;top:10px;z-index:1500;border-radius:999px;padding:6px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
   .nav-tabs{border-radius:999px}
   .nav-indicator,.nav-tab{border-radius:999px}
@@ -966,8 +966,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
     align-items:stretch;
     border-radius:9999px;
     background:color-mix(in srgb,var(--card) 94%,transparent);
-    backdrop-filter:blur(14px) saturate(140%);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
     border:1px solid var(--line);
     box-shadow:0 12px 30px -10px rgba(15,23,42,.22);
     z-index:3000;
@@ -1120,6 +1120,8 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 @media(max-width:560px){.site-banner{margin-top:2px;font-size:13px}}
 .acc-theme-row[hidden]{display:none!important}
 .ai-mode-tab[hidden]{display:none!important}
+.kpi input::placeholder{font-size:clamp(14px,3.6vw,16.5px);font-weight:700;letter-spacing:0;line-height:normal}
+button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin-link{touch-action:manipulation}
 </style>
 </head>
 <body class="has-splash">
