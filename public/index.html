@@ -1724,11 +1724,12 @@ function loadCachedRemoteConfig(){
  return false;
 }
 loadCachedRemoteConfig();
-const SITE_CONFIG_CACHE_KEY='gpa-site-config-v1',PROMPTS_CONFIG_CACHE_KEY='gpa-prompts-config-v1';
+const SITE_CONFIG_CACHE_KEY='gpa-site-config-v1',PROMPTS_CONFIG_CACHE_KEY='gpa-prompts-config-v1',BILLING_CONFIG_CACHE_KEY='gpa-billing-config-v1';
 function loadCachedAuxConfigs(){
  const U=globalThis.TUITION_CONFIG_UTILS;if(!U)return;
  try{const s=JSON.parse(localStorage.getItem(SITE_CONFIG_CACHE_KEY)||'null');if(s&&U.validateSiteConfig(s).ok)globalThis.SITE_CONFIG=s}catch(e){}
  try{const p=JSON.parse(localStorage.getItem(PROMPTS_CONFIG_CACHE_KEY)||'null');if(p&&U.validatePromptsConfig(p).ok)globalThis.PROMPTS_CONFIG=p}catch(e){}
+ try{const b=JSON.parse(localStorage.getItem(BILLING_CONFIG_CACHE_KEY)||'null');if(b&&U.validateBillingConfig(b).ok)globalThis.BILLING_CONFIG=b}catch(e){}
 }
 loadCachedAuxConfigs();
 function siteFeature(name){
@@ -4449,15 +4450,59 @@ function openAiImportDialog(){
 const topupDialog=$('topup-dialog');
 const TOPUP_META={p3k:'3.000đ',p6k:'6.000đ',p15k:'15.000đ',p30k:'30.000đ'};
 let topupOrder=null,topupPollTimer=0,topupSelectedPkg='p15k';
+function getActiveBillingConfig(){
+ const bc=globalThis.BILLING_CONFIG;
+ if(bc&&globalThis.TUITION_CONFIG_UTILS?.validateBillingConfig(bc).ok)return bc;
+ return {dailyFreeLimit:3,packages:[
+  {id:'p3k',amount:3000,credits:8,label:'3.000đ · +8 lượt',sub:'~375đ / lượt quét',hot:false,enabled:true},
+  {id:'p6k',amount:6000,credits:16,label:'6.000đ · +16 lượt',sub:'~375đ / lượt quét',hot:false,enabled:true},
+  {id:'p15k',amount:15000,credits:40,label:'15.000đ · +40 lượt',sub:'Dùng cả năm',hot:true,enabled:true},
+  {id:'p30k',amount:30000,credits:80,label:'30.000đ · +80 lượt',sub:'Tiết kiệm cho nhóm',hot:false,enabled:true},
+ ]};
+}
+function renderBillingUiFromConfig(){
+ const bc=getActiveBillingConfig();
+ const enabledPkgs=(bc.packages||[]).filter(p=>p&&p.enabled!==false);
+ if(!enabledPkgs.length)return;
+ Object.keys(TOPUP_META).forEach(k=>{delete TOPUP_META[k]});
+ enabledPkgs.forEach(p=>{TOPUP_META[p.id]=Number(p.amount).toLocaleString('vi-VN')+'đ'});
+ const grid=topupDialog?.querySelector('.topup-grid');
+ if(grid){
+  const frag=document.createDocumentFragment();
+  enabledPkgs.forEach(p=>{
+   const btn=document.createElement('button');
+   btn.type='button';
+   btn.className='topup-pkg'+(p.hot?' is-hot':'');
+   btn.dataset.topupPkg=p.id;
+   btn.setAttribute('aria-pressed','false');
+   if(p.hot){const badge=document.createElement('span');badge.className='topup-badge';badge.textContent='Phổ biến';btn.appendChild(badge)}
+   const cr=document.createElement('span');cr.className='topup-pkg-cr';cr.textContent=`+${p.credits} lượt`;btn.appendChild(cr);
+   const pr=document.createElement('span');pr.className='topup-pkg-price';pr.textContent=Number(p.amount).toLocaleString('vi-VN')+'đ';btn.appendChild(pr);
+   const sub=document.createElement('span');sub.className='topup-pkg-sub';sub.textContent=p.sub||`~${Math.round(p.amount/Math.max(1,p.credits))}đ / lượt quét`;btn.appendChild(sub);
+   const chk=document.createElement('span');chk.className='topup-pkg-check';chk.setAttribute('aria-hidden','true');chk.textContent='✓';btn.appendChild(chk);
+   btn.addEventListener('click',()=>setTopupSelectedPkg(p.id));
+   frag.appendChild(btn);
+  });
+  grid.replaceChildren(frag);
+ }
+ const desc=$('topup-step-1')?.querySelector('.ai-prompt-desc b');
+ if(desc)desc.textContent=`${bc.dailyFreeLimit} lượt miễn phí / 24h`;
+ if(!TOPUP_META[topupSelectedPkg]){
+  const hot=enabledPkgs.find(p=>p.hot)||enabledPkgs[0];
+  topupSelectedPkg=hot.id;
+ }
+ setTopupSelectedPkg(topupSelectedPkg);
+}
 function setTopupSelectedPkg(pkgId){
- topupSelectedPkg=TOPUP_META[pkgId]?pkgId:'p15k';
+ const firstKey=Object.keys(TOPUP_META)[0]||'p15k';
+ topupSelectedPkg=TOPUP_META[pkgId]?pkgId:firstKey;
  topupDialog?.querySelectorAll('[data-topup-pkg]').forEach(b=>{
   const on=b.dataset.topupPkg===topupSelectedPkg;
   b.classList.toggle('is-selected',on);
   b.setAttribute('aria-pressed',on?'true':'false');
  });
  const cBtn=$('topup-confirm-btn');
- if(cBtn)cBtn.textContent=`Chọn gói ${TOPUP_META[topupSelectedPkg]} →`;
+ if(cBtn)cBtn.textContent=`Chọn gói ${TOPUP_META[topupSelectedPkg]||''} →`;
 }
 function stopTopupPoll(){clearInterval(topupPollTimer);topupPollTimer=0}
 function setTopupStep(step){
@@ -4470,7 +4515,7 @@ function openTopupDialog(){
  if(!siteFeature('aiTopup')){showSaveError('Tính năng nạp lượt đang tạm bảo trì. Vui lòng quay lại sau.');return}
  if(!isCloudSession()){showSaveError('Hãy đăng nhập tài khoản để nạp lượt quét AI.');return}
  $('topup-err-1').textContent='';$('topup-err-2').textContent='';
- setTopupSelectedPkg(topupSelectedPkg||'p15k');
+ renderBillingUiFromConfig();
  setTopupStep(1);
  openAppDialog(topupDialog);
 }
@@ -4966,6 +5011,14 @@ function applyRemotePromptsRow(value){
  try{localStorage.setItem(PROMPTS_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
  return true;
 }
+function applyRemoteBillingRow(value){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(!U.validateBillingConfig(value).ok||U.configsEqual(globalThis.BILLING_CONFIG,value))return false;
+ globalThis.BILLING_CONFIG=U.cloneJson(value);
+ try{localStorage.setItem(BILLING_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
+ renderBillingUiFromConfig();
+ return true;
+}
 let remoteConfigFetchedAt=0;
 async function fetchRemoteConfigs(){
  const cfg=getCloudCfg();
@@ -4973,7 +5026,7 @@ async function fetchRemoteConfigs(){
  const ctrl=typeof AbortController==='function'?new AbortController():null;
  const timer=ctrl?setTimeout(()=>ctrl.abort(),3000):0;
  try{
-  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=in.(tuition,site,prompts)&select=key,value_json,version,updated_at`,{
+  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=in.(tuition,site,prompts,billing)&select=key,value_json,version,updated_at`,{
    headers:{apikey:cfg.anonKey},
    signal:ctrl?ctrl.signal:undefined
   });
@@ -4988,12 +5041,14 @@ async function fetchRemoteConfigs(){
     if(row.key==='tuition')changed=applyRemoteTuitionRow(row.value_json)||changed;
     else if(row.key==='site')changed=applyRemoteSiteRow(row.value_json)||changed;
     else if(row.key==='prompts')changed=applyRemotePromptsRow(row.value_json)||changed;
+    else if(row.key==='billing')changed=applyRemoteBillingRow(row.value_json)||changed;
    }catch(e){}
   }
   return changed;
  }catch(e){return false}
  finally{if(timer)clearTimeout(timer)}
 }
+renderBillingUiFromConfig();
 renderSiteBanner();
 applySiteFeaturesToUi();
 fetchRemoteConfigs();
