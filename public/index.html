@@ -1658,6 +1658,15 @@ function recordLoginFail(){
 function recordLoginSuccess(){setThrottle({count:0,ts:0,until:0})}
 function emptySemesters(){return Array.from({length:ORIG_D.length},()=>[])}
 function defaultCoursesForNewUser(){
+ const U=globalThis.TUITION_CONFIG_UTILS,cc=globalThis.CURRICULUM_CONFIG;
+ if(cc&&Array.isArray(cc.semesters)&&(!U||U.validateCurriculumConfig(cc).ok)){
+  return cc.semesters.map(sem=>sem.map(x=>{
+   const obj={cid:x.id,n:x.n,c:x.c,d:'',k:'1',t:x.t||'Bắt buộc'};
+   if(x.th>0)obj.th=x.th;
+   if(x.cat)obj.cat=x.cat;
+   return obj;
+  }));
+ }
  return ORIG_D.map(sem=>sem.map(x=>({n:x.n,c:x.c,d:'',k:'1',t:getCourseTag(x)[1]==='e'?'Tự chọn':'Bắt buộc'})));
 }
 function loadStoredSession(){
@@ -1724,11 +1733,12 @@ function loadCachedRemoteConfig(){
  return false;
 }
 loadCachedRemoteConfig();
-const SITE_CONFIG_CACHE_KEY='gpa-site-config-v1',PROMPTS_CONFIG_CACHE_KEY='gpa-prompts-config-v1';
+const SITE_CONFIG_CACHE_KEY='gpa-site-config-v1',PROMPTS_CONFIG_CACHE_KEY='gpa-prompts-config-v1',CURRICULUM_CONFIG_CACHE_KEY='gpa-curriculum-config-v1';
 function loadCachedAuxConfigs(){
  const U=globalThis.TUITION_CONFIG_UTILS;if(!U)return;
  try{const s=JSON.parse(localStorage.getItem(SITE_CONFIG_CACHE_KEY)||'null');if(s&&U.validateSiteConfig(s).ok)globalThis.SITE_CONFIG=s}catch(e){}
  try{const p=JSON.parse(localStorage.getItem(PROMPTS_CONFIG_CACHE_KEY)||'null');if(p&&U.validatePromptsConfig(p).ok)globalThis.PROMPTS_CONFIG=p}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem(CURRICULUM_CONFIG_CACHE_KEY)||'null');if(c&&U.validateCurriculumConfig(c).ok)globalThis.CURRICULUM_CONFIG=c}catch(e){}
 }
 loadCachedAuxConfigs();
 function siteFeature(name){
@@ -4966,6 +4976,42 @@ function applyRemotePromptsRow(value){
  try{localStorage.setItem(PROMPTS_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
  return true;
 }
+function applyCurriculumMergeNow(nextCfg=globalThis.CURRICULUM_CONFIG){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(!U||!nextCfg||!U.validateCurriculumConfig(nextCfg).ok)return false;
+ if(typeof createAutoBackup==='function')createAutoBackup('Trước khi áp dụng khung chương trình mới');
+ const{semesters,stats}=U.mergeCurriculumWithUserData(D,nextCfg);
+ D.splice(0,D.length,...semesters);
+ curriculumDirty=true;tuitionDirty=true;
+ userEditedInSession=true;
+ draw();
+ if(activeTab==='curriculum')renderCurriculum(true);
+ if(activeTab==='tuition')renderTuition();
+ const keptMsg=stats.keptWithGrade?` · giữ lại ${stats.keptWithGrade} môn đã có điểm`:'';
+ showSaveToast(`Đã cập nhật khung mới (${stats.moved} chuyển kỳ, ${stats.added} thêm mới${keptMsg})`);
+ return true;
+}
+function applyRemoteCurriculumRow(value){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(!U.validateCurriculumConfig(value).ok||U.configsEqual(globalThis.CURRICULUM_CONFIG,value))return false;
+ globalThis.CURRICULUM_CONFIG=U.cloneJson(value);
+ try{localStorage.setItem(CURRICULUM_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
+ const scope=typeof getStorageScope==='function'?getStorageScope():null;
+ if(!scope||scope.allowSheet)return true;
+ if(typeof hadSavedLocal==='boolean'&&!hadSavedLocal&&typeof userEditedInSession==='boolean'&&!userEditedInSession&&currentSession?.role==='user'){
+  const base=defaultCoursesForNewUser();
+  D.splice(0,D.length,...base);
+  curriculumDirty=true;tuitionDirty=true;
+  draw();
+  if(activeTab==='curriculum')renderCurriculum(false);
+  if(activeTab==='tuition')renderTuition();
+  return true;
+ }
+ if(typeof showSaveToast==='function'){
+  showSaveToast('Có khung chương trình mới',{undoLabel:'Áp dụng (giữ điểm)',undo:()=>applyCurriculumMergeNow(globalThis.CURRICULUM_CONFIG)});
+ }
+ return true;
+}
 let remoteConfigFetchedAt=0;
 async function fetchRemoteConfigs(){
  const cfg=getCloudCfg();
@@ -4973,7 +5019,7 @@ async function fetchRemoteConfigs(){
  const ctrl=typeof AbortController==='function'?new AbortController():null;
  const timer=ctrl?setTimeout(()=>ctrl.abort(),3000):0;
  try{
-  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=in.(tuition,site,prompts)&select=key,value_json,version,updated_at`,{
+  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=in.(tuition,site,prompts,curriculum)&select=key,value_json,version,updated_at`,{
    headers:{apikey:cfg.anonKey},
    signal:ctrl?ctrl.signal:undefined
   });
@@ -4988,6 +5034,7 @@ async function fetchRemoteConfigs(){
     if(row.key==='tuition')changed=applyRemoteTuitionRow(row.value_json)||changed;
     else if(row.key==='site')changed=applyRemoteSiteRow(row.value_json)||changed;
     else if(row.key==='prompts')changed=applyRemotePromptsRow(row.value_json)||changed;
+    else if(row.key==='curriculum')changed=applyRemoteCurriculumRow(row.value_json)||changed;
    }catch(e){}
   }
   return changed;
