@@ -3778,6 +3778,7 @@ function enterWorkspace(session,fromAuth=false,{pushCloud=false,pullCloud=false}
   if(pushCloud&&isCloudSession())pushCloudWorkspace();
   else if(pullCloud&&isCloudSession())pullCloudWorkspace({silent:true,isInitial:false});
  }
+ if(typeof renderSiteBanner==='function')renderSiteBanner();
 }
 function showAuthScreen(animate=true){
  const authEl=$('auth-screen');
@@ -4923,13 +4924,32 @@ function canOpenSiteBanner(){
   &&!document.body.classList.contains('is-auth')
   &&!document.querySelector('dialog[open]');
 }
+function isBannerEligibleNow(b){
+ if(!b||b.enabled!==true)return false;
+ const now=Date.now();
+ if(typeof b.startAt==='string'&&b.startAt){
+  const s=Date.parse(b.startAt);
+  if(!Number.isNaN(s)&&now<s)return false;
+ }
+ if(typeof b.endAt==='string'&&b.endAt){
+  const e=Date.parse(b.endAt);
+  if(!Number.isNaN(e)&&now>e)return false;
+ }
+ if(b.targetMode==='selected'){
+  const list=Array.isArray(b.targetEmails)?b.targetEmails.map(x=>String(x||'').trim().toLowerCase()).filter(Boolean):[];
+  if(!list.length)return false;
+  const userEmail=String(currentSession?.email||'').trim().toLowerCase();
+  if(!userEmail||!list.includes(userEmail))return false;
+ }
+ return true;
+}
 function tryOpenSiteBanner(){
  if(!siteBannerPending)return;
  const box=$('site-banner');
  if(!box||box.open)return;
  if(!canOpenSiteBanner())return;
  const cfg=globalThis.SITE_CONFIG,b=cfg?.banner;
- if(!b||b.enabled!==true)return;
+ if(!isBannerEligibleNow(b)){siteBannerPending=false;return}
  const sig=siteBannerSignature(b);
  if(isSiteBannerDismissed(sig)){siteBannerPending=false;return}
  siteBannerPending=false;
@@ -4951,7 +4971,7 @@ function renderSiteBanner(){
  const rawImg=typeof b?.imageUrl==='string'?b.imageUrl.trim():'';
  const hasImg=Boolean(rawImg&&U&&U.isSafeLinkUrl(rawImg));
  const hasMsg=Boolean(b&&typeof b.message==='string'&&b.message.trim());
- if(!b||b.enabled!==true||(!hasMsg&&!hasImg)||(U&&!U.validateSiteConfig(cfg).ok)){
+ if(!isBannerEligibleNow(b)||(!hasMsg&&!hasImg)||(U&&!U.validateSiteConfig(cfg).ok)){
   siteBannerPending=false;
   if(box.open)box.close();
   return;

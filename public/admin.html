@@ -148,7 +148,7 @@ dialog.confirm-dlg::backdrop{background:rgba(10,18,34,.52);backdrop-filter:blur(
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .field label,.lbl{display:block;font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:5px}
-input[type=text],input[type=number],input[type=url],select,textarea{width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
+input[type=text],input[type=number],input[type=url],input[type=datetime-local],select,textarea{width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft)}
 textarea{min-height:70px;resize:vertical;line-height:1.5}
 textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;min-height:220px}
@@ -445,10 +445,40 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
             </div>
             <div class="field" style="max-width:220px"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
           </div>
+
+          <div class="bn-section">
+            <span class="bn-section-t">4. Đối tượng nhận &amp; hẹn giờ</span>
+            <div class="seg" role="radiogroup" aria-label="Đối tượng nhận thông báo">
+              <label><input type="radio" name="s-target-mode" value="all">🌐 Tất cả mọi người</label>
+              <label><input type="radio" name="s-target-mode" value="selected">👤 Chỉ người được chọn</label>
+            </div>
+            <div class="field" id="s-target-emails-wrap" hidden>
+              <label for="s-target-emails">Danh sách email (mỗi dòng hoặc cách nhau bằng dấu phẩy, tối đa 100)</label>
+              <textarea id="s-target-emails" placeholder="sv1@haui.edu.vn&#10;sv2@gmail.com" style="min-height:74px"></textarea>
+              <span class="mute">Chỉ tài khoản đăng nhập đúng email này mới thấy. Lưu ý: bảng <code>app_config</code> đọc công khai nên không ghi thông tin nhạy cảm ở đây.</span>
+            </div>
+            <div class="bn-row-2">
+              <div class="field">
+                <label for="s-start-at">Bắt đầu hiện (để trống = ngay lập tức)</label>
+                <input id="s-start-at" type="datetime-local">
+              </div>
+              <div class="field">
+                <label for="s-end-at">Kết thúc hiện (để trống = không hết hạn)</label>
+                <input id="s-end-at" type="datetime-local">
+              </div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn sm ghost" id="s-clear-schedule">Xóa lịch hẹn</button>
+              <span class="mute">Tự ẩn/hiện theo giờ máy người dùng — không cần xóa hay khôi phục.</span>
+            </div>
+          </div>
         </div>
 
         <div class="bn-preview-col">
-          <span class="lbl">Xem trước popup thực tế</span>
+          <div class="bn-section-h" style="margin-bottom:6px">
+            <span class="lbl" style="margin:0">Xem trước popup thực tế</span>
+            <span class="badge" id="bn-status-badge">Đang tắt</span>
+          </div>
           <div class="bn-stage">
             <div class="bn" id="bn-preview" data-style="info">
               <img class="bn-preview-img" id="bn-img" alt="" hidden>
@@ -1112,6 +1142,23 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   });
 
   /* ---------- Form SITE ---------- */
+  function isoToLocalInput(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function localInputToIso(val) {
+    const s = String(val || '').trim();
+    if (!s) return '';
+    const d = new Date(s);
+    return Number.isNaN(d.getTime()) ? '' : d.toISOString();
+  }
+  function parseTargetEmails(text) {
+    const parts = String(text || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+    return Array.from(new Set(parts));
+  }
   function fillSite(cfg) {
     const b = cfg.banner || {}, f = cfg.features || {};
     $('s-enabled').checked = b.enabled === true;
@@ -1121,6 +1168,11 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     $('s-link-url').value = String(b.linkUrl ?? '');
     $('s-link-label').value = String(b.linkLabel ?? '');
     $('s-autohide').value = String(b.autoHideSec ?? 0);
+    const mode = b.targetMode === 'selected' ? 'selected' : 'all';
+    document.querySelectorAll('input[name="s-target-mode"]').forEach(r => { r.checked = r.value === mode; });
+    $('s-target-emails').value = Array.isArray(b.targetEmails) ? b.targetEmails.join('\n') : '';
+    $('s-start-at').value = isoToLocalInput(b.startAt);
+    $('s-end-at').value = isoToLocalInput(b.endAt);
     $('s-f-aiScan').checked = f.aiScan !== false;
     $('s-f-aiTopup').checked = f.aiTopup !== false;
     $('s-f-seasonalTheme').checked = f.seasonalTheme !== false;
@@ -1129,6 +1181,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
   function readSiteDraft() {
     const style = document.querySelector('input[name="s-style"]:checked')?.value || 'info';
+    const targetMode = document.querySelector('input[name="s-target-mode"]:checked')?.value === 'selected' ? 'selected' : 'all';
     const auto = $('s-autohide').value === '' ? 0 : Number($('s-autohide').value);
     return {
       banner: {
@@ -1139,6 +1192,10 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
         linkUrl: String($('s-link-url').value).trim(),
         linkLabel: String($('s-link-label').value).trim(),
         autoHideSec: auto,
+        targetMode,
+        targetEmails: parseTargetEmails($('s-target-emails').value),
+        startAt: localInputToIso($('s-start-at').value),
+        endAt: localInputToIso($('s-end-at').value),
       },
       features: {
         aiScan: $('s-f-aiScan').checked,
@@ -1147,6 +1204,11 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       },
     };
   }
+  $('s-clear-schedule')?.addEventListener('click', () => {
+    $('s-start-at').value = '';
+    $('s-end-at').value = '';
+    onEdit('site');
+  });
   function setImgUploadStatus(text, kind) {
     const elStatus = $('s-img-status');
     if (!elStatus) return;
@@ -1156,6 +1218,30 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
   function renderBannerPreview() {
     const d = readSiteDraft().banner;
+    const emailWrap = $('s-target-emails-wrap');
+    if (emailWrap) emailWrap.hidden = d.targetMode !== 'selected';
+    const statusBadge = $('bn-status-badge');
+    if (statusBadge) {
+      const now = Date.now();
+      const sMs = d.startAt ? Date.parse(d.startAt) : 0;
+      const eMs = d.endAt ? Date.parse(d.endAt) : 0;
+      if (!d.enabled) {
+        statusBadge.className = 'badge';
+        statusBadge.textContent = 'Đang tắt';
+      } else if (sMs && now < sMs) {
+        statusBadge.className = 'badge amber';
+        statusBadge.textContent = `Sắp tới · ${fmtTime(d.startAt)}`;
+      } else if (eMs && now > eMs) {
+        statusBadge.className = 'badge warn';
+        statusBadge.textContent = `Đã hết hạn`;
+      } else if (d.targetMode === 'selected') {
+        statusBadge.className = 'badge ok';
+        statusBadge.textContent = `Hiển thị · ${d.targetEmails.length} email`;
+      } else {
+        statusBadge.className = 'badge ok';
+        statusBadge.textContent = 'Hiển thị · Tất cả';
+      }
+    }
     const box = $('bn-preview');
     box.dataset.style = ['info', 'warning', 'success'].includes(d.style) ? d.style : 'info';
     box.classList.toggle('off', !d.enabled);

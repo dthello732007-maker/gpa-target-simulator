@@ -67,6 +67,10 @@ globalThis.SITE_CONFIG = {
     linkLabel: '',
     imageUrl: '',
     autoHideSec: 0,
+    targetMode: 'all',
+    targetEmails: [],
+    startAt: '',
+    endAt: '',
   },
   features: {
     aiScan: true,

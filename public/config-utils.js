@@ -376,6 +376,41 @@
       if (!isNonNegInt(b.autoHideSec) || b.autoHideSec > 3600) {
         errors.push('Thời gian tự ẩn phải là số nguyên giây từ 0 đến 3600 (0 = không tự ẩn).');
       }
+      const mode = b.targetMode === undefined ? 'all' : b.targetMode;
+      if (mode !== 'all' && mode !== 'selected') {
+        errors.push('Đối tượng nhận thông báo phải là all hoặc selected.');
+      }
+      if (b.targetEmails !== undefined) {
+        if (!Array.isArray(b.targetEmails)) {
+          errors.push('Danh sách email nhận thông báo phải là mảng.');
+        } else if (b.targetEmails.length > 100) {
+          errors.push('Chỉ chọn tối đa 100 email nhận thông báo.');
+        } else {
+          for (const em of b.targetEmails) {
+            if (typeof em !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.trim())) {
+              errors.push(`Email không hợp lệ: "${String(em ?? '')}".`);
+              break;
+            }
+          }
+        }
+      }
+      if (b.enabled === true && mode === 'selected' && (!Array.isArray(b.targetEmails) || b.targetEmails.length === 0)) {
+        errors.push('Chọn "Chỉ người được chọn" thì phải nhập ít nhất 1 email.');
+      }
+      const sAt = b.startAt === undefined ? '' : b.startAt;
+      const eAt = b.endAt === undefined ? '' : b.endAt;
+      if (typeof sAt !== 'string' || (sAt !== '' && Number.isNaN(Date.parse(sAt)))) {
+        errors.push('Thời gian bắt đầu không hợp lệ.');
+      }
+      if (typeof eAt !== 'string' || (eAt !== '' && Number.isNaN(Date.parse(eAt)))) {
+        errors.push('Thời gian kết thúc không hợp lệ.');
+      }
+      if (typeof sAt === 'string' && typeof eAt === 'string' && sAt !== '' && eAt !== '') {
+        const sm = Date.parse(sAt), em = Date.parse(eAt);
+        if (!Number.isNaN(sm) && !Number.isNaN(em) && em <= sm) {
+          errors.push('Thời gian kết thúc phải sau thời gian bắt đầu.');
+        }
+      }
     }
     if (!f || typeof f !== 'object' || Array.isArray(f)) {
       errors.push('features phải là đối tượng.');
@@ -391,6 +426,13 @@
     const changes = [];
     if (!prevCfg || !nextCfg) return changes;
     const fmtBool = v => (v === true ? 'Bật' : v === false ? 'Tắt' : String(v ?? ''));
+    const fmtMode = v => (v === 'selected' ? 'Chỉ người được chọn' : 'Tất cả mọi người');
+    const fmtEmails = v => (Array.isArray(v) && v.length ? v.join(', ') : '');
+    const fmtDate = v => {
+      if (!v) return '';
+      const d = new Date(v);
+      return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleString('vi-VN');
+    };
     const bannerFields = [
       ['enabled', 'Banner: bật/tắt', fmtBool],
       ['message', 'Banner: nội dung', String],
@@ -399,11 +441,18 @@
       ['linkUrl', 'Banner: link', String],
       ['linkLabel', 'Banner: chữ trên link', String],
       ['autoHideSec', 'Banner: tự ẩn (giây)', String],
+      ['targetMode', 'Banner: đối tượng', fmtMode],
+      ['targetEmails', 'Banner: email nhận', fmtEmails],
+      ['startAt', 'Banner: bắt đầu lúc', fmtDate],
+      ['endAt', 'Banner: kết thúc lúc', fmtDate],
     ];
     for (const [k, label, fmt] of bannerFields) {
       const a = prevCfg.banner?.[k];
       const b = nextCfg.banner?.[k];
-      if (a !== b) changes.push({ label, before: fmt(a ?? ''), after: fmt(b ?? '') });
+      const eq = k === 'targetEmails'
+        ? stableStringify(Array.isArray(a) ? a : []) === stableStringify(Array.isArray(b) ? b : [])
+        : (k === 'targetMode' ? (a || 'all') === (b || 'all') : (a ?? '') === (b ?? ''));
+      if (!eq) changes.push({ label, before: fmt(a ?? (k === 'targetMode' ? 'all' : '')), after: fmt(b ?? (k === 'targetMode' ? 'all' : '')) });
     }
     const featureFields = [
       ['aiScan', 'Tính năng: Quét ảnh AI'],

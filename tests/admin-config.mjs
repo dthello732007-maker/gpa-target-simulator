@@ -166,6 +166,14 @@ assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', i
 assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', imageUrl: 'javascript:alert(1)' } })).ok, false, 'ảnh javascript: phải bị chặn');
 assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', imageUrl: '//evil.example/a.png' } })).ok, false, 'ảnh //evil phải bị chặn');
 assert.ok(diffSiteConfigs(siteDefault, site({ banner: { imageUrl: 'https://example.com/a.png' } })).some(d => d.label === 'Banner: ảnh'), 'diff site phải báo đổi ảnh');
+// targeting & schedule
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Riêng', targetMode: 'selected', targetEmails: ['a@haui.edu.vn', 'b@gmail.com'] } })).ok, true, 'chỉ định email hợp lệ phải qua');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Riêng', targetMode: 'selected', targetEmails: [] } })).ok, false, 'chọn selected mà không có email phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Riêng', targetMode: 'selected', targetEmails: ['not-an-email'] } })).ok, false, 'email sai định dạng phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Hẹn giờ', startAt: '2026-12-26T00:00:00.000Z', endAt: '2026-12-30T23:59:00.000Z' } })).ok, true, 'lịch hợp lệ phải qua');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Sai lịch', startAt: '2026-12-30T00:00:00.000Z', endAt: '2026-12-26T00:00:00.000Z' } })).ok, false, 'endAt trước startAt phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'Sai ngày', startAt: 'not-a-date' } })).ok, false, 'startAt sai định dạng phải bị chặn');
+assert.ok(diffSiteConfigs(siteDefault, site({ banner: { targetMode: 'selected', targetEmails: ['a@gmail.com'] } })).some(d => d.label === 'Banner: đối tượng'), 'diff phải báo đổi đối tượng');
 
 // 9. key `prompts`
 const promptsDefault = vm.runInContext('PROMPTS_CONFIG', ctx);
