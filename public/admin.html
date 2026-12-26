@@ -30,15 +30,26 @@ a{color:var(--acc-deep)}
 .mute{color:var(--mute);font-size:12.5px}
 code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:12.5px}
 
-/* Header dính */
-.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.hdr-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hdr-title{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto}
-.hdr-title img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
-.hdr-title h1{font-size:17px;font-weight:900;white-space:nowrap}
-.hdr-title small{display:block;font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Header dính hợp nhất giống .top-nav (CHỈ 1 lớp backdrop-filter: blur(8px)) */
+.hdr{position:sticky;top:0;z-index:50;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;pointer-events:none}
+.hdr-card{pointer-events:auto;max-width:1120px;margin:0 auto;padding:6px 8px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"brand actions" "tabs tabs";align-items:center;gap:6px 8px;border-radius:20px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--line);border-bottom:3px solid var(--line-deep);box-shadow:0 6px 20px -10px rgba(15,23,42,.18)}
+:root[data-theme=dark] .hdr-card{background:rgba(25,41,58,.90);border-color:rgba(255,255,255,.12);border-bottom-color:rgba(255,255,255,.18);box-shadow:0 10px 26px -12px rgba(4,10,18,.58)}
+.hdr-title{grid-area:brand;display:flex;align-items:center;gap:8px;min-width:0}
+.hdr-title img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.hdr-title h1{font-size:15.5px;font-weight:900;white-space:nowrap}
+.hdr-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.hdr-short{display:inline}
+.hdr-full{display:none}
+@media(min-width:520px){.hdr-short{display:none}.hdr-full{display:inline}.hdr-title h1{font-size:16.5px}}
+@media(min-width:1100px){
+  .hdr{padding:calc(10px + env(safe-area-inset-top)) 16px 6px}
+  .hdr-card{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand tabs actions";gap:10px;padding:6px 10px;border-radius:9999px}
+  .hdr-actions{gap:6px}
+}
+/* Thẻ trạng thái chung (email + 2 badge) chuyển xuống dưới thanh trên cùng */
+.status-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 16px}
+.status-user{min-width:0;font-size:13px;font-weight:700;color:var(--mute);overflow-wrap:anywhere}
 .hdr-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.hdr-actions{display:flex;align-items:center;gap:6px}
 
 /* Pill / badge / button */
 .badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
@@ -46,11 +57,14 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:12.5px}
 .badge.warn{background:color-mix(in srgb,var(--warn) 11%,var(--card));color:var(--warn);border-color:color-mix(in srgb,var(--warn) 32%,transparent)}
 .badge.amber{background:var(--cream-bg);color:var(--cream-ink);border-color:var(--cream-line)}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,transform .12s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,transform .1s ease,box-shadow .1s ease}
 .btn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn.primary{background:var(--acc);border-color:transparent;color:var(--on-acc)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.primary{background:var(--acc);border-color:transparent;color:var(--on-acc);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 72%,#000)}
+:root[data-theme=dark] .btn.primary{box-shadow:0 2px 0 var(--acc-deep)}
+.btn.primary:active{transform:translateY(1px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 72%,#000)}
+:root[data-theme=dark] .btn.primary:active{box-shadow:0 1px 0 var(--acc-deep)}
 .btn.cta{background:var(--cta);border-color:transparent;color:#fff}
 .btn.danger{color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--card));border-color:color-mix(in srgb,var(--warn) 30%,var(--line))}
 .btn.ghost{background:transparent}
@@ -60,14 +74,28 @@ a.btn{color:var(--ink)}
 
 .wrap{max-width:1040px;margin:0 auto;padding:14px 16px 48px}
 
-/* Pill tabs nổi */
-.tabs-wrap{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:40;display:flex;justify-content:center;margin:4px 0 14px;pointer-events:none}
-.tabs{pointer-events:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 10px 28px -12px rgba(15,23,42,.25);width:min(640px,100%)}
-.tab{height:38px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+/* Tabs tích hợp + pill trượt #tab-indicator (~220ms) */
+.tabs{grid-area:tabs;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:9999px;background:var(--soft);border:1px solid var(--line);width:100%;max-width:560px;justify-self:center}
+:root[data-theme=dark] .tabs{background:var(--bg);border-color:rgba(255,255,255,.10)}
+.tab-indicator{position:absolute;top:0;left:0;width:0;height:0;border-radius:9999px;background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);box-shadow:0 2px 8px rgba(14,165,233,.12);transform:translate3d(0,0,0);transition:transform .22s cubic-bezier(.34,1.2,.64,1),width .22s cubic-bezier(.22,1,.36,1),height .22s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none;will-change:transform,width,height;opacity:0}
+.tab-indicator.is-ready{opacity:1}
+.tab-indicator.no-anim{transition:none!important}
+:root[data-theme=dark] .tab-indicator{background:var(--soft);border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.tab{position:relative;z-index:1;height:36px;padding:0 8px;border:0;border-radius:9999px;background:transparent;color:var(--mute);font:inherit;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;transition:color .18s ease,transform .1s ease}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected=true]{background:var(--acc);color:var(--on-acc)}
-.tab .tab-dirty{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:var(--cta);vertical-align:middle}
-@media(max-width:560px){.tab{font-size:12.5px;padding:0 6px}.tabs-wrap{top:calc(98px + env(safe-area-inset-top))}}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected=true]{color:var(--acc)}
+.tab-full{display:none}
+.tab-short{display:inline}
+@media(min-width:640px){.tab-full{display:inline}.tab-short{display:none}.tab{padding:0 12px;font-size:13.5px}}
+.tab .tab-dirty{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--cta);vertical-align:middle}
+@media(max-width:479px){
+  .hdr-title img{width:24px;height:24px}
+  .hdr-title h1{font-size:14.5px}
+  .hdr-actions .btn.sm{min-height:32px;padding:0 10px;font-size:12px}
+  .hdr-actions .btn.icon{width:32px;min-height:32px}
+  .tab{height:34px;font-size:12.5px;padding:0 4px}
+}
 
 /* Card */
 .card{background:var(--card);border:1.5px solid var(--line);border-bottom:4px solid var(--line-deep);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
@@ -92,7 +120,9 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 .switch{position:relative;flex:none;width:46px;height:26px}
 .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
 .switch span{position:absolute;inset:0;border-radius:999px;background:var(--line-deep);transition:background-color .18s ease}
-.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.34,1.45,.64,1)}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.34,1.45,.64,1),width .15s ease}
+.switch input:active+span::after{width:24px}
+.switch input:checked:active+span::after{transform:translateX(16px)}
 .switch input:checked+span{background:var(--acc)}
 .switch input:checked+span::after{transform:translateX(20px)}
 .switch input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
@@ -163,38 +193,45 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 .panel{animation:panel-in .16s cubic-bezier(.22,1,.36,1) both}
 @keyframes panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .btn,.tab,.switch,button,select{touch-action:manipulation}
-@media(prefers-reduced-motion:reduce){.bar,.panel{animation:none}}
+.msg:not([hidden]),.card[data-diff]:not([hidden]){animation:pop-in .18s cubic-bezier(.22,1,.36,1) both}
+@keyframes pop-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .bar,.panel,.msg:not([hidden]),.card[data-diff]:not([hidden]){animation:none!important}
+  .tab-indicator,.btn,.tab,.switch span,.switch span::after{transition:none!important}
+}
 @media(max-width:560px){.bar-btns{width:100%}.bar-btns .btn{flex:1 1 0;padding:0 8px;font-size:12.5px}}
 </style>
 </head>
 <body>
 <header class="hdr">
-  <div class="hdr-in">
+  <div class="hdr-card">
     <div class="hdr-title">
       <img src="icons/dog-icon-180.png" alt="">
-      <div><h1>Quản trị MyGPA</h1><small id="hdr-user">Đang kiểm tra đăng nhập…</small></div>
+      <h1><span class="hdr-full">Quản trị MyGPA</span><span class="hdr-short">MyGPA Admin</span></h1>
     </div>
-    <div class="hdr-badges">
-      <span class="badge" id="badge-source"><span class="dot"></span><span id="badge-source-text">Đang tải…</span></span>
-      <span class="badge" id="badge-version">DB v--</span>
+    <div class="tabs" id="admin-tabs" role="tablist" aria-label="Nhóm cấu hình">
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+      <button type="button" class="tab" role="tab" id="tab-tuition" data-tab="tuition" aria-selected="true" aria-controls="panel-tuition">Học phí</button>
+      <button type="button" class="tab" role="tab" id="tab-site" data-tab="site" aria-selected="false" aria-controls="panel-site"><span class="tab-full">Thông báo &amp; Tính năng</span><span class="tab-short">Thông báo</span></button>
+      <button type="button" class="tab" role="tab" id="tab-prompts" data-tab="prompts" aria-selected="false" aria-controls="panel-prompts"><span class="tab-full">Prompt &amp; Mẫu AI</span><span class="tab-short">Prompt AI</span></button>
     </div>
     <div class="hdr-actions">
       <button type="button" class="btn icon ghost" id="btn-theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">◐</button>
-      <a class="btn sm" href="./" id="btn-back">← Về app</a>
-      <button type="button" class="btn sm primary" id="btn-google-login">Đăng nhập Google</button>
+      <a class="btn sm" href="./" id="btn-back"><span class="hdr-full">← Về app</span><span class="hdr-short">← App</span></a>
+      <button type="button" class="btn sm primary" id="btn-google-login"><span class="hdr-full">Đăng nhập Google</span><span class="hdr-short">Đăng nhập</span></button>
       <button type="button" class="btn sm" id="btn-logout" hidden>Đăng xuất</button>
     </div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="tabs-wrap">
-    <div class="tabs" role="tablist" aria-label="Nhóm cấu hình">
-      <button type="button" class="tab" role="tab" id="tab-tuition" data-tab="tuition" aria-selected="true" aria-controls="panel-tuition">Học phí</button>
-      <button type="button" class="tab" role="tab" id="tab-site" data-tab="site" aria-selected="false" aria-controls="panel-site">Thông báo &amp; Tính năng</button>
-      <button type="button" class="tab" role="tab" id="tab-prompts" data-tab="prompts" aria-selected="false" aria-controls="panel-prompts">Prompt &amp; Mẫu AI</button>
+  <section class="card status-strip" aria-label="Trạng thái kết nối và tài khoản">
+    <div class="status-user" id="hdr-user">Đang kiểm tra đăng nhập…</div>
+    <div class="hdr-badges">
+      <span class="badge" id="badge-source"><span class="dot"></span><span id="badge-source-text">Đang tải…</span></span>
+      <span class="badge" id="badge-version">DB v--</span>
     </div>
-  </div>
+  </section>
 
   <div id="auth-msg" class="msg err" role="alert" hidden></div>
   <div id="global-msg" class="msg" role="status" hidden></div>
@@ -537,12 +574,42 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
 
   /* ---------- Tab ---------- */
+  let tabIndInit = false, tabIndRaf = 0;
+  function updateTabIndicator(animate = true) {
+    const ind = $('tab-indicator'), tabs = $('admin-tabs'), btn = $('tab-' + activeKey);
+    if (!ind || !tabs || !btn) return;
+    const tr = tabs.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    if (!br.width || !br.height) return;
+    const sx = tr.width ? tabs.offsetWidth / tr.width : 1;
+    const sy = tr.height ? tabs.offsetHeight / tr.height : 1;
+    const x = (br.left - tr.left) * sx - tabs.clientLeft;
+    const y = (br.top - tr.top) * sy - tabs.clientTop;
+    const noAnim = !animate || !tabIndInit;
+    if (noAnim) ind.classList.add('no-anim');
+    ind.style.width = (br.width * sx) + 'px';
+    ind.style.height = (br.height * sy) + 'px';
+    ind.style.transform = `translate3d(${x}px,${y}px,0)`;
+    ind.classList.add('is-ready');
+    if (noAnim) { void ind.offsetWidth; ind.classList.remove('no-anim'); tabIndInit = true; }
+  }
+  function scheduleTabIndicator(animate = false) {
+    cancelAnimationFrame(tabIndRaf);
+    tabIndRaf = requestAnimationFrame(() => updateTabIndicator(animate));
+  }
+  window.addEventListener('resize', () => scheduleTabIndicator(false), { passive: true });
+  document.fonts?.ready?.then(() => scheduleTabIndicator(false));
+  if (typeof ResizeObserver === 'function' && $('admin-tabs')) {
+    new ResizeObserver(() => scheduleTabIndicator(false)).observe($('admin-tabs'));
+  }
+
   function setTab(key) {
+    const prevKey = activeKey;
     activeKey = KEYS.includes(key) ? key : 'tuition';
     KEYS.forEach(k => {
       panel(k).hidden = k !== activeKey;
       $('tab-' + k).setAttribute('aria-selected', String(k === activeKey));
     });
+    scheduleTabIndicator(tabIndInit && prevKey !== activeKey);
     try { history.replaceState(null, '', '#' + activeKey); } catch {}
     updateHeaderBadges();
     updateBar();
