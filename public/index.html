@@ -4768,7 +4768,7 @@ function runIntroSplash(syncPromise){
  }
  let seenInSession=false;
  try{seenInSession=sessionStorage.getItem('gpa-splash-seen')==='1';sessionStorage.setItem('gpa-splash-seen','1')}catch(e){}
- const minHoldMs=seenInSession?180:1480,maxHoldMs=seenInSession?320:1750;
+ const minHoldMs=seenInSession?430:1195,maxHoldMs=seenInSession?540:1395;
  splash.style.setProperty('--sp-dur',minHoldMs+'ms');
  let syncDone=!autoSyncEnabled,started=false;
  Promise.resolve(syncPromise).finally(()=>{syncDone=true});
