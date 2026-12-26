@@ -3521,8 +3521,22 @@ async function checkServerIsAdmin(accessToken){
 async function connectOwnerCloud(pw){
  if(!getCloudCfg())return null;
  try{
-  const data=await callUsernameAuth({action:'login',username:OWNER_USER,password:pw});
+  const cachedEmail=String(loadEmailMap()[OWNER_USER]||'').trim().toLowerCase();
+  let data=null;
+  if(cachedEmail&&cachedEmail.includes('@')){
+   try{
+    const direct=await cloudAuthReq('token?grant_type=password',{email:cachedEmail,password:pw});
+    if(direct?.access_token&&direct?.user?.id)data=direct;
+   }catch(e){}
+  }
+  if(!data){
+   data=await callUsernameAuth({action:'login',username:OWNER_USER,password:pw});
+  }
   if(data?.access_token&&data?.user?.id){
+   if(data.user.email)rememberUserEmail(OWNER_USER,data.user.email);
+   const adminRes=await checkServerIsAdmin(data.access_token);
+   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   if(!isOwner)return null;
    return{
     userId:data.user.id,
     accessToken:data.access_token,
@@ -4046,14 +4060,14 @@ $('auth-forgot-form')?.addEventListener('submit',async e=>{
  if($('auth-forgot-ok'))$('auth-forgot-ok').textContent='';
  try{
   const redirectTo=location.origin+location.pathname;
-  if(!raw.includes('@')){
+  if(raw===OWNER_USER){
    const data=await callUsernameAuth({action:'forgot_password',username:raw,redirectTo});
    if($('auth-forgot-ok'))$('auth-forgot-ok').textContent=data.message||'Nếu tài khoản này có gắn email thật, liên kết đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư (hoặc thư rác).';
    return;
   }
-  const email=raw;
+  const email=await resolveLoginEmail(raw);
   if(email.endsWith('@bigboss.app')){
-   showAuthErr('auth-forgot-err','Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục.');
+   showAuthErr('auth-forgot-err',raw.includes('@')?'Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục.':'Chưa tìm thấy email cho tên đăng nhập này. Hãy nhập trực tiếp Email thật bạn đã đăng ký.');
    return;
   }
   const res=await fetch(`${cfg.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,{
@@ -4163,28 +4177,28 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
   showAuthErr('auth-login-err','');
   try{
    const isEmail=rawU.includes('@');
-   const data=isEmail
-    ?await cloudAuthReq('token?grant_type=password',{email:rawU,password:pw})
-    :await callUsernameAuth({action:'login',username:rawU,password:pw});
+   const loginEmail=isEmail?rawU:await resolveLoginEmail(rawU);
+   const data=await cloudAuthReq('token?grant_type=password',{email:loginEmail,password:pw});
    const meta=data.user?.user_metadata||{};
-   const [adminRes,prefetchedCloud]=await Promise.all([
-    checkServerIsAdmin(data.access_token),
-    fetchCloudWorkspaceRow(data.user.id,data.access_token)
-   ]);
-   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   let isOwner=false;
+   if(isEmail){
+    const adminRes=await checkServerIsAdmin(data.access_token);
+    isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   }
    const uname=isOwner?OWNER_USER:(meta.username||rawU.split('@')[0]).trim().toLowerCase();
    const displayName=(meta.display_name||(isOwner?'BigBoss':uname)).trim();
-   const sessionEmail=isEmail?rawU:String(data.user?.email||'').trim().toLowerCase();
-   if(isEmail)rememberUserEmail(uname,rawU);
+   rememberUserEmail(uname,loginEmail);
    const session={
-    role:isOwner?'owner':'user',username:uname,displayName,email:sessionEmail,
+    role:isOwner?'owner':'user',username:uname,displayName,email:loginEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    recordLoginSuccess();
-   enterWorkspace(session,true,{pullCloud:true,prefetchedCloud});
+   enterWorkspace(session,true,{pullCloud:true});
   }catch(err){
    recordLoginFail();
-   showAuthErr('auth-login-err',err.message||'Tên đăng nhập hoặc mật khẩu không đúng.');
+   const base=err.message||'Đăng nhập thất bại.';
+   const hint=(!rawU.includes('@')&&base.includes('Sai thông tin'))?' (Nếu bạn đăng ký kèm Email, hãy thử nhập Email thật để đăng nhập.)':'';
+   showAuthErr('auth-login-err',base+hint);
   }finally{loginInFlight=false;setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
   return;
  }
