@@ -165,13 +165,24 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 .cat-table input{max-width:110px}
 .add-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;border:1.5px dashed var(--line-deep);border-radius:16px}
 
-/* Banner preview (giống trang chính) */
-.bn{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;border:1.5px solid var(--sky-line);background:var(--sky-bg);font-size:13.5px;font-weight:700;line-height:1.45}
-.bn[data-style=warning]{border-color:var(--cream-line);background:var(--cream-bg)}
-.bn[data-style=success]{border-color:color-mix(in srgb,var(--mint) 40%,var(--line));background:var(--mint-bg)}
-.bn-msg{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
-.bn-link{font-weight:900;text-decoration:underline}
-.bn.off{opacity:.5;filter:grayscale(.6)}
+/* Bố cục 2 cột Thông báo nổi: trái là form, phải là xem trước popup */
+.bn-split{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media(min-width:860px){.bn-split{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:22px}}
+.bn-stage{padding:20px 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,var(--soft));border:1px dashed var(--line-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px}
+.bn{width:100%;max-width:340px;padding:22px 18px 18px;border-radius:22px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));background:var(--card);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 16px 36px -14px rgba(10,18,34,.25);transition:opacity .18s ease}
+:root[data-theme=dark] .bn{box-shadow:0 18px 40px -14px rgba(0,0,0,.62)}
+.bn[data-style=warning]{border-color:var(--cream-line);border-bottom-color:color-mix(in srgb,var(--cream-line) 80%,var(--cream-ink))}
+.bn[data-style=success]{border-color:color-mix(in srgb,var(--mint) 42%,var(--line));border-bottom-color:color-mix(in srgb,var(--mint) 55%,var(--line-deep))}
+.bn-ic{width:50px;height:50px;border-radius:9999px;display:grid;place-items:center;font-size:25px;line-height:1;background:var(--sky-bg);border:1.5px solid var(--sky-line)}
+.bn[data-style=warning] .bn-ic{background:var(--cream-bg);border-color:var(--cream-line)}
+.bn[data-style=success] .bn-ic{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
+.bn-msg{width:100%;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.bn-actions{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.bn-link{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--acc-deep);font-size:13px;font-weight:800;text-decoration:none}
+:root[data-theme=dark] .bn-link{color:var(--acc);border-color:rgba(255,255,255,.14)}
+.bn-link[hidden]{display:none!important}
+.bn-ok{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:6px 12px;border-radius:12px;background:var(--acc);color:var(--on-acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:900;box-shadow:0 2px 0 var(--acc-deep)}
+.bn.off{opacity:.48;filter:grayscale(.6)}
 
 /* Diff */
 .diff-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
@@ -325,32 +336,45 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     </div>
 
     <div class="card" data-editor>
-      <div class="card-h"><div><h2>Banner thông báo đầu trang</h2><p class="mute">Nội dung hiển thị dạng chữ thuần (không chạy HTML).</p></div></div>
-      <div class="switch-row">
-        <div><b>Bật banner</b><span class="mute">Hiện ngay dưới thanh điều hướng của app.</span></div>
-        <label class="switch"><input type="checkbox" id="s-enabled" aria-label="Bật banner"><span></span></label>
-      </div>
-      <div class="field" style="margin-top:8px">
-        <label for="s-message">Nội dung (tối đa 500 ký tự)</label>
-        <textarea id="s-message" maxlength="500" placeholder="vd: Lịch đăng ký học phần kỳ 2 mở từ 05/01."></textarea>
-        <div class="counter" data-count-for="s-message" data-max="500"></div>
-      </div>
-      <div class="field" style="margin-top:8px">
-        <span class="lbl">Kiểu màu</span>
-        <div class="seg" role="radiogroup" aria-label="Kiểu màu banner">
-          <label><input type="radio" name="s-style" value="info">ℹ️ Thông tin</label>
-          <label><input type="radio" name="s-style" value="warning">⚠️ Cảnh báo</label>
-          <label><input type="radio" name="s-style" value="success">✅ Thành công</label>
+      <div class="card-h"><div><h2>Thông báo nổi</h2><p class="mute">Tự hiện dạng popup giữa màn hình sau khi qua splash/đăng nhập. Nội dung chỉ hiển thị chữ thuần.</p></div></div>
+      <div class="bn-split">
+        <div>
+          <div class="switch-row">
+            <div><b>Bật thông báo nổi</b><span class="mute">Người dùng bấm "Đã hiểu" sẽ không hiện lại cho đến khi nội dung đổi.</span></div>
+            <label class="switch"><input type="checkbox" id="s-enabled" aria-label="Bật thông báo nổi"><span></span></label>
+          </div>
+          <div class="field" style="margin-top:8px">
+            <label for="s-message">Nội dung (tối đa 500 ký tự)</label>
+            <textarea id="s-message" maxlength="500" placeholder="vd: Lịch đăng ký học phần kỳ 2 mở từ 05/01."></textarea>
+            <div class="counter" data-count-for="s-message" data-max="500"></div>
+          </div>
+          <div class="field" style="margin-top:8px">
+            <span class="lbl">Kiểu màu</span>
+            <div class="seg" role="radiogroup" aria-label="Kiểu màu thông báo nổi">
+              <label><input type="radio" name="s-style" value="info">ℹ️ Thông tin</label>
+              <label><input type="radio" name="s-style" value="warning">⚠️ Cảnh báo</label>
+              <label><input type="radio" name="s-style" value="success">✅ Thành công</label>
+            </div>
+          </div>
+          <div class="grid" style="margin-top:12px">
+            <div class="field"><label for="s-link-url">Link (tùy chọn)</label><input id="s-link-url" type="text" maxlength="500" placeholder="https://… hoặc /#tuition" autocomplete="off" spellcheck="false"></div>
+            <div class="field"><label for="s-link-label">Chữ trên link</label><input id="s-link-label" type="text" maxlength="60" placeholder="Xem chi tiết"></div>
+            <div class="field"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
+          </div>
         </div>
-      </div>
-      <div class="grid" style="margin-top:12px">
-        <div class="field"><label for="s-link-url">Link (tùy chọn)</label><input id="s-link-url" type="text" maxlength="500" placeholder="https://… hoặc /#tuition" autocomplete="off" spellcheck="false"></div>
-        <div class="field"><label for="s-link-label">Chữ trên link</label><input id="s-link-label" type="text" maxlength="60" placeholder="Xem chi tiết"></div>
-        <div class="field"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
-      </div>
-      <div style="margin-top:14px">
-        <span class="lbl">Xem trước</span>
-        <div class="bn" id="bn-preview" data-style="info"><span id="bn-ic" aria-hidden="true">ℹ️</span><span class="bn-msg" id="bn-msg"></span><a class="bn-link" id="bn-link" hidden></a></div>
+        <div>
+          <span class="lbl">Xem trước popup</span>
+          <div class="bn-stage">
+            <div class="bn" id="bn-preview" data-style="info">
+              <span class="bn-ic" id="bn-ic" aria-hidden="true">ℹ️</span>
+              <span class="bn-msg" id="bn-msg"></span>
+              <div class="bn-actions">
+                <a class="bn-link" id="bn-link" hidden></a>
+                <span class="bn-ok" aria-hidden="true">Đã hiểu</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -458,7 +482,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       diff: (a, b) => utils.diffSiteConfigs(a, b),
       build: (cur, draft) => strictClone(draft, utils.validateSiteConfig),
       restore: (cur, target) => strictClone(target, utils.validateSiteConfig),
-      summary: v => `Banner ${v?.banner?.enabled ? 'bật' : 'tắt'} · AI ${v?.features?.aiScan === false ? 'tắt' : 'bật'} · Nạp ${v?.features?.aiTopup === false ? 'tắt' : 'bật'} · Theme ${v?.features?.seasonalTheme === false ? 'tắt' : 'bật'}`,
+      summary: v => `Thông báo nổi ${v?.banner?.enabled ? 'bật' : 'tắt'} · AI ${v?.features?.aiScan === false ? 'tắt' : 'bật'} · Nạp ${v?.features?.aiTopup === false ? 'tắt' : 'bật'} · Theme ${v?.features?.seasonalTheme === false ? 'tắt' : 'bật'}`,
     },
     prompts: {
       validate: c => utils.validatePromptsConfig(c),
@@ -878,6 +902,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   const editTimers = {};
   function scheduleEdit(key, target) {
     if (target?.id && document.querySelector(`[data-count-for="${target.id}"]`)) updateCounterFor(target);
+    if (key === 'site') renderBannerPreview();
     clearTimeout(editTimers[key]);
     editTimers[key] = setTimeout(() => onEdit(key), 150);
   }

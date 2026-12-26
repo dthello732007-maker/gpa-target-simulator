@@ -1161,19 +1161,27 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   }
 }
 
-/* Banner thông báo đầu trang (cấu hình key `site` trên Supabase) */
-.site-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px 10px 14px;border-radius:14px;border:1.5px solid var(--sky-line);background:var(--sky-bg);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;box-shadow:0 4px 14px rgba(15,23,42,.04)}
-.site-banner[hidden]{display:none!important}
-.site-banner[data-style=warning]{border-color:var(--cream-line);background:var(--cream-bg)}
-.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint) 40%,var(--line));background:var(--mint-bg)}
-.site-banner-ic{flex:none;font-size:16px;line-height:1}
-.site-banner-msg{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
-.site-banner-link{flex:none;color:var(--acc-deep);font-weight:900;text-decoration:underline;text-underline-offset:2px}
-:root[data-theme=dark] .site-banner-link{color:var(--acc)}
+/* Popup thông báo nổi <dialog> giữa màn hình (cấu hình key `site` trên Supabase) */
+dialog.site-banner{width:min(420px,calc(100vw - 28px));max-height:min(82vh,560px);margin:auto;padding:24px 22px 20px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));border-radius:24px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 24px 60px -18px rgba(10,18,34,.38);overflow:auto;overscroll-behavior:contain}
+dialog.site-banner::backdrop{background:rgba(10,18,34,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog.site-banner[open]{display:flex;flex-direction:column;align-items:center;gap:14px;animation:sb-pop .2s cubic-bezier(.22,1,.36,1) both}
+dialog.site-banner[data-style=warning]{border-color:var(--cream-line);border-bottom-color:color-mix(in srgb,var(--cream-line) 80%,var(--cream-ink))}
+dialog.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint) 42%,var(--line));border-bottom-color:color-mix(in srgb,var(--mint) 55%,var(--line-deep))}
+:root[data-theme=dark] dialog.site-banner{background:var(--card);box-shadow:0 26px 64px -18px rgba(0,0,0,.7)}
+.site-banner-ic{width:56px;height:56px;border-radius:9999px;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--sky-bg);border:1.5px solid var(--sky-line);flex:none}
+.site-banner[data-style=warning] .site-banner-ic{background:var(--cream-bg);border-color:var(--cream-line)}
+.site-banner[data-style=success] .site-banner-ic{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
+.site-banner-msg{width:100%;margin:0;font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.site-banner-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.site-banner-link{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--acc-deep);font-weight:800;font-size:14px;text-decoration:none;transition:border-color .15s ease,background-color .15s ease}
+:root[data-theme=dark] .site-banner-link{color:var(--acc);border-color:rgba(255,255,255,.14)}
+.site-banner-link:hover{border-color:var(--acc)}
 .site-banner-link[hidden]{display:none!important}
-.site-banner-x{flex:none;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
-.site-banner-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
-@media(max-width:560px){.site-banner{margin-top:2px;font-size:13px}}
+.site-banner-x{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:var(--acc);color:var(--on-acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 var(--acc-deep);cursor:pointer;touch-action:manipulation}
+.site-banner-x:hover{filter:brightness(1.04)}
+.site-banner-x:active{transform:translateY(2px);box-shadow:0 1px 0 var(--acc-deep)}
+@keyframes sb-pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){dialog.site-banner[open]{animation:none}}
 .acc-theme-row[hidden]{display:none!important}
 .ai-mode-tab[hidden]{display:none!important}
 .kpi input::placeholder{font-size:clamp(14px,3.6vw,16.5px);font-weight:700;letter-spacing:0;line-height:normal}
@@ -1252,7 +1260,7 @@ button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin
 <span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
 </header>
-<div class="site-banner" id="site-banner" role="status" aria-live="polite" data-style="info" hidden><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><span class="site-banner-msg" id="site-banner-msg"></span><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close" aria-label="Ẩn thông báo">×</button></div>
+<dialog class="site-banner" id="site-banner" aria-labelledby="site-banner-msg" data-style="info"><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><p class="site-banner-msg" id="site-banner-msg"></p><div class="site-banner-actions"><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close">Đã hiểu</button></div></dialog>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
 <div class="parroto-hero">
 <div class="parroto-hero-text">
@@ -4830,18 +4838,59 @@ setInterval(()=>{if(document.hidden)return;syncFromSheet();if(isCloudSession())p
 window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
 /* === Cấu hình từ Supabase (key tuition | site | prompts): nạp nền, áp dụng ngay trong phiên === */
-let siteBannerTimer=0;
+let siteBannerTimer=0,siteBannerPending=false,siteBannerAutoHiddenSig='',siteBannerRetryTimer=0;
 function siteBannerSignature(b){return [b.style,b.message,b.linkUrl,b.linkLabel].join('\u0001')}
+function dismissSiteBanner(){
+ const b=globalThis.SITE_CONFIG?.banner;
+ if(b){try{localStorage.setItem('gpa-site-banner-dismissed',siteBannerSignature(b))}catch(e){}}
+ siteBannerPending=false;
+ clearTimeout(siteBannerTimer);siteBannerTimer=0;
+ const box=$('site-banner');
+ if(box&&box.open)box.close();
+}
+function canOpenSiteBanner(){
+ return !document.body.classList.contains('has-splash')
+  &&!document.body.classList.contains('is-auth')
+  &&!document.querySelector('dialog[open]');
+}
+function tryOpenSiteBanner(){
+ if(!siteBannerPending)return;
+ const box=$('site-banner');
+ if(!box||box.open)return;
+ if(!canOpenSiteBanner())return;
+ const cfg=globalThis.SITE_CONFIG,b=cfg?.banner;
+ if(!b||b.enabled!==true)return;
+ const sig=siteBannerSignature(b);
+ let dismissed='';try{dismissed=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
+ if(dismissed===sig||siteBannerAutoHiddenSig===sig){siteBannerPending=false;return}
+ siteBannerPending=false;
+ box.showModal();
+ if(typeof syncModalScrollLock==='function')syncModalScrollLock();
+ clearTimeout(siteBannerTimer);siteBannerTimer=0;
+ const sec=Number(b.autoHideSec)||0;
+ if(sec>0)siteBannerTimer=setTimeout(()=>{
+  siteBannerAutoHiddenSig=sig;
+  if(box.open)box.close();
+ },sec*1000);
+}
 function renderSiteBanner(){
  const box=$('site-banner');if(!box)return;
  clearTimeout(siteBannerTimer);siteBannerTimer=0;
  const U=globalThis.TUITION_CONFIG_UTILS;
  const cfg=globalThis.SITE_CONFIG;
  const b=cfg?.banner;
- if(!b||b.enabled!==true||typeof b.message!=='string'||!b.message.trim()||(U&&!U.validateSiteConfig(cfg).ok)){box.hidden=true;return}
- let dismissed='';try{dismissed=sessionStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
+ if(!b||b.enabled!==true||typeof b.message!=='string'||!b.message.trim()||(U&&!U.validateSiteConfig(cfg).ok)){
+  siteBannerPending=false;
+  if(box.open)box.close();
+  return;
+ }
  const sig=siteBannerSignature(b);
- if(dismissed===sig){box.hidden=true;return}
+ let dismissed='';try{dismissed=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
+ if(dismissed===sig||siteBannerAutoHiddenSig===sig){
+  siteBannerPending=false;
+  if(box.open)box.close();
+  return;
+ }
  const style=['info','warning','success'].includes(b.style)?b.style:'info';
  box.dataset.style=style;
  $('site-banner-ic').textContent=style==='warning'?'⚠️':style==='success'?'✅':'ℹ️';
@@ -4854,16 +4903,27 @@ function renderSiteBanner(){
   link.textContent=(typeof b.linkLabel==='string'&&b.linkLabel.trim())?b.linkLabel:'Xem chi tiết';
   link.hidden=false;
  }else{link.removeAttribute('href');link.textContent='';link.hidden=true}
- box.hidden=false;
- const sec=Number(b.autoHideSec)||0;
- if(sec>0)siteBannerTimer=setTimeout(()=>{box.hidden=true},sec*1000);
+ siteBannerPending=true;
+ if(!box.open)tryOpenSiteBanner();
 }
-$('site-banner-close')?.addEventListener('click',()=>{
- const b=globalThis.SITE_CONFIG?.banner;
- if(b){try{sessionStorage.setItem('gpa-site-banner-dismissed',siteBannerSignature(b))}catch(e){}}
- clearTimeout(siteBannerTimer);
- const box=$('site-banner');if(box)box.hidden=true;
+$('site-banner-close')?.addEventListener('click',dismissSiteBanner);
+$('site-banner')?.addEventListener('cancel',e=>{e.preventDefault();dismissSiteBanner()});
+$('site-banner')?.addEventListener('click',e=>{if(e.target===$('site-banner'))dismissSiteBanner()});
+$('site-banner')?.addEventListener('close',()=>{
+ clearTimeout(siteBannerTimer);siteBannerTimer=0;
+ if(typeof syncModalScrollLock==='function')syncModalScrollLock();
 });
+if(typeof MutationObserver==='function'){
+ new MutationObserver(()=>{
+  if(siteBannerPending){clearTimeout(siteBannerRetryTimer);siteBannerRetryTimer=setTimeout(tryOpenSiteBanner,120)}
+ }).observe(document.body,{attributes:true,attributeFilter:['class']});
+}
+document.addEventListener('close',e=>{
+ if(e.target!==$('site-banner')&&siteBannerPending){
+  clearTimeout(siteBannerRetryTimer);
+  siteBannerRetryTimer=setTimeout(tryOpenSiteBanner,180);
+ }
+},true);
 function applySiteFeaturesToUi(){
  applyXmas(getSavedXmas(),false);
  if(!siteFeature('aiScan')&&aiInputTab==='scan')setAiInputTab('paste');
