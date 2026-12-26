@@ -11,6 +11,9 @@
  * 4. Tăng `priceVer` lên 1 (ví dụ: 2 -> 3).
  * 5. Tăng `CACHE_NAME` trong public/service-worker.js (ví dụ: v51 -> v52)
  *    để trình duyệt tải lại config.js mới khi có mạng.
+ *
+ * SITE_CONFIG và PROMPTS_CONFIG bên dưới là nội dung mặc định khi chưa có
+ * cấu hình trên Supabase (key `site`, `prompts`) hoặc khi mất mạng.
  */
 globalThis.TUITION_CONFIG = {
   defaultRule: 'k20',
@@ -53,4 +56,46 @@ globalThis.TUITION_CONFIG = {
       },
     },
   },
+};
+
+globalThis.SITE_CONFIG = {
+  banner: {
+    enabled: false,
+    message: '',
+    style: 'info',
+    linkUrl: '',
+    linkLabel: '',
+    autoHideSec: 0,
+  },
+  features: {
+    aiScan: true,
+    aiTopup: true,
+    seasonalTheme: true,
+  },
+};
+
+globalThis.PROMPTS_CONFIG = {
+  chatgptPrompt: `Hãy đọc danh sách môn học / bảng điểm / ảnh chương trình đào tạo mà tôi gửi kèm và chuyển sang ĐÚNG định dạng sau (CHỈ trả về 1 khối code thuần, không thêm giải thích thừa):
+
+Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm
+1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5
+2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |
+
+Quy tắc bắt buộc:
+- Kỳ: số học kỳ từ 1 đến 8 (nếu không rõ ghi 1).
+- TC: tổng số tín chỉ (số nguyên, vd: 2, 3, 4, 5).
+- TH: số tín chỉ thực hành / thí nghiệm (nếu không có ghi 0; nếu môn có thực hành ghi đúng số TC thực hành).
+- Nhóm: CHỈ chọn 1 trong 8 giá trị: Đại cương, Cơ sở ngành, Chuyên ngành, Phòng máy, Đồ án, Thực tập, Ngoại ngữ, GDTC.
+- Nhãn: CHỈ chọn 1 trong 4 giá trị: Bắt buộc, Tự chọn, Kỳ xuân, Kỳ hè.
+- Điểm: điểm hệ 10 (nếu chưa có điểm thì để trống).
+
+Đây là dữ liệu môn học của tôi:
+[DÁN DANH SÁCH HOẶC GỬI ẢNH CHƯƠNG TRÌNH ĐÀO TẠO VÀO ĐÂY]`,
+  aiSampleText: `Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm
+1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5
+1 | Đại số tuyến tính | 3 | 0 | Đại cương | Bắt buộc | 8.0
+2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |
+3 | Lập trình hướng đối tượng | 3 | 1 | Cơ sở ngành | Bắt buộc |
+3 | Mạng máy tính | 3 | 1 | Chuyên ngành | Bắt buộc |
+5 | Đồ án cơ sở ngành | 2 | 0 | Đồ án | Bắt buộc |`,
 };
