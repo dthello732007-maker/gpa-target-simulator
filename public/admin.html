@@ -20,7 +20,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FFA987;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}}
 :root[data-theme=dark]{--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FFA987;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 body.has-bar{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:"Nunito","Be Vietnam Pro",sans-serif;margin:0}
