@@ -118,6 +118,8 @@ a.btn{color:var(--ink)}
 .user-hit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--soft) 45%,var(--card));cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
 .user-hit:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
 .user-hit.is-selected{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.user-hit:active{transform:translateY(1px) scale(.99)}
+@media(prefers-reduced-motion:reduce){.user-hit:active,.btn:active,.tab:active{transform:none!important}}
 .user-hit-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 dialog.confirm-dlg{padding:0;border:0;border-radius:22px;background:transparent;max-width:420px;width:calc(100% - 32px);color:var(--ink)}
 dialog.confirm-dlg::backdrop{background:rgba(10,18,34,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}

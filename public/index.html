@@ -70,7 +70,8 @@ header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .util-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .util-bar .bar{gap:7px}
 .util-bar button{padding:6px 11px;font-size:13px;font-weight:600}
-.account-dialog{width:min(420px,calc(100vw - 24px));max-height:min(88vh,760px);padding:16px 16px 18px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);overflow-y:auto;will-change:transform,opacity}
+.account-dialog{width:min(420px,calc(100vw - 24px));max-height:min(88vh,760px);padding:16px 16px 18px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 22px 54px rgba(10,18,34,.24);overflow-y:auto;scrollbar-width:none;will-change:transform,opacity}
+.account-dialog::-webkit-scrollbar{display:none}
 .account-dialog[open]{animation:acc-pop .22s cubic-bezier(.22,1,.36,1) both;overscroll-behavior:contain}
 @keyframes acc-pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
 html.modal-open,body.modal-open,html:has(dialog[open]),body:has(dialog[open]){overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}
@@ -1194,7 +1195,17 @@ dialog.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint
 .acc-theme-row[hidden]{display:none!important}
 .ai-mode-tab[hidden]{display:none!important}
 .kpi input::placeholder{font-size:clamp(14px,3.6vw,16.5px);font-weight:700;letter-spacing:0;line-height:normal}
-button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin-link{touch-action:manipulation}
+button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin-link,summary,.site-banner-link,.ai-rev-del,.x{touch-action:manipulation}
+.acc-admin-link,.site-banner-link,summary,.ai-rev-del,.x,.tu-cart-chip button,.tu-cat-badge,.ai-th-step button,.ai-thumb button{transition:transform .1s ease,box-shadow .1s ease,border-color .15s ease,background-color .15s ease,color .15s ease}
+.acc-admin-link:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--sky-line) 80%,var(--acc))}
+:root[data-theme=dark] .acc-admin-link:active{box-shadow:0 1px 0 rgba(155,229,200,.42)}
+#ai-scan-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--cta-deep)}
+.site-banner-link:active{transform:translateY(2px);background:var(--card)}
+summary:active,.ai-rev-del:active,.x:active,.tu-cart-chip button:active,.tu-cat-badge:active,.ai-th-step button:active,.ai-thumb button:active{transform:translateY(1.5px) scale(.95)}
+@media(prefers-reduced-motion:reduce){
+  .acc-admin-link:active,#ai-scan-btn:active:not(:disabled),.site-banner-link:active,summary:active,.ai-rev-del:active,.x:active,.tu-cart-chip button:active,.tu-cat-badge:active,.ai-th-step button:active,.ai-thumb button:active{transform:none!important}
+  .acc-admin-link,.site-banner-link,summary,.ai-rev-del,.x,.tu-cart-chip button,.tu-cat-badge,.ai-th-step button,.ai-thumb button{transition:none!important}
+}
 </style>
 </head>
 <body class="has-splash">
