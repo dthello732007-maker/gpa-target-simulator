@@ -935,7 +935,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
    ========================================================= */
 .nav-indicator.is-ready{opacity:1}
 .nav-indicator.no-anim{transition:none!important}
-@media(min-width:640px){.nav-indicator{z-index:1}.nav-tab{position:relative;z-index:2}.nav-tabs{position:relative;z-index:auto;isolation:auto}.nav-brand-desk,.nav-account{position:relative;z-index:2}}
+@media(min-width:640px){.nav-indicator{z-index:0}.nav-tab{position:relative;z-index:1}.nav-tabs{position:relative;isolation:isolate}.nav-brand-desk,.nav-account{position:relative;z-index:2}}
 .nav-brand-desk{display:none;align-items:center;gap:8px;padding:0 6px 0 4px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:15px;color:var(--ink);white-space:nowrap;user-select:none}
 .nav-brand-desk img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none}
 .acc-admin-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin:0 0 8px;padding:8px 12px;border-radius:14px;border:1.5px solid var(--sky-line);border-bottom:3px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));background:var(--sky-bg);color:var(--acc-deep);font-weight:900;font-size:13.5px;text-decoration:none}
@@ -1049,9 +1049,40 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
   .nav-account .brand-name,.nav-account .account-sub{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(min-width:640px){
+  .nav-tabs{
+    padding:4px;
+    border-radius:9999px;
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 2px 8px rgba(15,23,42,.06);
+  }
+  .nav-indicator{
+    top:4px;
+    bottom:4px;
+    left:4px;
+    width:calc((100% - 8px)/3);
+    height:auto;
+    border-radius:9999px;
+    background:var(--acc);
+    border:0;
+    box-shadow:none;
+    opacity:1;
+    transform:translateX(0);
+    transition:transform 180ms ease-out;
+    will-change:transform;
+  }
+  .nav-tabs[data-active=calc] .nav-indicator{transform:translateX(0)}
+  .nav-tabs[data-active=curriculum] .nav-indicator{transform:translateX(100%)}
+  .nav-tabs[data-active=tuition] .nav-indicator{transform:translateX(200%)}
+  .nav-tab{color:var(--mute);transition:color 180ms ease-out}
+  .nav-tab[aria-selected=true]{color:var(--on-acc);background:transparent}
+  .nav-tab[aria-selected=true]:hover{color:var(--on-acc);background:transparent}
+  .nav-tab[aria-selected=true] svg{transform:none}
+  .nav-tab[aria-selected=true]:hover svg{transform:none}
   :root[data-theme=dark] .top-nav{background:rgba(25,41,58,.88);border-color:rgba(255,255,255,.12)}
-  :root[data-theme=dark] .nav-tabs{background:var(--bg);border:1px solid rgba(255,255,255,.10)}
-  :root[data-theme=dark] .nav-indicator{background:var(--soft);border-color:rgba(255,255,255,.12)}
+  :root[data-theme=dark] .nav-tabs{background:var(--card);border:1px solid rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}
+  :root[data-theme=dark] .nav-indicator{background:var(--acc);border:0;box-shadow:none}
+  :root[data-theme=dark] .nav-tab[aria-selected=true]{color:var(--on-acc)}
   :root[data-theme=dark] .nav-account{color:var(--ink)}
   :root[data-theme=dark] .nav-account:hover{background:var(--soft);border-color:rgba(255,255,255,.12)}
 }
@@ -1184,9 +1215,9 @@ button,select,.nav-tab,.cur-chip,.tu-sem-pill,.tu-preset,.tu-rule-btn,.acc-admin
 </section>
 <main>
 <header class="top-nav">
-<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
 <span class="nav-brand-desk" aria-hidden="true"><img src="icons/dog-icon-180.png" alt=""><span>MyGPA</span></span>
 <nav class="nav-tabs" id="nav-tabs" data-active="calc" role="tablist" aria-label="Điều hướng chính">
+<span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
 <button type="button" class="nav-tab" id="nav-calc" role="tab" data-tab="calc" aria-selected="true" aria-controls="view-calc"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M7 8h6M7 12h3"/></svg><span>Hiện tại</span></button>
 <button type="button" class="nav-tab" id="nav-curriculum" role="tab" data-tab="curriculum" aria-selected="false" aria-controls="view-curriculum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg><span class="nav-full">Khung chương trình</span><span class="nav-short">Khung CT</span></button>
 <button type="button" class="nav-tab" id="nav-tuition" role="tab" data-tab="tuition" aria-selected="false" aria-controls="view-tuition"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="2.5"/><circle cx="10" cy="10" r="2.2"/></svg><span>Học phí</span></button>
@@ -2767,6 +2798,11 @@ function updateNavIndicator(animate=true){
  const ind=$('nav-indicator'),topNav=document.querySelector('.top-nav');
  const btn=document.querySelector(`.nav-tab[data-tab="${activeTab}"]`);
  if(!ind||!topNav||!btn)return;
+ if(window.matchMedia('(min-width: 640px)').matches){
+  ind.style.width='';ind.style.height='';ind.style.transform='';
+  ind.classList.remove('no-anim');ind.classList.add('is-ready');
+  return;
+ }
  const tr=topNav.getBoundingClientRect(),br=btn.getBoundingClientRect();
  if(!br.width||!br.height)return;
  const sx=tr.width?topNav.offsetWidth/tr.width:1;

@@ -77,19 +77,23 @@ a.btn{color:var(--ink)}
 
 .wrap{max-width:1040px;margin:0 auto;padding:14px 16px 48px}
 
-/* Hàng 2: tab chữ căn trái, thẳng mép với nội dung, gạch chân 2px trượt 180ms */
-.tabs{position:relative;display:flex;align-items:center;gap:4px;margin:0;padding:0 0 8px;background:transparent;border:0}
-.tab-indicator{position:absolute;bottom:-1px;left:0;width:0;height:2px;border-radius:2px 2px 0 0;background:var(--acc);transform:translate3d(0,0,0);transition:transform .18s cubic-bezier(.22,1,.36,1),width .18s cubic-bezier(.22,1,.36,1);pointer-events:none;will-change:transform,width;opacity:0}
-.tab-indicator.is-ready{opacity:1}
-.tab-indicator.no-anim{transition:none!important}
-.tab{position:relative;height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);font:inherit;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .14s ease,color .14s ease}
-.tab:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
-.tab:active{transform:translateY(1px)}
-.tab[aria-selected=true]{color:var(--ink);font-weight:800}
+/* Hàng 2: thanh 3 tab bo tròn, căn giữa, max-width 800px, trượt translateX 180ms ease-out */
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;width:100%;max-width:800px;margin:0 auto 10px;padding:4px;border-radius:9999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.06)}
+:root[data-theme=dark] .tabs{background:var(--card);border-color:rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.tab-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:9999px;background:var(--acc);transform:translateX(0);transition:transform 180ms ease-out;pointer-events:none;z-index:0;will-change:transform}
+.tabs[data-active=tuition] .tab-indicator{transform:translateX(0)}
+.tabs[data-active=site] .tab-indicator{transform:translateX(100%)}
+.tabs[data-active=prompts] .tab-indicator{transform:translateX(200%)}
+.tab{position:relative;z-index:1;height:36px;padding:0 10px;border:0;border-radius:9999px;background:transparent;color:var(--mute);font:inherit;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:color 180ms ease-out}
+.tab:hover{color:var(--ink)}
+.tab:active{transform:scale(.98)}
+.tab[aria-selected=true]{color:var(--on-acc);font-weight:800}
+.tab[aria-selected=true]:hover{color:var(--on-acc)}
 .tab-full{display:none}
 .tab-short{display:inline}
-@media(min-width:640px){.tab-full{display:inline}.tab-short{display:none}.tab{padding:0 12px}}
+@media(min-width:640px){.tab-full{display:inline}.tab-short{display:none}.tab{padding:0 14px}}
 .tab .tab-dirty{display:inline-block;width:6px;height:6px;margin-left:5px;border-radius:50%;background:var(--cta);vertical-align:middle}
+.tab[aria-selected=true] .tab-dirty{background:currentColor}
 @media(max-width:479px){
   .hdr-card{padding:0 12px}
   .hdr-title img{width:24px;height:24px}
@@ -97,8 +101,7 @@ a.btn{color:var(--ink)}
   .hdr-actions{gap:4px}
   .hdr-actions .btn{padding:0 8px;font-size:12.5px}
   .hdr-actions .btn.icon{width:30px;min-height:30px}
-  .tabs{gap:2px}
-  .tab{padding:0 9px;font-size:13px}
+  .tab{height:34px;padding:0 6px;font-size:12.5px}
 }
 
 /* Card */
@@ -221,7 +224,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
         <button type="button" class="btn sm" id="btn-logout" hidden>Đăng xuất</button>
       </div>
     </div>
-    <div class="tabs" id="admin-tabs" role="tablist" aria-label="Nhóm cấu hình">
+    <div class="tabs" id="admin-tabs" data-active="tuition" role="tablist" aria-label="Nhóm cấu hình">
       <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
       <button type="button" class="tab" role="tab" id="tab-tuition" data-tab="tuition" aria-selected="true" aria-controls="panel-tuition">Học phí</button>
       <button type="button" class="tab" role="tab" id="tab-site" data-tab="site" aria-selected="false" aria-controls="panel-site"><span class="tab-full">Thông báo &amp; Tính năng</span><span class="tab-short">Thông báo</span></button>
@@ -580,40 +583,14 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   }
 
   /* ---------- Tab ---------- */
-  let tabIndInit = false, tabIndRaf = 0;
-  function updateTabIndicator(animate = true) {
-    const ind = $('tab-indicator'), tabs = $('admin-tabs'), btn = $('tab-' + activeKey);
-    if (!ind || !tabs || !btn) return;
-    const tr = tabs.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    if (!br.width || !br.height) return;
-    const sx = tr.width ? tabs.offsetWidth / tr.width : 1;
-    const sy = tr.height ? tabs.offsetHeight / tr.height : 1;
-    const x = (br.left - tr.left) * sx - tabs.clientLeft;
-    const noAnim = !animate || !tabIndInit;
-    if (noAnim) ind.classList.add('no-anim');
-    ind.style.width = (br.width * sx) + 'px';
-    ind.style.transform = `translate3d(${x}px,0,0)`;
-    ind.classList.add('is-ready');
-    if (noAnim) { void ind.offsetWidth; ind.classList.remove('no-anim'); tabIndInit = true; }
-  }
-  function scheduleTabIndicator(animate = false) {
-    cancelAnimationFrame(tabIndRaf);
-    tabIndRaf = requestAnimationFrame(() => updateTabIndicator(animate));
-  }
-  window.addEventListener('resize', () => scheduleTabIndicator(false), { passive: true });
-  document.fonts?.ready?.then(() => scheduleTabIndicator(false));
-  if (typeof ResizeObserver === 'function' && $('admin-tabs')) {
-    new ResizeObserver(() => scheduleTabIndicator(false)).observe($('admin-tabs'));
-  }
-
   function setTab(key) {
-    const prevKey = activeKey;
     activeKey = KEYS.includes(key) ? key : 'tuition';
+    const tabs = $('admin-tabs');
+    if (tabs) tabs.dataset.active = activeKey;
     KEYS.forEach(k => {
       panel(k).hidden = k !== activeKey;
       $('tab-' + k).setAttribute('aria-selected', String(k === activeKey));
     });
-    scheduleTabIndicator(tabIndInit && prevKey !== activeKey);
     try { history.replaceState(null, '', '#' + activeKey); } catch {}
     updateHeaderBadges();
     updateBar();
