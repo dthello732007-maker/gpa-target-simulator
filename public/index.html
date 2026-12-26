@@ -1623,10 +1623,6 @@ const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR_In4mG5wd
 let sheetSyncing=false,hadSavedLocal=false,userEditedInSession=false,pendingAutoSync=false;
 let lastSheet=null,lastSyncTime='',lastSyncError='',autoSyncEnabled=true;
 const AUTH_SESSION_KEY='gpa-auth-session',AUTH_USERS_KEY='gpa-users-v1',OWNER_USER='bigboss';
-/* Email THẬT để nhận mail khôi phục mật khẩu cho tài khoản chính (bigboss).
-   Đây không phải thông tin bí mật (chỉ là địa chỉ email), nên để thẳng ở đây là ổn —
-   KHÁC với mật khẩu, tuyệt đối không được để mật khẩu ở đây. */
-const OWNER_LOGIN_EMAIL='dthello732007@gmail.com';
 const SUPABASE_CONFIG={url:'https://tleflryeesxditsxsrvv.supabase.co',anonKey:'sb_publishable_JuSuzOntpu0wES9K7-omxg_QKygOXZL'};
 function getCloudCfg(){
  const c=window.__SUPABASE_CONFIG__||SUPABASE_CONFIG;
@@ -3496,16 +3492,36 @@ async function cloudAuthReq(path,body,token){
  if(!res.ok)throw new Error(mapCloudAuthErr(data.msg||data.error_description||data.message||`HTTP ${res.status}`));
  return data;
 }
+async function callUsernameAuth(payload){
+ const cfg=getCloudCfg();
+ if(!cfg)throw new Error('Chưa cấu hình Supabase.');
+ const res=await fetch(`${cfg.url}/functions/v1/username-auth`,{
+  method:'POST',
+  headers:{apikey:cfg.anonKey,'Content-Type':'application/json'},
+  body:JSON.stringify(payload)
+ });
+ let data={};try{data=await res.json()}catch(e){}
+ if(!res.ok)throw new Error(data.error||data.msg||data.message||`HTTP ${res.status}`);
+ return data;
+}
+async function checkServerIsAdmin(accessToken){
+ const cfg=getCloudCfg();
+ if(!cfg||!accessToken)return null;
+ try{
+  const res=await fetch(`${cfg.url}/rest/v1/rpc/is_admin`,{
+   method:'POST',
+   headers:{apikey:cfg.anonKey,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},
+   body:'{}'
+  });
+  if(!res.ok)return null;
+  const val=await res.json();
+  return typeof val==='boolean'?val:null;
+ }catch(e){return null}
+}
 async function connectOwnerCloud(pw){
  if(!getCloudCfg())return null;
- const email=await resolveLoginEmail(OWNER_USER);
  try{
-  let data;
-  try{
-   data=await cloudAuthReq('token?grant_type=password',{email,password:pw});
-  }catch(e){
-   data=await cloudAuthReq('signup',{email,password:pw,data:{username:OWNER_USER,display_name:'BigBoss'}});
-  }
+  const data=await callUsernameAuth({action:'login',username:OWNER_USER,password:pw});
   if(data?.access_token&&data?.user?.id){
    return{
     userId:data.user.id,
@@ -3831,7 +3847,6 @@ async function resolveLoginEmail(rawId){
  const s=String(rawId||'').trim().toLowerCase();
  if(!s)return'';
  if(s.includes('@'))return s;
- if(s===OWNER_USER&&OWNER_LOGIN_EMAIL.includes('@')&&!OWNER_LOGIN_EMAIL.includes('DIEN_EMAIL_THAT'))return OWNER_LOGIN_EMAIL;
  const cfg=getCloudCfg();
  if(cfg){
   try{
@@ -3946,7 +3961,8 @@ async function finishGoogleOAuth(oauth){
   if(!res.ok||!user?.id)throw new Error(mapCloudAuthErr(user.msg||user.error_description||user.message||`HTTP ${res.status}`));
   const meta=user.user_metadata||{};
   const email=String(user.email||'').trim().toLowerCase();
-  const isOwner=!!(email&&OWNER_LOGIN_EMAIL&&email===OWNER_LOGIN_EMAIL.toLowerCase());
+  const adminRes=await checkServerIsAdmin(oauth.accessToken);
+  const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===user.id);
   const rawUser=String(meta.user_name||meta.preferred_username||email.split('@')[0]||('g_'+String(user.id).slice(0,8))).toLowerCase().replace(/[^a-z0-9._-]/g,'');
   const username=isOwner?OWNER_USER:(rawUser||('g_'+String(user.id).slice(0,8)));
   const displayName=String(meta.full_name||meta.name||email.split('@')[0]||'Người dùng Google').trim().slice(0,32);
@@ -4009,12 +4025,17 @@ $('auth-forgot-form')?.addEventListener('submit',async e=>{
  showAuthErr('auth-forgot-err','');
  if($('auth-forgot-ok'))$('auth-forgot-ok').textContent='';
  try{
-  const email=await resolveLoginEmail(raw);
-   if(email.endsWith('@bigboss.app')){
-    showAuthErr('auth-forgot-err',raw.includes('@')?'Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục.':'Chưa tìm thấy email cho tên đăng nhập này. Hãy nhập trực tiếp Email thật bạn đã đăng ký.');
-    return;
-   }
   const redirectTo=location.origin+location.pathname;
+  if(!raw.includes('@')){
+   const data=await callUsernameAuth({action:'forgot_password',username:raw,redirectTo});
+   if($('auth-forgot-ok'))$('auth-forgot-ok').textContent=data.message||'Nếu tài khoản này có gắn email thật, liên kết đặt lại mật khẩu đã được gửi. Vui lòng kiểm tra hộp thư (hoặc thư rác).';
+   return;
+  }
+  const email=raw;
+  if(email.endsWith('@bigboss.app')){
+   showAuthErr('auth-forgot-err','Tài khoản này chưa gắn email thật nên không thể nhận email khôi phục.');
+   return;
+  }
   const res=await fetch(`${cfg.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,{
    method:'POST',
    headers:{apikey:cfg.anonKey,'Content-Type':'application/json'},
@@ -4117,23 +4138,26 @@ $('auth-login-form')?.addEventListener('submit',async e=>{
   setAuthBusy('auth-login-btn',true,'Đang đăng nhập…','Đăng nhập');
   showAuthErr('auth-login-err','');
   try{
-   const loginEmail=await resolveLoginEmail(rawU);
-   const data=await cloudAuthReq('token?grant_type=password',{email:loginEmail,password:pw});
+   const isEmail=rawU.includes('@');
+   const data=isEmail
+    ?await cloudAuthReq('token?grant_type=password',{email:rawU,password:pw})
+    :await callUsernameAuth({action:'login',username:rawU,password:pw});
    const meta=data.user?.user_metadata||{};
-   const uname=(meta.username||rawU.split('@')[0]).trim().toLowerCase();
-   const displayName=(meta.display_name||uname).trim();
-   rememberUserEmail(uname,loginEmail);
+   const adminRes=await checkServerIsAdmin(data.access_token);
+   const isOwner=adminRes===true||(adminRes===null&&currentSession?.role==='owner'&&currentSession?.cloud?.userId===data.user.id);
+   const uname=isOwner?OWNER_USER:(meta.username||rawU.split('@')[0]).trim().toLowerCase();
+   const displayName=(meta.display_name||(isOwner?'BigBoss':uname)).trim();
+   const sessionEmail=isEmail?rawU:String(data.user?.email||'').trim().toLowerCase();
+   if(isEmail)rememberUserEmail(uname,rawU);
    const session={
-    role:'user',username:uname,displayName,email:loginEmail,
+    role:isOwner?'owner':'user',username:uname,displayName,email:sessionEmail,
     cloud:{userId:data.user.id,accessToken:data.access_token,refreshToken:data.refresh_token,expiresAt:Date.now()+Math.max(60,Number(data.expires_in||3600))*1000}
    };
    recordLoginSuccess();
    enterWorkspace(session,true,{pullCloud:true});
   }catch(err){
    recordLoginFail();
-   const base=err.message||'Đăng nhập thất bại.';
-   const hint=(!rawU.includes('@')&&base.includes('Sai thông tin'))?' (Nếu bạn đăng ký kèm Email, hãy thử nhập Email thật để đăng nhập.)':'';
-   showAuthErr('auth-login-err',base+hint);
+   showAuthErr('auth-login-err',err.message||'Tên đăng nhập hoặc mật khẩu không đúng.');
   }finally{setAuthBusy('auth-login-btn',false,'Đang đăng nhập…','Đăng nhập')}
   return;
  }
@@ -4888,6 +4912,16 @@ if(_oauthInfo){
  const initialSyncPromise=canUseGoogleSheet()
   ?(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}).finally(()=>syncFromSheet()):syncFromSheet())
   :(isCloudSession()?pullCloudWorkspace({silent:true,isInitial:false}):Promise.resolve());
+ if(isCloudSession()){
+  ensureCloudToken().then(tok=>tok?checkServerIsAdmin(tok):null).then(adminRes=>{
+   if(adminRes===true&&currentSession&&currentSession.role!=='owner'){
+    currentSession={...currentSession,role:'owner',username:OWNER_USER};
+    try{localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(currentSession))}catch(e){}
+    applyUserBranding();
+    draw();
+   }
+  }).catch(()=>{});
+ }
  runIntroSplash(initialSyncPromise);
 }else{
  try{sessionStorage.removeItem('gpa-oauth-pending')}catch(e){}
