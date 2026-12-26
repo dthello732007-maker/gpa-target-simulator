@@ -86,12 +86,24 @@ a.btn{color:var(--ink)}
 .wrap{max-width:1040px;margin:0 auto;padding:14px 16px 48px}
 
 /* Hàng 2: thanh 3 tab bo tròn, căn giữa, max-width 800px, trượt translateX 180ms ease-out */
-.tabs{grid-area:tabs;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;width:100%;max-width:600px;justify-self:center;margin:0 auto;padding:4px;border-radius:9999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.tabs{grid-area:tabs;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;width:100%;max-width:720px;justify-self:center;margin:0 auto;padding:4px;border-radius:9999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.06)}
 :root[data-theme=dark] .tabs{background:var(--card);border-color:rgba(255,255,255,.12);box-shadow:0 2px 10px rgba(0,0,0,.28)}
-.tab-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:9999px;background:var(--acc);transform:translateX(0);transition:transform 180ms ease-out;pointer-events:none;z-index:0;will-change:transform}
+.tab-indicator{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:9999px;background:var(--acc);transform:translateX(0);transition:transform 180ms ease-out;pointer-events:none;z-index:0;will-change:transform}
 .tabs[data-active=tuition] .tab-indicator{transform:translateX(0)}
 .tabs[data-active=site] .tab-indicator{transform:translateX(100%)}
 .tabs[data-active=prompts] .tab-indicator{transform:translateX(200%)}
+.tabs[data-active=curriculum] .tab-indicator{transform:translateX(300%)}
+/* Curriculum editor */
+.sem-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.sem-pill{height:32px;padding:0 12px;border-radius:9999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sem-pill[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.cur-list{display:flex;flex-direction:column;gap:8px}
+.cur-item{border:1px solid var(--line);border-radius:14px;padding:10px;background:color-mix(in srgb,var(--soft) 45%,var(--card));display:flex;flex-direction:column;gap:8px}
+.cur-item-top{display:grid;grid-template-columns:minmax(0,1fr) 68px 68px;gap:8px;align-items:center}
+.cur-item-bot{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cur-item-bot select{width:auto;min-width:118px;min-height:32px;padding:4px 8px;font-size:12.5px;border-radius:10px}
+.cur-item-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--mute);margin-right:auto}
+@media(max-width:520px){.cur-item-top{grid-template-columns:minmax(0,1fr) 56px 56px}}
 .tab{position:relative;z-index:1;height:36px;padding:0 10px;border:0;border-radius:9999px;background:transparent;color:var(--mute);font:inherit;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:color 180ms ease-out}
 .tab:hover{color:var(--ink)}
 .tab:active{transform:scale(.98)}
@@ -240,6 +252,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       <button type="button" class="tab" role="tab" id="tab-tuition" data-tab="tuition" aria-selected="true" aria-controls="panel-tuition">Học phí</button>
       <button type="button" class="tab" role="tab" id="tab-site" data-tab="site" aria-selected="false" aria-controls="panel-site"><span class="tab-full">Thông báo &amp; Tính năng</span><span class="tab-short">Thông báo</span></button>
       <button type="button" class="tab" role="tab" id="tab-prompts" data-tab="prompts" aria-selected="false" aria-controls="panel-prompts"><span class="tab-full">Prompt &amp; Mẫu AI</span><span class="tab-short">Prompt AI</span></button>
+      <button type="button" class="tab" role="tab" id="tab-curriculum" data-tab="curriculum" aria-selected="false" aria-controls="panel-curriculum"><span class="tab-full">Khung chương trình</span><span class="tab-short">Khung CT</span></button>
     </div>
     <div class="hdr-actions">
       <button type="button" class="btn icon ghost" id="btn-theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">◐</button>
@@ -430,6 +443,56 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       <ul class="tl" data-history-list></ul>
     </div>
   </section>
+  <!-- ========== TAB KHUNG CHƯƠNG TRÌNH ========== -->
+  <section id="panel-curriculum" class="panel" role="tabpanel" aria-labelledby="tab-curriculum" data-key="curriculum" hidden>
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Trạng thái</h2><p class="mute" data-meta="curriculum"></p></div>
+        <div class="row">
+          <span class="badge" id="cur-summary-badge">-- kỳ · -- môn</span>
+          <button type="button" class="btn sm" data-reload>Tải lại</button>
+          <button type="button" class="btn sm primary" data-seed="curriculum" hidden>Khởi tạo từ config.js</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-editor>
+      <div class="card-h">
+        <div><h2>Chỉnh sửa môn theo học kỳ</h2><p class="mute">Mỗi môn giữ mã <code>id</code> cố định để người dùng không bị mất điểm khi đổi tên hoặc chuyển kỳ.</p></div>
+        <div class="row">
+          <button type="button" class="btn sm" id="btn-cur-add-sem">+ Thêm kỳ</button>
+          <button type="button" class="btn sm danger" id="btn-cur-rm-sem">Xóa kỳ cuối</button>
+        </div>
+      </div>
+      <div class="sem-pills" id="cur-sem-pills" role="group" aria-label="Chọn học kỳ"></div>
+      <div class="cur-list" id="cur-list"></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn primary sm" id="btn-cur-add-course">+ Thêm môn vào kỳ này</button>
+      </div>
+    </div>
+
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Dán nhiều môn một lúc</h2><p class="mute">Định dạng: <code>Kỳ | Tên môn | TC | TH | Nhóm | Nhãn</code> (hoặc bỏ cột Kỳ để dán vào kỳ đang mở).</p></div></div>
+      <textarea id="cur-bulk-text" class="mono" style="min-height:130px" placeholder="Giải tích | 3 | 0 | Đại cương | Bắt buộc&#10;2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn sm" id="btn-cur-bulk-parse">Phân tích &amp; xem trước</button>
+        <button type="button" class="btn sm primary" id="btn-cur-bulk-append" disabled>Thêm vào khung</button>
+        <button type="button" class="btn sm" id="btn-cur-bulk-merge" disabled>Cập nhật môn trùng tên</button>
+      </div>
+      <div class="mute" id="cur-bulk-info" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card" data-diff hidden>
+      <div class="card-h"><h2 data-diff-title>Xem trước thay đổi</h2><div class="row"><button type="button" class="btn sm cta" data-confirm-restore hidden>Xác nhận khôi phục</button><button type="button" class="btn sm" data-close-diff>Đóng</button></div></div>
+      <ul class="diff-list" data-diff-list></ul>
+    </div>
+
+    <div class="card" data-history>
+      <div class="card-h"><div><h2>Lịch sử</h2><p class="mute">Chỉ quản trị viên xem được.</p></div></div>
+      <ul class="tl" data-history-list></ul>
+    </div>
+  </section>
+
 </div>
 
 <div class="bar" id="action-bar" hidden>
@@ -450,8 +513,8 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
   };
   const AUTH_SESSION_KEY = 'gpa-auth-session';
   const THEME_KEY = 'gpa-theme-v1';
-  const CACHE_KEYS = { tuition: 'gpa-remote-config-v1', site: 'gpa-site-config-v1', prompts: 'gpa-prompts-config-v1' };
-  const KEYS = ['tuition', 'site', 'prompts'];
+  const CACHE_KEYS = { tuition: 'gpa-remote-config-v1', site: 'gpa-site-config-v1', prompts: 'gpa-prompts-config-v1', curriculum: 'gpa-curriculum-config-v1' };
+  const KEYS = ['tuition', 'site', 'prompts', 'curriculum'];
   const CAT_NAMES = {
     general: 'Đại cương', foundation: 'Cơ sở ngành', major: 'Chuyên ngành', lab: 'Phòng máy',
     lang: 'Ngoại ngữ', intern: 'Thực tập', project: 'Đồ án / KLTN', pe: 'GDTC / QP-AN',
@@ -467,6 +530,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     tuition: utils.cloneJson(globalThis.TUITION_CONFIG),
     site: utils.cloneJson(globalThis.SITE_CONFIG),
     prompts: utils.cloneJson(globalThis.PROMPTS_CONFIG),
+    curriculum: utils.cloneJson(globalThis.CURRICULUM_CONFIG),
   };
 
   const SPEC = {
@@ -490,6 +554,17 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       build: (cur, draft) => strictClone(draft, utils.validatePromptsConfig),
       restore: (cur, target) => strictClone(target, utils.validatePromptsConfig),
       summary: v => `Prompt ${String(v?.chatgptPrompt || '').length} ký tự · Mẫu ${String(v?.aiSampleText || '').length} ký tự`,
+    },
+    curriculum: {
+      validate: c => utils.validateCurriculumConfig(c),
+      diff: (a, b) => utils.diffCurriculumConfigs(a, b),
+      build: (cur, draft) => strictClone(draft, utils.validateCurriculumConfig),
+      restore: (cur, target) => strictClone(target, utils.validateCurriculumConfig),
+      summary: v => {
+        const sems = Array.isArray(v?.semesters) ? v.semesters : [];
+        const total = sems.reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
+        return `${sems.length} học kỳ · ${total} môn học`;
+      },
     },
   };
 
@@ -879,10 +954,194 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     document.querySelectorAll('[data-count-for]').forEach(c => updateCounterFor($(c.dataset.countFor)));
   }
 
+
+  /* ---------- Form KHUNG CHƯƠNG TRÌNH ---------- */
+  let curDraft = utils.cloneJson(DEFAULTS.curriculum);
+  let curSemIdx = 0;
+  let curBulkParsed = [];
+  const TAG_OPTIONS = ['Bắt buộc', 'Tự chọn', 'Kỳ xuân', 'Kỳ hè'];
+
+  function allCurIds() {
+    const set = new Set();
+    (curDraft.semesters || []).forEach(sem => (sem || []).forEach(c => { if (c?.id) set.add(c.id); }));
+    return set;
+  }
+  function updateCurBadge() {
+    const sems = curDraft.semesters || [];
+    const total = sems.reduce((a, b) => a + (Array.isArray(b) ? b.length : 0), 0);
+    const b = $('cur-summary-badge');
+    if (b) b.textContent = `${sems.length} kỳ · ${total} môn`;
+  }
+  function renderCurriculumEditor() {
+    if (curSemIdx >= curDraft.semesters.length) curSemIdx = Math.max(0, curDraft.semesters.length - 1);
+    updateCurBadge();
+    const pills = $('cur-sem-pills');
+    pills.replaceChildren(...curDraft.semesters.map((sem, idx) =>
+      el('button', {
+        type: 'button', class: 'sem-pill', text: `Kỳ ${idx + 1} (${sem.length})`,
+        'aria-pressed': String(idx === curSemIdx),
+        on: { click: () => { curSemIdx = idx; renderCurriculumEditor(); } },
+      })
+    ));
+    $('btn-cur-rm-sem').disabled = curDraft.semesters.length <= 1 || curDraft.semesters[curDraft.semesters.length - 1].length > 0;
+    const list = $('cur-list');
+    list.replaceChildren();
+    const sem = curDraft.semesters[curSemIdx] || [];
+    if (!sem.length) {
+      list.appendChild(el('div', { class: 'mute', text: 'Học kỳ này chưa có môn học nào. Bấm "+ Thêm môn vào kỳ này" hoặc dán hàng loạt bên dưới.' }));
+      return;
+    }
+    sem.forEach((course, idx) => {
+      const nameInp = el('input', { type: 'text', maxlength: 120, 'aria-label': 'Tên môn', placeholder: 'Tên môn học' });
+      nameInp.value = String(course.n ?? '');
+      nameInp.addEventListener('input', () => { course.n = nameInp.value; scheduleEdit('curriculum', nameInp); });
+
+      const tcInp = el('input', { type: 'number', min: 1, max: 15, step: 1, 'aria-label': 'TC', title: 'Số tín chỉ' });
+      tcInp.value = String(course.c ?? 3);
+      tcInp.addEventListener('input', () => { course.c = Number(tcInp.value); scheduleEdit('curriculum', tcInp); });
+
+      const thInp = el('input', { type: 'number', min: 0, max: 15, step: 0.5, 'aria-label': 'TH', title: 'TC thực hành' });
+      thInp.value = String(course.th ?? 0);
+      thInp.addEventListener('input', () => { course.th = Number(thInp.value) || 0; scheduleEdit('curriculum', thInp); });
+
+      const catSel = el('select', { 'aria-label': 'Nhóm học phí' }, [
+        el('option', { value: '', text: 'Nhóm: Tự động' }),
+        ...Object.entries(CAT_NAMES).map(([k, lbl]) => el('option', { value: k, text: lbl })),
+      ]);
+      catSel.value = course.cat || '';
+      catSel.addEventListener('change', () => {
+        if (catSel.value) course.cat = catSel.value; else delete course.cat;
+        onEdit('curriculum');
+      });
+
+      const tagSel = el('select', { 'aria-label': 'Nhãn' }, TAG_OPTIONS.map(t => el('option', { value: t, text: t })));
+      tagSel.value = course.t || 'Bắt buộc';
+      tagSel.addEventListener('change', () => { course.t = tagSel.value; onEdit('curriculum'); });
+
+      const moveSel = el('select', { 'aria-label': 'Chuyển kỳ' }, curDraft.semesters.map((_, si) => el('option', { value: String(si), text: `Kỳ ${si + 1}` })));
+      moveSel.value = String(curSemIdx);
+      moveSel.addEventListener('change', () => {
+        const dest = Number(moveSel.value);
+        if (dest === curSemIdx || !curDraft.semesters[dest]) return;
+        const [moved] = sem.splice(idx, 1);
+        curDraft.semesters[dest].push(moved);
+        renderCurriculumEditor();
+        onEdit('curriculum');
+      });
+
+      const upBtn = el('button', { type: 'button', class: 'btn sm', text: '↑', disabled: idx === 0, title: 'Đưa lên', on: { click: () => {
+        const tmp = sem[idx - 1]; sem[idx - 1] = sem[idx]; sem[idx] = tmp; renderCurriculumEditor(); onEdit('curriculum');
+      } } });
+      const downBtn = el('button', { type: 'button', class: 'btn sm', text: '↓', disabled: idx === sem.length - 1, title: 'Đưa xuống', on: { click: () => {
+        const tmp = sem[idx + 1]; sem[idx + 1] = sem[idx]; sem[idx] = tmp; renderCurriculumEditor(); onEdit('curriculum');
+      } } });
+      const rmBtn = el('button', { type: 'button', class: 'btn sm danger', text: 'Xóa', on: { click: () => {
+        if (!confirm(`Xóa môn "${course.n}" khỏi bản nháp? (Người dùng đã nhập điểm môn này vẫn giữ nguyên điểm.)`)) return;
+        sem.splice(idx, 1); renderCurriculumEditor(); onEdit('curriculum');
+      } } });
+
+      list.appendChild(el('div', { class: 'cur-item' }, [
+        el('div', { class: 'cur-item-top' }, [nameInp, tcInp, thInp]),
+        el('div', { class: 'cur-item-bot' }, [
+          el('span', { class: 'cur-item-id', text: course.id }),
+          catSel, tagSel, moveSel, upBtn, downBtn, rmBtn,
+        ]),
+      ]));
+    });
+  }
+  function fillCurriculum(cfg) {
+    curDraft = utils.cloneJson(cfg && Array.isArray(cfg.semesters) ? cfg : DEFAULTS.curriculum);
+    curBulkParsed = [];
+    $('btn-cur-bulk-append').disabled = true;
+    $('btn-cur-bulk-merge').disabled = true;
+    $('cur-bulk-info').textContent = '';
+    renderCurriculumEditor();
+  }
+  function readCurriculumDraft() {
+    return utils.cloneJson(curDraft);
+  }
+  $('btn-cur-add-sem').addEventListener('click', () => {
+    if (curDraft.semesters.length >= 12) { showMsg('global-msg', 'Tối đa 12 học kỳ.', 'err'); return; }
+    curDraft.semesters.push([]);
+    curSemIdx = curDraft.semesters.length - 1;
+    renderCurriculumEditor();
+    onEdit('curriculum');
+  });
+  $('btn-cur-rm-sem').addEventListener('click', () => {
+    const last = curDraft.semesters[curDraft.semesters.length - 1];
+    if (curDraft.semesters.length <= 1 || last.length > 0) return;
+    curDraft.semesters.pop();
+    renderCurriculumEditor();
+    onEdit('curriculum');
+  });
+  $('btn-cur-add-course').addEventListener('click', () => {
+    const ids = allCurIds();
+    curDraft.semesters[curSemIdx].push({ id: utils.makeCourseId('mon_moi', ids, curSemIdx), n: 'Môn học mới', c: 3, th: 0, t: 'Bắt buộc' });
+    renderCurriculumEditor();
+    onEdit('curriculum');
+  });
+  $('btn-cur-bulk-parse').addEventListener('click', () => {
+    const res = utils.parseBulkCurriculumText($('cur-bulk-text').value, curSemIdx, curDraft.semesters.length);
+    curBulkParsed = res.items;
+    $('btn-cur-bulk-append').disabled = curBulkParsed.length === 0;
+    $('btn-cur-bulk-merge').disabled = curBulkParsed.length === 0;
+    const parts = [`Hợp lệ: ${res.items.length} môn.`];
+    if (res.errors.length) parts.push(`Lỗi (${res.errors.length}): ${res.errors.slice(0, 3).join(' · ')}`);
+    $('cur-bulk-info').textContent = parts.join(' ');
+  });
+  $('btn-cur-bulk-append').addEventListener('click', () => {
+    if (!curBulkParsed.length) return;
+    const ids = allCurIds();
+    curBulkParsed.forEach(it => {
+      const id = utils.makeCourseId(it.n, ids, it.semIdx);
+      ids.add(id);
+      const obj = { id, n: it.n, c: it.c, th: it.th || 0, t: it.t || 'Bắt buộc' };
+      if (it.cat) obj.cat = it.cat;
+      curDraft.semesters[it.semIdx].push(obj);
+    });
+    curBulkParsed = [];
+    $('cur-bulk-text').value = '';
+    $('btn-cur-bulk-append').disabled = true;
+    $('btn-cur-bulk-merge').disabled = true;
+    $('cur-bulk-info').textContent = 'Đã thêm vào bản nháp. Nhớ bấm Kiểm tra & Xuất bản.';
+    renderCurriculumEditor();
+    onEdit('curriculum');
+  });
+  $('btn-cur-bulk-merge').addEventListener('click', () => {
+    if (!curBulkParsed.length) return;
+    const ids = allCurIds();
+    let updated = 0, added = 0;
+    const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+    curBulkParsed.forEach(it => {
+      const sem = curDraft.semesters[it.semIdx];
+      const hit = sem.find(c => norm(c.n) === norm(it.n));
+      if (hit) {
+        hit.n = it.n; hit.c = it.c; hit.th = it.th || 0; hit.t = it.t || 'Bắt buộc';
+        if (it.cat) hit.cat = it.cat; else delete hit.cat;
+        updated++;
+      } else {
+        const id = utils.makeCourseId(it.n, ids, it.semIdx);
+        ids.add(id);
+        const obj = { id, n: it.n, c: it.c, th: it.th || 0, t: it.t || 'Bắt buộc' };
+        if (it.cat) obj.cat = it.cat;
+        sem.push(obj);
+        added++;
+      }
+    });
+    curBulkParsed = [];
+    $('cur-bulk-text').value = '';
+    $('btn-cur-bulk-append').disabled = true;
+    $('btn-cur-bulk-merge').disabled = true;
+    $('cur-bulk-info').textContent = `Đã cập nhật ${updated} môn, thêm mới ${added} môn vào bản nháp.`;
+    renderCurriculumEditor();
+    onEdit('curriculum');
+  });
+
   const FORM = {
     tuition: { fill: fillTuition, read: readTuitionDraft },
     site: { fill: fillSite, read: readSiteDraft },
     prompts: { fill: fillPrompts, read: readPromptsDraft },
+    curriculum: { fill: fillCurriculum, read: readCurriculumDraft },
   };
 
   /* ---------- Nháp, kiểm tra, diff ---------- */
@@ -907,6 +1166,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     editTimers[key] = setTimeout(() => onEdit(key), 150);
   }
   KEYS.forEach(k => {
+    if (k === 'curriculum') return;
     panel(k).addEventListener('input', e => { if (e.target.closest('[data-editor]') && !e.target.closest('.add-rule')) scheduleEdit(k, e.target); });
     panel(k).addEventListener('change', e => { if (e.target.closest('[data-editor]') && !e.target.closest('.add-rule')) { clearTimeout(editTimers[k]); onEdit(k); } });
   });
@@ -1023,6 +1283,9 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 
   function explainError(key, err) {
     const msg = String(err?.message || err);
+    if (key === 'curriculum' && /invalid_key|defaultPrice/.test(msg)) {
+      return msg + '\n→ Hàm SQL trên Supabase còn là bản cũ. Hãy chạy supabase/migrations/app_config_v3.sql rồi thử lại.';
+    }
     if (key !== 'tuition' && /defaultPrice|invalid_key/.test(msg)) {
       return msg + '\n→ Hàm SQL trên Supabase còn là bản cũ. Hãy chạy supabase/migrations/app_config_v2.sql rồi thử lại.';
     }
@@ -1062,7 +1325,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 8000);
-      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/app_config?key=in.(tuition,site,prompts)&select=key,version,value_json,note,updated_at`, {
+      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/app_config?key=in.(tuition,site,prompts,curriculum)&select=key,version,value_json,note,updated_at`, {
         headers: { apikey: SUPABASE_CONFIG.anonKey }, signal: ctrl.signal, cache: 'no-store',
       });
       clearTimeout(t);
