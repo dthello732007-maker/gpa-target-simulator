@@ -358,7 +358,8 @@
         errors.push('banner.message phải là chuỗi.');
       } else {
         if (b.message.length > 500) errors.push('Nội dung banner tối đa 500 ký tự.');
-        if (b.enabled === true && !b.message.trim()) errors.push('Bật banner thì phải có nội dung.');
+        const hasImg = typeof b.imageUrl === 'string' && b.imageUrl.trim().length > 0;
+        if (b.enabled === true && !b.message.trim() && !hasImg) errors.push('Bật thông báo nổi thì phải có nội dung hoặc ảnh.');
       }
       if (!BANNER_STYLES.includes(b.style)) errors.push('Kiểu màu banner phải là info, warning hoặc success.');
       if (typeof b.linkUrl !== 'string' || !isSafeLinkUrl(b.linkUrl)) {
@@ -366,6 +367,11 @@
       }
       if (typeof b.linkLabel !== 'string' || b.linkLabel.length > 60) {
         errors.push('Chữ trên link tối đa 60 ký tự.');
+      }
+      if (b.imageUrl !== undefined) {
+        if (typeof b.imageUrl !== 'string' || !isSafeLinkUrl(b.imageUrl)) {
+          errors.push('Link ảnh thông báo phải để trống, bắt đầu bằng http(s):// hoặc / (không dùng //, javascript:...).');
+        }
       }
       if (!isNonNegInt(b.autoHideSec) || b.autoHideSec > 3600) {
         errors.push('Thời gian tự ẩn phải là số nguyên giây từ 0 đến 3600 (0 = không tự ẩn).');
@@ -388,6 +394,7 @@
     const bannerFields = [
       ['enabled', 'Banner: bật/tắt', fmtBool],
       ['message', 'Banner: nội dung', String],
+      ['imageUrl', 'Banner: ảnh', String],
       ['style', 'Banner: kiểu màu', String],
       ['linkUrl', 'Banner: link', String],
       ['linkLabel', 'Banner: chữ trên link', String],

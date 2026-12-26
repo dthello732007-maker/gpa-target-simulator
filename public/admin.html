@@ -192,23 +192,48 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 .add-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;border:1.5px dashed var(--line-deep);border-radius:16px}
 
 /* Bố cục 2 cột Thông báo nổi: trái là form, phải là xem trước popup */
-.bn-split{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
-@media(min-width:860px){.bn-split{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:22px}}
-.bn-stage{padding:20px 16px;border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,var(--soft));border:1px dashed var(--line-deep);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px}
-.bn{width:100%;max-width:340px;padding:22px 18px 18px;border-radius:22px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));background:var(--card);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 16px 36px -14px rgba(10,18,34,.25);transition:opacity .18s ease}
-:root[data-theme=dark] .bn{box-shadow:0 18px 40px -14px rgba(0,0,0,.62)}
+.bn-split{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:900px){.bn-split{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:24px}.bn-preview-col{position:sticky;top:118px}}
+.bn-form{display:flex;flex-direction:column;gap:14px}
+.bn-section{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:color-mix(in srgb,var(--soft) 40%,var(--card));display:flex;flex-direction:column;gap:10px}
+.bn-section-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bn-section-t{font-size:13px;font-weight:900;color:var(--ink)}
+.bn-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 14px;border:1.5px dashed var(--line-deep);border-radius:14px;background:var(--card);text-align:center;cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.bn-drop:hover,.bn-drop.is-drag{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.bn-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bn-drop-title{font-size:13.5px;font-weight:800;color:var(--ink)}
+.bn-img-bar{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.bn-img-thumb{width:56px;height:42px;border-radius:8px;object-fit:cover;flex:none;background:var(--soft);border:1px solid var(--line)}
+.bn-img-meta{min-width:0;flex:1;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-upload-status{font-size:12px;font-weight:700;color:var(--mute)}
+.bn-upload-status.ok{color:var(--mint)}
+.bn-upload-status.err{color:var(--warn)}
+.bn-row-2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.bn-row-2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.bn-stage{padding:24px 16px;border-radius:20px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 65%),color-mix(in srgb,var(--bg) 75%,var(--soft));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px}
+.bn{width:100%;max-width:340px;padding:20px 18px 16px;border-radius:24px;border:1.5px solid var(--sky-line);border-bottom:4px solid color-mix(in srgb,var(--sky-line) 80%,var(--acc));background:var(--card);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;box-shadow:0 18px 40px -16px rgba(10,18,34,.28);transition:opacity .18s ease}
+:root[data-theme=dark] .bn{box-shadow:0 20px 44px -16px rgba(0,0,0,.66)}
 .bn[data-style=warning]{border-color:var(--cream-line);border-bottom-color:color-mix(in srgb,var(--cream-line) 80%,var(--cream-ink))}
 .bn[data-style=success]{border-color:color-mix(in srgb,var(--mint) 42%,var(--line));border-bottom-color:color-mix(in srgb,var(--mint) 55%,var(--line-deep))}
+.bn-preview-img{width:100%;max-height:190px;border-radius:14px;object-fit:cover;display:block;border:1px solid var(--line);background:var(--soft)}
+.bn-preview-img[hidden]{display:none!important}
 .bn-ic{width:50px;height:50px;border-radius:9999px;display:grid;place-items:center;font-size:25px;line-height:1;background:var(--sky-bg);border:1.5px solid var(--sky-line)}
+.bn-ic[hidden]{display:none!important}
 .bn[data-style=warning] .bn-ic{background:var(--cream-bg);border-color:var(--cream-line)}
 .bn[data-style=success] .bn-ic{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
 .bn-msg{width:100%;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
+.bn-msg[hidden]{display:none!important}
 .bn-actions{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:2px}
 .bn-link{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:38px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--acc-deep);font-size:13px;font-weight:800;text-decoration:none}
 :root[data-theme=dark] .bn-link{color:var(--acc);border-color:rgba(255,255,255,.14)}
 .bn-link[hidden]{display:none!important}
 .bn-ok{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:6px 12px;border-radius:12px;background:var(--acc);color:var(--on-acc);font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:900;box-shadow:0 2px 0 var(--acc-deep)}
+.bn-never{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:30px;font-size:12.5px;font-weight:700;color:var(--mute)}
 .bn.off{opacity:.48;filter:grayscale(.6)}
+.feat-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feat-card{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--soft) 40%,var(--card))}
+.feat-card b{display:block;font-size:14px;margin-bottom:2px}
 
 /* Diff */
 .diff-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
@@ -376,41 +401,62 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     </div>
 
     <div class="card" data-editor>
-      <div class="card-h"><div><h2>Thông báo nổi</h2><p class="mute">Tự hiện dạng popup giữa màn hình sau khi qua splash/đăng nhập. Nội dung chỉ hiển thị chữ thuần.</p></div></div>
+      <div class="card-h">
+        <div><h2>Thông báo nổi</h2><p class="mute">Tự hiện dạng popup giữa màn hình sau khi qua intro/đăng nhập. Hỗ trợ ảnh tải lên từ máy hoặc điện thoại.</p></div>
+        <label class="switch" title="Bật / tắt thông báo nổi"><input type="checkbox" id="s-enabled" aria-label="Bật thông báo nổi"><span></span></label>
+      </div>
       <div class="bn-split">
-        <div>
-          <div class="switch-row">
-            <div><b>Bật thông báo nổi</b><span class="mute">Người dùng bấm "Đã hiểu" sẽ không hiện lại cho đến khi nội dung đổi.</span></div>
-            <label class="switch"><input type="checkbox" id="s-enabled" aria-label="Bật thông báo nổi"><span></span></label>
-          </div>
-          <div class="field" style="margin-top:8px">
-            <label for="s-message">Nội dung (tối đa 500 ký tự)</label>
-            <textarea id="s-message" maxlength="500" placeholder="vd: Lịch đăng ký học phần kỳ 2 mở từ 05/01."></textarea>
-            <div class="counter" data-count-for="s-message" data-max="500"></div>
-          </div>
-          <div class="field" style="margin-top:8px">
-            <span class="lbl">Kiểu màu</span>
+        <div class="bn-form">
+          <div class="bn-section">
+            <div class="bn-section-h"><span class="bn-section-t">1. Kiểu &amp; nội dung</span><span class="counter" data-count-for="s-message" data-max="500"></span></div>
             <div class="seg" role="radiogroup" aria-label="Kiểu màu thông báo nổi">
               <label><input type="radio" name="s-style" value="info">ℹ️ Thông tin</label>
               <label><input type="radio" name="s-style" value="warning">⚠️ Cảnh báo</label>
               <label><input type="radio" name="s-style" value="success">✅ Thành công</label>
             </div>
+            <textarea id="s-message" maxlength="500" placeholder="vd: Lịch đăng ký học phần kỳ 2 mở từ 05/01."></textarea>
           </div>
-          <div class="grid" style="margin-top:12px">
-            <div class="field"><label for="s-link-url">Link (tùy chọn)</label><input id="s-link-url" type="text" maxlength="500" placeholder="https://… hoặc /#tuition" autocomplete="off" spellcheck="false"></div>
-            <div class="field"><label for="s-link-label">Chữ trên link</label><input id="s-link-label" type="text" maxlength="60" placeholder="Xem chi tiết"></div>
-            <div class="field"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
+
+          <div class="bn-section">
+            <div class="bn-section-h"><span class="bn-section-t">2. Ảnh đính kèm (tùy chọn)</span><span class="mute">PNG/JPG/WebP/GIF · tối đa 5 MB</span></div>
+            <label class="bn-drop" id="s-img-drop">
+              <input type="file" id="s-img-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Chọn ảnh thông báo">
+              <span class="bn-drop-title">📷 Chọn ảnh từ máy hoặc kéo thả vào đây</span>
+              <span class="mute">Ảnh tải lên Supabase Storage (<code>site-assets</code>), chỉ admin được ghi.</span>
+            </label>
+            <div class="bn-upload-status" id="s-img-status" hidden></div>
+            <div class="bn-img-bar" id="s-img-bar" hidden>
+              <img class="bn-img-thumb" id="s-img-thumb" alt="">
+              <span class="bn-img-meta" id="s-img-meta"></span>
+              <button type="button" class="btn sm danger" id="s-img-remove">Xóa ảnh</button>
+            </div>
+            <div class="field">
+              <label for="s-image-url">Link ảnh (tự điền sau khi tải lên, có thể sửa hoặc xóa)</label>
+              <input id="s-image-url" type="text" maxlength="500" placeholder="https://… hoặc /icons/…" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+
+          <div class="bn-section">
+            <span class="bn-section-t">3. Nút link &amp; tự ẩn</span>
+            <div class="bn-row-2">
+              <div class="field"><label for="s-link-url">Link (tùy chọn)</label><input id="s-link-url" type="text" maxlength="500" placeholder="https://… hoặc /#tuition" autocomplete="off" spellcheck="false"></div>
+              <div class="field"><label for="s-link-label">Chữ trên nút link</label><input id="s-link-label" type="text" maxlength="60" placeholder="Xem chi tiết"></div>
+            </div>
+            <div class="field" style="max-width:220px"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
           </div>
         </div>
-        <div>
-          <span class="lbl">Xem trước popup</span>
+
+        <div class="bn-preview-col">
+          <span class="lbl">Xem trước popup thực tế</span>
           <div class="bn-stage">
             <div class="bn" id="bn-preview" data-style="info">
+              <img class="bn-preview-img" id="bn-img" alt="" hidden>
               <span class="bn-ic" id="bn-ic" aria-hidden="true">ℹ️</span>
               <span class="bn-msg" id="bn-msg"></span>
               <div class="bn-actions">
                 <a class="bn-link" id="bn-link" hidden></a>
                 <span class="bn-ok" aria-hidden="true">Đã hiểu</span>
+                <span class="bn-never" aria-hidden="true">Không hiện lại</span>
               </div>
             </div>
           </div>
@@ -420,9 +466,11 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
 
     <div class="card" data-editor>
       <div class="card-h"><div><h2>Công tắc tính năng phụ</h2><p class="mute">Tắt tạm khi bảo trì. Không ảnh hưởng dữ liệu người dùng hay lượt AI đã có.</p></div></div>
-      <div class="switch-row"><div><b>📷 Quét ảnh AI</b><span class="mute">Tắt: ẩn tab Quét ảnh, chỉ còn Dán / ChatGPT.</span></div><label class="switch"><input type="checkbox" id="s-f-aiScan" aria-label="Quét ảnh AI"><span></span></label></div>
-      <div class="switch-row"><div><b>💳 Nạp lượt</b><span class="mute">Tắt: ẩn nút Nạp lượt.</span></div><label class="switch"><input type="checkbox" id="s-f-aiTopup" aria-label="Nạp lượt"><span></span></label></div>
-      <div class="switch-row"><div><b>🎄 Theme sự kiện</b><span class="mute">Tắt: dùng giao diện Mặc định, ẩn lựa chọn Chủ đề.</span></div><label class="switch"><input type="checkbox" id="s-f-seasonalTheme" aria-label="Theme sự kiện"><span></span></label></div>
+      <div class="feat-grid">
+        <div class="feat-card"><div><b>📷 Quét ảnh AI</b><span class="mute">Tắt: ẩn tab Quét ảnh, chỉ còn Dán / ChatGPT.</span></div><label class="switch"><input type="checkbox" id="s-f-aiScan" aria-label="Quét ảnh AI"><span></span></label></div>
+        <div class="feat-card"><div><b>💳 Nạp lượt</b><span class="mute">Tắt: ẩn nút Nạp lượt.</span></div><label class="switch"><input type="checkbox" id="s-f-aiTopup" aria-label="Nạp lượt"><span></span></label></div>
+        <div class="feat-card"><div><b>🎄 Theme sự kiện</b><span class="mute">Tắt: dùng Mặc định, ẩn chọn Chủ đề.</span></div><label class="switch"><input type="checkbox" id="s-f-seasonalTheme" aria-label="Theme sự kiện"><span></span></label></div>
+      </div>
     </div>
 
     <div class="card" data-diff hidden>
@@ -1068,12 +1116,14 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
     $('s-enabled').checked = b.enabled === true;
     $('s-message').value = String(b.message ?? '');
     document.querySelectorAll('input[name="s-style"]').forEach(r => { r.checked = r.value === (b.style || 'info'); });
+    $('s-image-url').value = String(b.imageUrl ?? '');
     $('s-link-url').value = String(b.linkUrl ?? '');
     $('s-link-label').value = String(b.linkLabel ?? '');
     $('s-autohide').value = String(b.autoHideSec ?? 0);
     $('s-f-aiScan').checked = f.aiScan !== false;
     $('s-f-aiTopup').checked = f.aiTopup !== false;
     $('s-f-seasonalTheme').checked = f.seasonalTheme !== false;
+    setImgUploadStatus('');
     renderBannerPreview();
   }
   function readSiteDraft() {
@@ -1084,6 +1134,7 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
         enabled: $('s-enabled').checked,
         message: String($('s-message').value),
         style,
+        imageUrl: String($('s-image-url').value).trim(),
         linkUrl: String($('s-link-url').value).trim(),
         linkLabel: String($('s-link-label').value).trim(),
         autoHideSec: auto,
@@ -1095,13 +1146,49 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       },
     };
   }
+  function setImgUploadStatus(text, kind) {
+    const elStatus = $('s-img-status');
+    if (!elStatus) return;
+    elStatus.textContent = text || '';
+    elStatus.className = 'bn-upload-status' + (kind ? ' ' + kind : '');
+    elStatus.hidden = !text;
+  }
   function renderBannerPreview() {
     const d = readSiteDraft().banner;
     const box = $('bn-preview');
     box.dataset.style = ['info', 'warning', 'success'].includes(d.style) ? d.style : 'info';
     box.classList.toggle('off', !d.enabled);
-    $('bn-ic').textContent = d.style === 'warning' ? '⚠️' : d.style === 'success' ? '✅' : 'ℹ️';
-    $('bn-msg').textContent = d.message.trim() ? d.message : '(Chưa có nội dung)';
+    const hasSafeImg = Boolean(d.imageUrl && utils.isSafeLinkUrl(d.imageUrl));
+    const imgEl = $('bn-img');
+    const icEl = $('bn-ic');
+    const thumbBar = $('s-img-bar');
+    const thumbEl = $('s-img-thumb');
+    const metaEl = $('s-img-meta');
+    if (hasSafeImg) {
+      imgEl.setAttribute('src', d.imageUrl);
+      imgEl.hidden = false;
+      icEl.hidden = true;
+      thumbEl.setAttribute('src', d.imageUrl);
+      metaEl.textContent = d.imageUrl;
+      thumbBar.hidden = false;
+    } else {
+      imgEl.removeAttribute('src');
+      imgEl.hidden = true;
+      icEl.hidden = false;
+      thumbEl.removeAttribute('src');
+      metaEl.textContent = '';
+      thumbBar.hidden = true;
+    }
+    icEl.textContent = d.style === 'warning' ? '⚠️' : d.style === 'success' ? '✅' : 'ℹ️';
+    const msgEl = $('bn-msg');
+    const msgText = d.message.trim();
+    if (!msgText && hasSafeImg) {
+      msgEl.hidden = true;
+      msgEl.textContent = '';
+    } else {
+      msgEl.hidden = false;
+      msgEl.textContent = msgText || '(Chưa có nội dung)';
+    }
     const link = $('bn-link');
     if (d.linkUrl && utils.isSafeLinkUrl(d.linkUrl)) {
       link.hidden = false;
@@ -1110,6 +1197,60 @@ textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;f
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
     } else { link.hidden = true; link.removeAttribute('href'); link.textContent = ''; }
+  }
+  const BANNER_IMG_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
+  const BANNER_IMG_MAX = 5 * 1024 * 1024;
+  async function uploadBannerImage(file) {
+    if (!file) return;
+    if (!isAdminAllowed()) { setImgUploadStatus('Chỉ tài khoản quản trị mới tải ảnh lên được.', 'err'); return; }
+    const ext = BANNER_IMG_TYPES[file.type];
+    if (!ext) { setImgUploadStatus('Chỉ hỗ trợ ảnh PNG, JPG, WebP hoặc GIF.', 'err'); return; }
+    if (file.size > BANNER_IMG_MAX) { setImgUploadStatus('Ảnh vượt quá 5 MB. Hãy chọn ảnh nhẹ hơn.', 'err'); return; }
+    const token = await ensureToken();
+    if (!token) { setImgUploadStatus('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.', 'err'); return; }
+    setImgUploadStatus('Đang tải ảnh lên Supabase Storage…');
+    try {
+      const rand = Math.random().toString(36).slice(2, 8);
+      const path = `banners/${Date.now()}-${rand}.${ext}`;
+      const res = await fetch(`${SUPABASE_CONFIG.url}/storage/v1/object/site-assets/${path}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_CONFIG.anonKey,
+          Authorization: 'Bearer ' + token,
+          'Content-Type': file.type,
+          'x-upsert': 'false',
+        },
+        body: file,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = data.message || data.error || `HTTP ${res.status}`;
+        if (/bucket not found|row-level security|403|404/i.test(msg + ' ' + res.status)) {
+          throw new Error(`${msg}. Hãy chạy supabase/migrations/site_banner_image_v5.sql trên Supabase rồi thử lại.`);
+        }
+        throw new Error(msg);
+      }
+      const pubUrl = `${SUPABASE_CONFIG.url}/storage/v1/object/public/site-assets/${path}`;
+      $('s-image-url').value = pubUrl;
+      setImgUploadStatus('Đã tải ảnh lên thành công. Bấm “Kiểm tra & Xem Diff” → “Xuất bản” để áp dụng.', 'ok');
+      onEdit('site');
+    } catch (err) {
+      setImgUploadStatus('Tải ảnh thất bại: ' + err.message, 'err');
+    } finally {
+      if ($('s-img-file')) $('s-img-file').value = '';
+    }
+  }
+  $('s-img-file')?.addEventListener('change', e => uploadBannerImage(e.target.files?.[0]));
+  $('s-img-remove')?.addEventListener('click', () => {
+    $('s-image-url').value = '';
+    setImgUploadStatus('');
+    onEdit('site');
+  });
+  const dropEl = $('s-img-drop');
+  if (dropEl) {
+    ['dragenter', 'dragover'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.add('is-drag'); }));
+    ['dragleave', 'drop'].forEach(ev => dropEl.addEventListener(ev, e => { e.preventDefault(); dropEl.classList.remove('is-drag'); }));
+    dropEl.addEventListener('drop', e => { uploadBannerImage(e.dataTransfer?.files?.[0]); });
   }
 
   /* ---------- Form PROMPTS ---------- */

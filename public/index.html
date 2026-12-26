@@ -1179,6 +1179,8 @@ dialog.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint
 .site-banner-ic{width:56px;height:56px;border-radius:9999px;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--sky-bg);border:1.5px solid var(--sky-line);flex:none}
 .site-banner[data-style=warning] .site-banner-ic{background:var(--cream-bg);border-color:var(--cream-line)}
 .site-banner[data-style=success] .site-banner-ic{background:var(--mint-bg);border-color:color-mix(in srgb,var(--mint) 42%,var(--line))}
+.site-banner-img{width:100%;max-height:220px;border-radius:16px;object-fit:cover;display:block;border:1px solid var(--line);background:var(--soft)}
+.site-banner-img[hidden],.site-banner-ic[hidden],.site-banner-msg[hidden]{display:none!important}
 .site-banner-msg{width:100%;margin:0;font-size:15px;font-weight:700;line-height:1.55;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line}
 .site-banner-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .site-banner-link{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:42px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--acc-deep);font-weight:800;font-size:14px;text-decoration:none;transition:border-color .15s ease,background-color .15s ease}
@@ -1281,7 +1283,7 @@ summary:active,.ai-rev-del:active,.x:active,.tu-cart-chip button:active,.tu-cat-
 <span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
 </header>
-<dialog class="site-banner" id="site-banner" aria-labelledby="site-banner-msg" data-style="info"><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><p class="site-banner-msg" id="site-banner-msg"></p><div class="site-banner-actions"><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close">Đã hiểu</button><button type="button" class="site-banner-never" id="site-banner-never">Không hiện lại</button></div></dialog>
+<dialog class="site-banner" id="site-banner" aria-labelledby="site-banner-msg" data-style="info"><img class="site-banner-img" id="site-banner-img" alt="" hidden><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><p class="site-banner-msg" id="site-banner-msg"></p><div class="site-banner-actions"><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close">Đã hiểu</button><button type="button" class="site-banner-never" id="site-banner-never">Không hiện lại</button></div></dialog>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
 <div class="parroto-hero">
 <div class="parroto-hero-text">
@@ -4877,7 +4879,7 @@ window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullClo
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
 /* === Cấu hình từ Supabase (key tuition | site | prompts): nạp nền, áp dụng ngay trong phiên === */
 let siteBannerTimer=0,siteBannerPending=false,siteBannerAutoHiddenSig='',siteBannerRetryTimer=0;
-function siteBannerSignature(b){return [b.style,b.message,b.linkUrl,b.linkLabel].join('\u0001')}
+function siteBannerSignature(b){return [b.style,b.message,b.linkUrl,b.linkLabel,b.imageUrl||''].join('\u0001')}
 function isSiteBannerDismissed(sig){
  let perm='',sess='';
  try{perm=localStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
@@ -4926,7 +4928,10 @@ function renderSiteBanner(){
  const U=globalThis.TUITION_CONFIG_UTILS;
  const cfg=globalThis.SITE_CONFIG;
  const b=cfg?.banner;
- if(!b||b.enabled!==true||typeof b.message!=='string'||!b.message.trim()||(U&&!U.validateSiteConfig(cfg).ok)){
+ const rawImg=typeof b?.imageUrl==='string'?b.imageUrl.trim():'';
+ const hasImg=Boolean(rawImg&&U&&U.isSafeLinkUrl(rawImg));
+ const hasMsg=Boolean(b&&typeof b.message==='string'&&b.message.trim());
+ if(!b||b.enabled!==true||(!hasMsg&&!hasImg)||(U&&!U.validateSiteConfig(cfg).ok)){
   siteBannerPending=false;
   if(box.open)box.close();
   return;
@@ -4939,8 +4944,16 @@ function renderSiteBanner(){
  }
  const style=['info','warning','success'].includes(b.style)?b.style:'info';
  box.dataset.style=style;
- $('site-banner-ic').textContent=style==='warning'?'⚠️':style==='success'?'✅':'ℹ️';
- $('site-banner-msg').textContent=b.message;
+ const imgEl=$('site-banner-img'),icEl=$('site-banner-ic'),msgEl=$('site-banner-msg');
+ if(imgEl){
+  if(hasImg){imgEl.setAttribute('src',rawImg);imgEl.hidden=false;if(icEl)icEl.hidden=true}
+  else{imgEl.removeAttribute('src');imgEl.hidden=true;if(icEl)icEl.hidden=false}
+ }
+ if(icEl)icEl.textContent=style==='warning'?'⚠️':style==='success'?'✅':'ℹ️';
+ if(msgEl){
+  msgEl.textContent=hasMsg?b.message:'';
+  msgEl.hidden=!hasMsg;
+ }
  const link=$('site-banner-link');
  const url=typeof b.linkUrl==='string'?b.linkUrl:'';
  if(url&&U&&U.isSafeLinkUrl(url)){

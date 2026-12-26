@@ -160,6 +160,12 @@ assert.equal(validateSiteConfig(noFeatures).ok, false, 'thiếu features phải 
 assert.equal(validateSiteConfig(null).ok, false, 'site null phải bị chặn');
 const siteOff = site({ features: { aiScan: false } });
 assert.ok(diffSiteConfigs(siteDefault, siteOff).some(d => d.label === 'Tính năng: Quét ảnh AI' && d.before === 'Bật' && d.after === 'Tắt'), 'diff site phải báo tắt Quét ảnh AI');
+// imageUrl (tùy chọn)
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: '', imageUrl: 'https://example.com/a.png' } })).ok, true, 'chỉ có ảnh hợp lệ vẫn bật được thông báo nổi');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', imageUrl: '/icons/dog-icon-512.png' } })).ok, true, 'ảnh nội bộ / phải qua');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', imageUrl: 'javascript:alert(1)' } })).ok, false, 'ảnh javascript: phải bị chặn');
+assert.equal(validateSiteConfig(site({ banner: { enabled: true, message: 'hi', imageUrl: '//evil.example/a.png' } })).ok, false, 'ảnh //evil phải bị chặn');
+assert.ok(diffSiteConfigs(siteDefault, site({ banner: { imageUrl: 'https://example.com/a.png' } })).some(d => d.label === 'Banner: ảnh'), 'diff site phải báo đổi ảnh');
 
 // 9. key `prompts`
 const promptsDefault = vm.runInContext('PROMPTS_CONFIG', ctx);

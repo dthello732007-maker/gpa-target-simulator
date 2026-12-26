@@ -65,6 +65,7 @@ globalThis.SITE_CONFIG = {
     style: 'info',
     linkUrl: '',
     linkLabel: '',
+    imageUrl: '',
     autoHideSec: 0,
   },
   features: {
