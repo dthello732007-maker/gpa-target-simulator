@@ -99,3 +99,71 @@ Quy tắc bắt buộc:
 3 | Mạng máy tính | 3 | 1 | Chuyên ngành | Bắt buộc |
 5 | Đồ án cơ sở ngành | 2 | 0 | Đồ án | Bắt buộc |`,
 };
+
+globalThis.CURRICULUM_CONFIG = {
+  schemaVer: 1,
+  semesters: [
+    [
+      {"id": "c1_triet_hoc_mac_lenin", "n": "Triết học Mác-Lênin", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c1_dai_so_tuyen_tinh", "n": "Đại số tuyến tính", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c1_giai_tich", "n": "Giải tích", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c1_nhap_mon_ve_ky_thuat", "n": "Nhập môn về kỹ thuật", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c1_quan_ly_du_an_tu_chon", "n": "Quản lý dự án (tự chọn)", "c": 2, "th": 0, "t": "Tự chọn"},
+    ],
+    [
+      {"id": "c2_kinh_te_chinh_tri_mac_lenin", "n": "Kinh tế chính trị Mác-Lênin", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c2_vat_ly_dai_cuong", "n": "Vật lý đại cương", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c2_ky_thuat_lap_trinh", "n": "Kỹ thuật lập trình", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c2_ky_thuat_so", "n": "Kỹ thuật số", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c2_doi_moi_sang_tao_va_khoi_ngh", "n": "Đổi mới sáng tạo và khởi nghiệp", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c2_am_nhac_dai_cuong_tu_chon", "n": "Âm nhạc đại cương (tự chọn)", "c": 2, "th": 0, "t": "Tự chọn"},
+    ],
+    [
+      {"id": "c3_lich_su_dang_csvn", "n": "Lịch sử Đảng CSVN", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_tu_tuong_ho_chi_minh", "n": "Tư tưởng Hồ Chí Minh", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_xac_suat_thong_ke", "n": "Xác suất thống kê", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_toan_roi_rac", "n": "Toán rời rạc", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_kien_truc_may_tinh", "n": "Kiến trúc máy tính", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_co_so_du_lieu", "n": "Cơ sở dữ liệu", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_lap_trinh_huong_doi_tuong", "n": "Lập trình hướng đối tượng", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c3_toi_uu_hoa_phuong_phap_so_tu", "n": "Tối ưu hóa / Phương pháp số (tự chọn)", "c": 3, "th": 0, "t": "Tự chọn"},
+    ],
+    [
+      {"id": "c4_chu_nghia_xa_hoi_khoa_hoc", "n": "Chủ nghĩa xã hội khoa học", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_giao_tiep_lien_van_hoa", "n": "Giao tiếp liên văn hóa", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_nguyen_ly_he_dieu_hanh", "n": "Nguyên lý hệ điều hành", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_cau_truc_du_lieu_va_giai_thu", "n": "Cấu trúc dữ liệu và giải thuật", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_phan_tich_thiet_ke_he_thong", "n": "Phân tích thiết kế hệ thống", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_mang_may_tinh", "n": "Mạng máy tính", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_ky_thuat_truyen_thong_so", "n": "Kỹ thuật truyền thông số", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c4_tieng_anh_cntt_1", "n": "Tiếng Anh CNTT 1", "c": 5, "th": 0, "t": "Bắt buộc"},
+    ],
+    [
+      {"id": "c5_phap_luat_dai_cuong", "n": "Pháp luật đại cương", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_an_toan_va_bao_mat_thong_tin", "n": "An toàn và bảo mật thông tin", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_do_an_co_so_nganh", "n": "Đồ án cơ sở ngành", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_tri_tue_nhan_tao", "n": "Trí tuệ nhân tạo", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_quan_tri_he_thong_mang", "n": "Quản trị hệ thống mạng", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_lap_trinh_net_java_php_pytho", "n": "Lập trình .NET/Java/PHP/Python", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c5_tieng_anh_cntt_2", "n": "Tiếng Anh CNTT 2", "c": 5, "th": 0, "t": "Bắt buộc"},
+    ],
+    [
+      {"id": "c6_lap_trinh_mang", "n": "Lập trình mạng", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c6_truyen_thong_khong_day", "n": "Truyền thông không dây", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c6_thiet_ke_va_trien_khai_he_th", "n": "Thiết kế và triển khai hệ thống mạng", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c6_dien_toan_dam_may", "n": "Điện toán đám mây", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c6_an_toan_mang_may_tinh", "n": "An toàn mạng máy tính", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c6_mon_tu_chon_ky_6", "n": "Môn tự chọn kỳ 6", "c": 3, "th": 0, "t": "Tự chọn"},
+    ],
+    [
+      {"id": "c7_kiem_thu_va_danh_gia_hieu_na", "n": "Kiểm thử và đánh giá hiệu năng mạng", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c7_an_toan_mang_khong_day_va_di", "n": "An toàn mạng không dây và di động", "c": 2, "th": 0, "t": "Bắt buộc"},
+      {"id": "c7_do_an_chuyen_nganh", "n": "Đồ án chuyên ngành", "c": 3, "th": 0, "t": "Bắt buộc"},
+      {"id": "c7_lap_trinh_nhung_va_iot", "n": "Lập trình nhúng và IoT", "c": 3, "th": 0, "t": "Bắt buộc"},
+    ],
+    [
+      {"id": "c8_thuc_tap_doanh_nghiep", "n": "Thực tập doanh nghiệp", "c": 7, "th": 0, "t": "Bắt buộc"},
+      {"id": "c8_do_an_tot_nghiep", "n": "Đồ án tốt nghiệp", "c": 8, "th": 0, "t": "Bắt buộc"},
+    ],
+  ],
+};
