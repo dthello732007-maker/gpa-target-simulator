@@ -2,180 +2,365 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Quản trị cấu hình học phí · MyGPA HaUI</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="meta-theme-color" content="#F8FAFC">
+<title>Quản trị · MyGPA HaUI</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-rounded-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <script src="config.js"></script>
 <script src="config-utils.js"></script>
+<script>(function(){try{var s=localStorage.getItem('gpa-theme-v1');var eff=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var xm=localStorage.getItem('gpa-xmas-v1');document.documentElement.dataset.theme=eff;document.documentElement.dataset.xmas=(xm===null||xm==='1')?'1':'0';var m=document.getElementById('meta-theme-color');if(m)m.content=eff==='dark'?'#0E1D2B':'#F8FAFC'}catch(e){}})()</script>
 <style>
-  :root {
-    --bg: #F8FAFC; --card: #FFFFFF; --ink: #1E293B; --mute: #64748B;
-    --line: #E2E8F0; --soft: #F1F5F9; --acc: #0EA5E9; --acc-deep: #0284C7;
-    --ok: #10B981; --ok-bg: #ECFDF5; --warn: #EF4444; --warn-bg: #FEF2F2;
-    --amber: #D97706; --amber-bg: #FFFBEB;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0E1D2B; --card: #19293A; --ink: #F2F6F9; --mute: #9EB0C2;
-      --line: rgba(255,255,255,.14); --soft: #233C49; --acc: #9BE5C8; --acc-deep: #68C7A4;
-      --ok: #6EE7B7; --ok-bg: rgba(16,185,129,.16); --warn: #FB7185; --warn-bg: rgba(244,63,94,.16);
-      --amber: #FCD34D; --amber-bg: rgba(251,191,36,.15);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 60px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-  .top h1 { margin: 0; font-size: 20px; font-weight: 800; }
-  .top a { color: var(--acc-deep); text-decoration: none; font-weight: 600; font-size: 13.5px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-  .card h2 { margin: 0 0 10px; font-size: 16px; font-weight: 800; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-  label { display: block; font-size: 12.5px; font-weight: 700; color: var(--mute); margin-bottom: 4px; }
-  input, select, textarea {
-    width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--soft); color: var(--ink); font: inherit;
-  }
-  textarea { min-height: 62px; resize: vertical; }
-  button {
-    cursor: pointer; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--soft); color: var(--ink); font: inherit; font-weight: 700; font-size: 13.5px;
-  }
-  button.primary { background: var(--acc); color: #0B1A26; border-color: transparent; }
-  button.danger { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); background: var(--warn-bg); }
-  button:disabled { opacity: .55; cursor: not-allowed; }
-  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--soft); color: var(--mute); }
-  .badge.ok { background: var(--ok-bg); color: var(--ok); }
-  .badge.warn { background: var(--warn-bg); color: var(--warn); }
-  .badge.amber { background: var(--amber-bg); color: var(--amber); }
-  .msg { padding: 10px 12px; border-radius: 12px; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
-  .msg.ok { background: var(--ok-bg); color: var(--ok); }
-  .msg.err { background: var(--warn-bg); color: var(--warn); }
-  .msg.info { background: var(--amber-bg); color: var(--amber); }
-  .preset-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
-  .rule-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 10px; background: color-mix(in srgb, var(--soft) 45%, transparent); }
-  .cat-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
-  .cat-table th, .cat-table td { border-top: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: middle; }
-  .diff-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .diff-item { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--soft); font-size: 13px; }
-  .diff-item b { display: block; margin-bottom: 2px; }
-  .diff-before { color: var(--warn); text-decoration: line-through; margin-right: 8px; }
-  .diff-after { color: var(--ok); font-weight: 700; }
-  .hist-item { border-top: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-  .hist-item:first-child { border-top: 0; }
-  .mute { color: var(--mute); font-size: 12.5px; }
-  .hidden { display: none !important; }
-  code { background: var(--soft); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+/* Bảng màu đồng bộ 1:1 với public/index.html (Sáng, Giáng sinh sáng, Tối) */
+:root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#1E293B;--mute:#64748B;--line:#E5E9F0;--line-deep:#D4DCE8;--soft:#F1F5F9;--acc:#0EA5E9;--acc-deep:#0284C7;--cta:#FF6B1A;--cta-deep:#D94E07;--mint:#10B981;--mint-bg:#E6F9F0;--cream-bg:#FFFBEB;--cream-line:#FDE68A;--cream-ink:#D97706;--peach-bg:#FFF4ED;--peach-line:#FED7AA;--sky-bg:#E0F2FE;--sky-line:#BAE6FD;--warn:#EF4444;--warn-deep:#DC2626;--on-acc:#fff;--tag-e:#9333EA;--tag-s:#EC4899;--grade-a:#10B981;--grade-c:#F59E0B;--stat-size:clamp(26px,2.2vw,30px);--digit-h:calc(var(--stat-size)*1.16);--digit-step:calc(var(--digit-h)*-1);color-scheme:light}
+:root[data-xmas="1"]:not([data-theme=dark]){--bg:#FFF8EB;--card:#FFFFFF;--ink:#20453E;--mute:#58716B;--line:#DFEAE4;--line-deep:#C8D8D0;--soft:#F9EFE0;--acc:#1B7A6C;--acc-deep:#13584E;--cta:#FF7A45;--cta-deep:#D95322;--mint:#159A73;--mint-bg:#E3F6EE;--cream-bg:#FFF2CD;--cream-line:#F3DA93;--cream-ink:#9E6700;--peach-bg:#FFE3D8;--peach-line:#F3C9B8;--sky-bg:#DDF3FE;--sky-line:#C2E5F9;--warn:#E05252;--warn-deep:#BD3636;--on-acc:#fff;--tag-e:#7C5CD6;--tag-s:#DF5A8E;--grade-a:#159A73;--grade-c:#D98200}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FF8AC2;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}}
+:root[data-theme=dark]{--peach-bg:#24212B;--peach-line:rgba(255,148,102,.28);--sky-bg:#162A3A;--sky-line:rgba(155,229,200,.24);--bg:#0E1D2B;--card:#19293A;--ink:#F2F6F9;--mute:#9EB0C2;--line:rgba(255,255,255,.12);--line-deep:rgba(255,255,255,.18);--soft:#233C49;--acc:#9BE5C8;--acc-deep:#68C7A4;--cta:#FF9466;--cta-deep:#D96032;--mint:#9BE5C8;--mint-bg:rgba(155,229,200,.16);--cream-bg:#21313D;--cream-line:rgba(251,191,36,.30);--cream-ink:#FCD34D;--warn:#FB7185;--warn-deep:#BE123C;--on-acc:#162A3A;--tag-e:#C89BFF;--tag-s:#FF8AC2;--grade-a:#9BE5C8;--grade-c:#FBBF24;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body.has-bar{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Nunito","Be Vietnam Pro",sans-serif;margin:0}
+[hidden]{display:none!important}
+a{color:var(--acc-deep)}
+:root[data-theme=dark] a{color:var(--acc)}
+.mute{color:var(--mute);font-size:12.5px}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:12.5px}
+
+/* Header dính */
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hdr-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hdr-title{display:flex;align-items:center;gap:9px;min-width:0;margin-right:auto}
+.hdr-title img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.hdr-title h1{font-size:17px;font-weight:900;white-space:nowrap}
+.hdr-title small{display:block;font-size:11.5px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hdr-actions{display:flex;align-items:center;gap:6px}
+
+/* Pill / badge / button */
+.badge{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.badge.ok{background:var(--mint-bg);color:var(--mint);border-color:color-mix(in srgb,var(--mint) 35%,transparent)}
+.badge.warn{background:color-mix(in srgb,var(--warn) 11%,var(--card));color:var(--warn);border-color:color-mix(in srgb,var(--warn) 32%,transparent)}
+.badge.amber{background:var(--cream-bg);color:var(--cream-ink);border-color:var(--cream-line)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,transform .12s ease}
+.btn:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--acc);border-color:transparent;color:var(--on-acc)}
+.btn.cta{background:var(--cta);border-color:transparent;color:#fff}
+.btn.danger{color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--card));border-color:color-mix(in srgb,var(--warn) 30%,var(--line))}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:30px;padding:0 11px;font-size:12.5px}
+.btn.icon{width:36px;padding:0}
+a.btn{color:var(--ink)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 48px}
+
+/* Pill tabs nổi */
+.tabs-wrap{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:40;display:flex;justify-content:center;margin:4px 0 14px;pointer-events:none}
+.tabs{pointer-events:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 28px -12px rgba(15,23,42,.25);width:min(640px,100%)}
+.tab{height:38px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{background:var(--acc);color:var(--on-acc)}
+.tab .tab-dirty{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:var(--cta);vertical-align:middle}
+@media(max-width:560px){.tab{font-size:12.5px;padding:0 6px}.tabs-wrap{top:calc(98px + env(safe-area-inset-top))}}
+
+/* Card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+:root[data-theme=dark] .card{box-shadow:0 8px 24px -12px rgba(4,10,18,.6)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-h h2{font-size:16px;font-weight:900}
+.card-h p{margin:2px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field label,.lbl{display:block;font-size:12.5px;font-weight:800;color:var(--mute);margin-bottom:5px}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--ux-accent-soft)}
+textarea{min-height:70px;resize:vertical;line-height:1.5}
+textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;min-height:220px}
+.counter{font-size:11.5px;color:var(--mute);text-align:right;margin-top:3px;font-variant-numeric:tabular-nums}
+.counter.over{color:var(--warn);font-weight:800}
+
+/* Switch */
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.switch-row:first-child{border-top:0;padding-top:0}
+.switch-row b{display:block;font-size:14px}
+.switch{position:relative;flex:none;width:46px;height:26px}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:999px;background:var(--line-deep);transition:background-color .18s ease}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.34,1.45,.64,1)}
+.switch input:checked+span{background:var(--acc)}
+.switch input:checked+span::after{transform:translateX(20px)}
+.switch input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Segmented */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line);flex-wrap:wrap}
+.seg label{margin:0;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:800;color:var(--mute)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+
+/* Presets */
+.preset-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.preset-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+
+/* Rules */
+.rule-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.rule-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.rule-key{display:inline-flex;align-items:center;gap:6px;font-family:"Nunito","Be Vietnam Pro",sans-serif;font-weight:900;font-size:15px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);scrollbar-width:thin}
+.cat-table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}
+.cat-table th,.cat-table td{padding:8px 10px;text-align:left;vertical-align:middle;border-top:1px solid var(--line)}
+.cat-table thead th{border-top:0;background:var(--soft);color:var(--mute);font-size:12px;font-weight:800;white-space:nowrap;position:sticky;top:0}
+.cat-table td:first-child{white-space:nowrap;font-weight:700}
+.cat-table input,.cat-table select{min-height:34px;padding:5px 9px;font-size:13px;border-radius:10px}
+.cat-table input{max-width:110px}
+.add-rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;border:1.5px dashed var(--line-deep);border-radius:16px}
+
+/* Banner preview (giống trang chính) */
+.bn{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;border:1.5px solid var(--sky-line);background:var(--sky-bg);font-size:13.5px;font-weight:700;line-height:1.45}
+.bn[data-style=warning]{border-color:var(--cream-line);background:var(--cream-bg)}
+.bn[data-style=success]{border-color:color-mix(in srgb,var(--mint) 40%,var(--line));background:var(--mint-bg)}
+.bn-msg{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.bn-link{font-weight:900;text-decoration:underline}
+.bn.off{opacity:.5;filter:grayscale(.6)}
+
+/* Diff */
+.diff-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.diff-item{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--soft);font-size:13px}
+.diff-item>b{display:block;margin-bottom:4px;font-size:13px}
+.diff-vals{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}
+.diff-before,.diff-after{display:inline-block;padding:2px 8px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+.diff-before{color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);text-decoration:line-through}
+.diff-after{color:var(--mint);background:var(--mint-bg);font-weight:800}
+.diff-empty{opacity:.65;font-style:italic;text-decoration:none}
+
+/* History timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl li{position:relative;padding:8px 0 12px}
+.tl li::before{content:"";position:absolute;left:-17px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line-deep)}
+.tl li.cur::before{background:var(--acc);border-color:var(--acc)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tl-title{font-weight:800}
+
+/* Messages */
+.msg{padding:10px 12px;border-radius:14px;margin:0 0 12px;font-size:13.5px;font-weight:700;border:1px solid transparent;white-space:pre-line}
+.msg.ok{background:var(--mint-bg);color:var(--mint);border-color:color-mix(in srgb,var(--mint) 30%,transparent)}
+.msg.err{background:color-mix(in srgb,var(--warn) 10%,var(--card));color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.msg.info{background:var(--cream-bg);color:var(--cream-ink);border-color:var(--cream-line)}
+
+/* Thanh thao tác nổi */
+.bar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;max-width:820px;margin-inline:auto;padding:10px;border-radius:22px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--line);box-shadow:0 18px 40px -14px rgba(15,23,42,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;animation:bar-in .26s cubic-bezier(.22,1,.36,1)}
+:root[data-theme=dark] .bar{box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+.bar input{flex:1 1 200px;min-height:38px}
+.bar-btns{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.bar-state{font-size:12px;font-weight:800;color:var(--mute);flex-basis:100%}
+@keyframes bar-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none}}
+@media(max-width:560px){.bar-btns{width:100%}.bar-btns .btn{flex:1 1 0;padding:0 8px;font-size:12.5px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Quản trị cấu hình học phí</h1>
-      <div class="mute">MyGPA HaUI · Supabase trực tiếp (RLS bảo vệ quyền ghi)</div>
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-title">
+      <img src="icons/dog-icon-180.png" alt="">
+      <div><h1>Quản trị MyGPA</h1><small id="hdr-user">Đang kiểm tra đăng nhập…</small></div>
     </div>
-    <a href="./index.html">← Quay lại ứng dụng chính</a>
+    <div class="hdr-badges">
+      <span class="badge" id="badge-source"><span class="dot"></span><span id="badge-source-text">Đang tải…</span></span>
+      <span class="badge" id="badge-version">DB v--</span>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="btn icon ghost" id="btn-theme" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">◐</button>
+      <a class="btn sm" href="./" id="btn-back">← Về app</a>
+      <button type="button" class="btn sm primary" id="btn-google-login">Đăng nhập Google</button>
+      <button type="button" class="btn sm" id="btn-logout" hidden>Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Nhóm cấu hình">
+      <button type="button" class="tab" role="tab" id="tab-tuition" data-tab="tuition" aria-selected="true" aria-controls="panel-tuition">Học phí</button>
+      <button type="button" class="tab" role="tab" id="tab-site" data-tab="site" aria-selected="false" aria-controls="panel-site">Thông báo &amp; Tính năng</button>
+      <button type="button" class="tab" role="tab" id="tab-prompts" data-tab="prompts" aria-selected="false" aria-controls="panel-prompts">Prompt &amp; Mẫu AI</button>
+    </div>
   </div>
 
-  <!-- Trạng thái đăng nhập -->
-  <section class="card" id="auth-card">
-    <div class="row" style="justify-content:space-between">
+  <div id="auth-msg" class="msg err" role="alert" hidden></div>
+  <div id="global-msg" class="msg" role="status" hidden></div>
+
+  <section class="card" id="login-card" hidden>
+    <div class="card-h">
       <div>
-        <div id="auth-status-text" style="font-weight:700">Đang kiểm tra đăng nhập…</div>
-        <div class="mute" id="auth-user-meta"></div>
+        <h2>Đăng nhập tài khoản quản trị</h2>
+        <p class="mute">Bạn vẫn xem được cấu hình công khai. Chỉ tài khoản có User ID quản trị mới ghi được (RLS trên Supabase chặn mọi tài khoản khác).</p>
       </div>
-      <div class="row">
-        <button type="button" class="primary" id="btn-google-login">Đăng nhập với Google</button>
-        <button type="button" id="btn-logout" class="hidden">Đăng xuất</button>
-      </div>
+      <button type="button" class="btn primary" id="btn-google-login-2">Đăng nhập với Google</button>
     </div>
-    <div id="auth-msg" class="msg err hidden" role="alert"></div>
   </section>
 
-  <!-- Trạng thái cấu hình hiện tại -->
-  <section class="card" id="status-card">
-    <div class="row" style="justify-content:space-between">
-      <div class="row">
-        <span class="badge" id="cfg-source-badge">Nguồn: đang tải…</span>
-        <span class="badge" id="cfg-version-badge">DB version: --</span>
-        <span class="badge" id="cfg-pricever-badge">priceVer: --</span>
-      </div>
-      <div class="row">
-        <button type="button" id="btn-reload">Tải lại từ Supabase</button>
-        <button type="button" id="btn-seed" class="primary hidden">Khởi tạo từ config.js</button>
+  <!-- ========== TAB HỌC PHÍ ========== -->
+  <section id="panel-tuition" class="panel" role="tabpanel" aria-labelledby="tab-tuition" data-key="tuition">
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Trạng thái</h2><p class="mute" data-meta="tuition"></p></div>
+        <div class="row">
+          <span class="badge" id="tuition-pricever">priceVer --</span>
+          <button type="button" class="btn sm" data-reload>Tải lại</button>
+          <button type="button" class="btn sm primary" data-seed="tuition" hidden>Khởi tạo từ config.js</button>
+        </div>
       </div>
     </div>
-    <div class="mute" id="cfg-updated-meta" style="margin-top:8px"></div>
-    <div id="global-msg" class="msg hidden" role="status"></div>
+
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Đơn giá &amp; tùy chọn chung</h2><p class="mute">Đổi đơn giá sẽ tự tăng <code>priceVer</code> và thêm migration (không đụng giá người dùng tự nhập).</p></div></div>
+      <div class="grid">
+        <div class="field"><label for="f-default-price">Đơn giá mặc định (đ/TCHP, &gt; 0)</label><input id="f-default-price" type="number" min="1" step="1000" inputmode="numeric"></div>
+        <div class="field"><label for="f-default-hlhp">Hệ số lớp mặc định (0 &lt; H ≤ 5)</label><input id="f-default-hlhp" type="number" min="0.1" max="5" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label for="f-default-rule">Khóa mặc định</label><select id="f-default-rule"></select></div>
+        <div class="field"><label for="f-step-percent">Bước nút tăng nhanh (%)</label><input id="f-step-percent" type="number" min="1" max="100" step="1" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Nút chọn nhanh đơn giá</h2><p class="mute">Tối đa 12 nút.</p></div><button type="button" class="btn sm" id="btn-add-preset">+ Thêm nút giá</button></div>
+      <div class="preset-list" id="presets-container"></div>
+    </div>
+
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Hệ số TCHP theo khóa</h2><p class="mute">Bảng hệ số cuộn ngang được trên điện thoại.</p></div></div>
+      <div id="rules-container"></div>
+      <div class="add-rule">
+        <div class="field"><label for="nr-key">Mã khóa mới</label><input id="nr-key" type="text" maxlength="24" placeholder="vd: k21" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="field"><label for="nr-label">Nhãn hiển thị</label><input id="nr-label" type="text" maxlength="24" placeholder="vd: K21+"></div>
+        <div class="field"><label for="nr-lt">Hệ số LT</label><input id="nr-lt" type="number" min="0.1" step="0.1" placeholder="1.0"></div>
+        <div class="field"><label for="nr-th">Hệ số TH</label><input id="nr-th" type="number" min="0.1" step="0.1" placeholder="2.5"></div>
+        <button type="button" class="btn primary" id="btn-add-rule">+ Thêm khóa mới</button>
+      </div>
+    </div>
+
+    <div class="card" data-diff hidden>
+      <div class="card-h"><h2 data-diff-title>Xem trước thay đổi</h2><div class="row"><button type="button" class="btn sm cta" data-confirm-restore hidden>Xác nhận khôi phục</button><button type="button" class="btn sm" data-close-diff>Đóng</button></div></div>
+      <ul class="diff-list" data-diff-list></ul>
+    </div>
+
+    <div class="card" data-history>
+      <div class="card-h"><div><h2>Lịch sử</h2><p class="mute">Chỉ quản trị viên xem được. Khôi phục tạo version mới, không lùi <code>priceVer</code>.</p></div></div>
+      <ul class="tl" data-history-list></ul>
+    </div>
   </section>
 
-  <!-- Form chỉnh sửa -->
-  <section class="card hidden" id="editor-card">
-    <h2>1. Đơn giá &amp; tùy chọn chung</h2>
-    <div class="grid-2">
-      <div>
-        <label for="f-default-price">Đơn giá mặc định (đ/TCHP, &gt; 0)</label>
-        <input id="f-default-price" type="number" min="1" step="1000">
-      </div>
-      <div>
-        <label for="f-default-hlhp">Hệ số lớp mặc định (0 &lt; H ≤ 5)</label>
-        <input id="f-default-hlhp" type="number" min="0.1" max="5" step="0.1">
-      </div>
-      <div>
-        <label for="f-default-rule">Khóa mặc định</label>
-        <select id="f-default-rule">
-          <option value="k20">k20</option>
-          <option value="k19">k19</option>
-        </select>
-      </div>
-      <div>
-        <label for="f-step-percent">Bước nút tăng nhanh (%)</label>
-        <input id="f-step-percent" type="number" min="1" max="100" step="1">
+  <!-- ========== TAB THÔNG BÁO & TÍNH NĂNG ========== -->
+  <section id="panel-site" class="panel" role="tabpanel" aria-labelledby="tab-site" data-key="site" hidden>
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Trạng thái</h2><p class="mute" data-meta="site"></p></div>
+        <div class="row">
+          <button type="button" class="btn sm" data-reload>Tải lại</button>
+          <button type="button" class="btn sm primary" data-seed="site" hidden>Khởi tạo từ config.js</button>
+        </div>
       </div>
     </div>
 
-    <h2 style="margin-top:18px">2. Nút chọn nhanh đơn giá (presets)</h2>
-    <div id="presets-container"></div>
-    <button type="button" id="btn-add-preset">+ Thêm nút giá</button>
-
-    <h2 style="margin-top:18px">3. Hệ số TCHP theo khóa</h2>
-    <div id="rules-container"></div>
-
-    <div style="margin-top:16px">
-      <label for="f-note">Ghi chú xuất bản</label>
-      <input id="f-note" type="text" maxlength="200" placeholder="Ví dụ: Cập nhật đơn giá năm học 2026-2027">
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Banner thông báo đầu trang</h2><p class="mute">Nội dung hiển thị dạng chữ thuần (không chạy HTML).</p></div></div>
+      <div class="switch-row">
+        <div><b>Bật banner</b><span class="mute">Hiện ngay dưới thanh điều hướng của app.</span></div>
+        <label class="switch"><input type="checkbox" id="s-enabled" aria-label="Bật banner"><span></span></label>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label for="s-message">Nội dung (tối đa 500 ký tự)</label>
+        <textarea id="s-message" maxlength="500" placeholder="vd: Lịch đăng ký học phần kỳ 2 mở từ 05/01."></textarea>
+        <div class="counter" data-count-for="s-message" data-max="500"></div>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <span class="lbl">Kiểu màu</span>
+        <div class="seg" role="radiogroup" aria-label="Kiểu màu banner">
+          <label><input type="radio" name="s-style" value="info">ℹ️ Thông tin</label>
+          <label><input type="radio" name="s-style" value="warning">⚠️ Cảnh báo</label>
+          <label><input type="radio" name="s-style" value="success">✅ Thành công</label>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field"><label for="s-link-url">Link (tùy chọn)</label><input id="s-link-url" type="text" maxlength="500" placeholder="https://… hoặc /#tuition" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="s-link-label">Chữ trên link</label><input id="s-link-label" type="text" maxlength="60" placeholder="Xem chi tiết"></div>
+        <div class="field"><label for="s-autohide">Tự ẩn sau (giây, 0 = không)</label><input id="s-autohide" type="number" min="0" max="3600" step="1" inputmode="numeric"></div>
+      </div>
+      <div style="margin-top:14px">
+        <span class="lbl">Xem trước</span>
+        <div class="bn" id="bn-preview" data-style="info"><span id="bn-ic" aria-hidden="true">ℹ️</span><span class="bn-msg" id="bn-msg"></span><a class="bn-link" id="bn-link" hidden></a></div>
+      </div>
     </div>
 
-    <div class="row" style="margin-top:14px">
-      <button type="button" id="btn-preview">Kiểm tra &amp; xem trước thay đổi</button>
-      <button type="button" class="primary" id="btn-publish" disabled>Xuất bản cấu hình</button>
-      <button type="button" id="btn-reset-draft">Hủy sửa nháp</button>
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>Công tắc tính năng phụ</h2><p class="mute">Tắt tạm khi bảo trì. Không ảnh hưởng dữ liệu người dùng hay lượt AI đã có.</p></div></div>
+      <div class="switch-row"><div><b>📷 Quét ảnh AI</b><span class="mute">Tắt: ẩn tab Quét ảnh, chỉ còn Dán / ChatGPT.</span></div><label class="switch"><input type="checkbox" id="s-f-aiScan" aria-label="Quét ảnh AI"><span></span></label></div>
+      <div class="switch-row"><div><b>💳 Nạp lượt</b><span class="mute">Tắt: ẩn nút Nạp lượt.</span></div><label class="switch"><input type="checkbox" id="s-f-aiTopup" aria-label="Nạp lượt"><span></span></label></div>
+      <div class="switch-row"><div><b>🎄 Theme sự kiện</b><span class="mute">Tắt: dùng giao diện Mặc định, ẩn lựa chọn Chủ đề.</span></div><label class="switch"><input type="checkbox" id="s-f-seasonalTheme" aria-label="Theme sự kiện"><span></span></label></div>
     </div>
-    <div id="validation-msg" class="msg hidden" role="alert"></div>
+
+    <div class="card" data-diff hidden>
+      <div class="card-h"><h2 data-diff-title>Xem trước thay đổi</h2><div class="row"><button type="button" class="btn sm cta" data-confirm-restore hidden>Xác nhận khôi phục</button><button type="button" class="btn sm" data-close-diff>Đóng</button></div></div>
+      <ul class="diff-list" data-diff-list></ul>
+    </div>
+
+    <div class="card" data-history>
+      <div class="card-h"><div><h2>Lịch sử</h2><p class="mute">Chỉ quản trị viên xem được.</p></div></div>
+      <ul class="tl" data-history-list></ul>
+    </div>
   </section>
 
-  <!-- Xem trước thay đổi -->
-  <section class="card hidden" id="preview-card">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px">
-      <h2 style="margin:0" id="preview-title">Xem trước thay đổi</h2>
-      <div class="row">
-        <button type="button" class="primary hidden" id="btn-confirm-restore">Xác nhận khôi phục</button>
-        <button type="button" id="btn-cancel-preview">Đóng xem trước</button>
+  <!-- ========== TAB PROMPT & MẪU AI ========== -->
+  <section id="panel-prompts" class="panel" role="tabpanel" aria-labelledby="tab-prompts" data-key="prompts" hidden>
+    <div class="card">
+      <div class="card-h">
+        <div><h2>Trạng thái</h2><p class="mute" data-meta="prompts"></p></div>
+        <div class="row">
+          <button type="button" class="btn sm" data-reload>Tải lại</button>
+          <button type="button" class="btn sm primary" data-seed="prompts" hidden>Khởi tạo từ config.js</button>
+        </div>
       </div>
     </div>
-    <ul class="diff-list" id="diff-list"></ul>
-  </section>
 
-  <!-- Lịch sử & khôi phục -->
-  <section class="card hidden" id="history-card">
-    <h2>Lịch sử xuất bản (chỉ quản trị viên xem được)</h2>
-    <div class="mute" style="margin-bottom:8px">Khi khôi phục bản cũ, hệ thống tạo version mới, KHÔNG xóa lịch sử và KHÔNG lùi <code>priceVer</code>.</div>
-    <div id="history-list"><div class="mute">Chưa có dữ liệu lịch sử.</div></div>
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>✨ Copy Prompt</h2><p class="mute">Nội dung người dùng copy để dán vào ChatGPT (tab Dán / ChatGPT).</p></div><button type="button" class="btn sm" data-default-prompt="chatgptPrompt">Khôi phục mẫu mặc định</button></div>
+      <textarea id="p-chatgpt" class="mono" maxlength="8000" spellcheck="false"></textarea>
+      <div class="counter" data-count-for="p-chatgpt" data-max="8000"></div>
+    </div>
+
+    <div class="card" data-editor>
+      <div class="card-h"><div><h2>📋 Mẫu thử</h2><p class="mute">Dữ liệu điền sẵn khi bấm “Mẫu thử”. Định dạng: <code>Kỳ | Tên môn | TC | TH | Nhóm | Nhãn | Điểm</code></p></div><button type="button" class="btn sm" data-default-prompt="aiSampleText">Khôi phục mẫu mặc định</button></div>
+      <textarea id="p-sample" class="mono" maxlength="8000" spellcheck="false"></textarea>
+      <div class="counter" data-count-for="p-sample" data-max="8000"></div>
+    </div>
+
+    <div class="card" data-diff hidden>
+      <div class="card-h"><h2 data-diff-title>Xem trước thay đổi</h2><div class="row"><button type="button" class="btn sm cta" data-confirm-restore hidden>Xác nhận khôi phục</button><button type="button" class="btn sm" data-close-diff>Đóng</button></div></div>
+      <ul class="diff-list" data-diff-list></ul>
+    </div>
+
+    <div class="card" data-history>
+      <div class="card-h"><div><h2>Lịch sử</h2><p class="mute">Chỉ quản trị viên xem được.</p></div></div>
+      <ul class="tl" data-history-list></ul>
+    </div>
   </section>
+</div>
+
+<div class="bar" id="action-bar" hidden>
+  <span class="bar-state" id="bar-state">Có thay đổi chưa xuất bản</span>
+  <input type="text" id="f-note" maxlength="200" placeholder="Ghi chú xuất bản (tùy chọn)">
+  <div class="bar-btns">
+    <button type="button" class="btn" id="btn-check">Kiểm tra &amp; Xem Diff</button>
+    <button type="button" class="btn ghost" id="btn-discard">Hủy nháp</button>
+    <button type="button" class="btn primary" id="btn-publish" disabled>Xuất bản</button>
+  </div>
 </div>
 
 <script>
@@ -185,110 +370,132 @@
     anonKey: 'sb_publishable_JuSuzOntpu0wES9K7-omxg_QKygOXZL',
   };
   const AUTH_SESSION_KEY = 'gpa-auth-session';
-  const REMOTE_CONFIG_CACHE_KEY = 'gpa-remote-config-v1';
-  const CONFIG_KEY = 'tuition';
+  const THEME_KEY = 'gpa-theme-v1';
+  const CACHE_KEYS = { tuition: 'gpa-remote-config-v1', site: 'gpa-site-config-v1', prompts: 'gpa-prompts-config-v1' };
+  const KEYS = ['tuition', 'site', 'prompts'];
   const CAT_NAMES = {
-    general: 'Đại cương',
-    foundation: 'Cơ sở ngành',
-    major: 'Chuyên ngành',
-    lab: 'Phòng máy',
-    lang: 'Ngoại ngữ',
-    intern: 'Thực tập',
-    project: 'Đồ án / KLTN',
-    pe: 'GDTC / QP-AN',
+    general: 'Đại cương', foundation: 'Cơ sở ngành', major: 'Chuyên ngành', lab: 'Phòng máy',
+    lang: 'Ngoại ngữ', intern: 'Thực tập', project: 'Đồ án / KLTN', pe: 'GDTC / QP-AN',
   };
 
   const utils = globalThis.TUITION_CONFIG_UTILS;
   const $ = id => document.getElementById(id);
+  const panel = key => $('panel-' + key);
+  const q = (key, sel) => panel(key).querySelector(sel);
 
+  // Bản mặc định từ public/config.js (chụp lúc mở trang, dùng cho "Khởi tạo" và "Khôi phục mẫu mặc định")
+  const DEFAULTS = {
+    tuition: utils.cloneJson(globalThis.TUITION_CONFIG),
+    site: utils.cloneJson(globalThis.SITE_CONFIG),
+    prompts: utils.cloneJson(globalThis.PROMPTS_CONFIG),
+  };
+
+  const SPEC = {
+    tuition: {
+      validate: c => utils.validateTuitionConfig(c),
+      diff: (a, b) => utils.diffTuitionConfigs(a, b),
+      build: (cur, draft) => utils.buildPublishedConfig(cur, draft),
+      restore: (cur, target) => utils.buildRestoredConfig(cur, target),
+      summary: v => `priceVer ${v?.priceVer ?? '--'} · ${Number(v?.defaultPrice || 0).toLocaleString('vi-VN')} đ · ${Object.keys(v?.rules || {}).join(', ')}`,
+    },
+    site: {
+      validate: c => utils.validateSiteConfig(c),
+      diff: (a, b) => utils.diffSiteConfigs(a, b),
+      build: (cur, draft) => strictClone(draft, utils.validateSiteConfig),
+      restore: (cur, target) => strictClone(target, utils.validateSiteConfig),
+      summary: v => `Banner ${v?.banner?.enabled ? 'bật' : 'tắt'} · AI ${v?.features?.aiScan === false ? 'tắt' : 'bật'} · Nạp ${v?.features?.aiTopup === false ? 'tắt' : 'bật'} · Theme ${v?.features?.seasonalTheme === false ? 'tắt' : 'bật'}`,
+    },
+    prompts: {
+      validate: c => utils.validatePromptsConfig(c),
+      diff: (a, b) => utils.diffPromptsConfigs(a, b),
+      build: (cur, draft) => strictClone(draft, utils.validatePromptsConfig),
+      restore: (cur, target) => strictClone(target, utils.validatePromptsConfig),
+      summary: v => `Prompt ${String(v?.chatgptPrompt || '').length} ký tự · Mẫu ${String(v?.aiSampleText || '').length} ký tự`,
+    },
+  };
+
+  function strictClone(cfg, validator) {
+    const check = validator(cfg);
+    if (!check.ok) { const e = new Error(check.errors[0]); e.errors = check.errors; throw e; }
+    return utils.cloneJson(cfg);
+  }
+
+  const state = {};
+  KEYS.forEach(k => {
+    state[k] = { current: utils.cloneJson(DEFAULTS[k]), version: 0, updatedAt: null, source: 'loading', reachable: false, pending: null, restore: null, dirty: false };
+  });
+  let activeKey = 'tuition';
   let session = null;
-  let currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
-  let currentDbVersion = 0;
-  let pendingRestore = null;
-  let pendingPublishedCfg = null;
 
-  function showMsg(elId, text, type = 'info') {
-    const el = $(elId);
-    if (!el) return;
-    if (!text) {
-      el.classList.add('hidden');
-      el.textContent = '';
-      return;
+  /* ---------- Tiện ích UI ---------- */
+  function el(tag, props = {}, children = []) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'text') n.textContent = String(v);
+      else if (k === 'class') n.className = v;
+      else if (k === 'dataset') Object.assign(n.dataset, v);
+      else if (k === 'on') Object.entries(v).forEach(([ev, fn]) => n.addEventListener(ev, fn));
+      else if (v === true) n.setAttribute(k, '');
+      else if (v !== false && v !== null && v !== undefined) n.setAttribute(k, String(v));
     }
-    el.className = `msg ${type}`;
-    el.textContent = text;
+    children.forEach(c => c && n.appendChild(c));
+    return n;
   }
+  function showMsg(id, text, type = 'info') {
+    const m = $(id);
+    if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.className = 'msg ' + type;
+    m.textContent = text;
+    m.hidden = false;
+  }
+  function fmtTime(t) { try { return new Date(t).toLocaleString('vi-VN'); } catch { return String(t); } }
 
+  /* ---------- Theme ---------- */
+  function applyTheme(mode, save) {
+    const eff = mode === 'dark' || mode === 'light' ? mode : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = eff;
+    if (save) { try { localStorage.setItem(THEME_KEY, eff); } catch {} }
+    const m = $('meta-theme-color'); if (m) m.content = eff === 'dark' ? '#0E1D2B' : '#F8FAFC';
+    $('btn-theme').textContent = eff === 'dark' ? '☀' : '☾';
+    $('btn-theme').title = eff === 'dark' ? 'Chuyển sang Chế độ sáng' : 'Chuyển sang Chế độ tối';
+  }
+  $('btn-theme').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
+  applyTheme(document.documentElement.dataset.theme, false);
+
+  /* ---------- Phiên đăng nhập Supabase (dùng chung khóa với trang chính) ---------- */
   function loadSession() {
-    try {
-      const raw = localStorage.getItem(AUTH_SESSION_KEY);
-      if (!raw) return null;
-      const s = JSON.parse(raw);
-      return s && typeof s === 'object' ? s : null;
-    } catch {
-      return null;
-    }
+    try { const s = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); return s && typeof s === 'object' ? s : null; } catch { return null; }
   }
-
   function saveSession(s) {
     session = s;
-    try {
-      if (s) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
-      else localStorage.removeItem(AUTH_SESSION_KEY);
-    } catch {}
+    try { if (s) localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_SESSION_KEY); } catch {}
   }
-
-  function getOAuthRedirectUrl() {
-    return location.origin + location.pathname;
-  }
-
+  function hasCloud() { return Boolean(session?.cloud?.userId && session?.cloud?.accessToken); }
+  function getOAuthRedirectUrl() { return location.origin + location.pathname; }
   function parseOAuthCallback() {
-    const h = String(location.hash || '').replace(/^#/, '');
-    const hp = new URLSearchParams(h);
+    const hp = new URLSearchParams(String(location.hash || '').replace(/^#/, ''));
     const err = hp.get('error_description') || hp.get('error');
     if (err) return { error: decodeURIComponent(err.replace(/\+/g, ' ')) };
     const accessToken = hp.get('access_token');
     if (accessToken && !hp.get('type')) {
-      return {
-        accessToken,
-        refreshToken: hp.get('refresh_token') || '',
-        expiresIn: Math.max(60, Number(hp.get('expires_in') || 3600)),
-      };
+      return { accessToken, refreshToken: hp.get('refresh_token') || '', expiresIn: Math.max(60, Number(hp.get('expires_in') || 3600)) };
     }
     return null;
   }
-
   async function finishOAuth(oauth) {
-    const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/user`, {
-      headers: {
-        apikey: SUPABASE_CONFIG.anonKey,
-        Authorization: 'Bearer ' + oauth.accessToken,
-      },
-    });
+    const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/user`, { headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + oauth.accessToken } });
     const user = await res.json().catch(() => ({}));
-    if (!res.ok || !user?.id) {
-      throw new Error(user.msg || user.message || `HTTP ${res.status}`);
-    }
+    if (!res.ok || !user?.id) throw new Error(user.msg || user.message || `HTTP ${res.status}`);
     const email = String(user.email || '').trim().toLowerCase();
     const meta = user.user_metadata || {};
     const displayName = String(meta.full_name || meta.name || email.split('@')[0] || 'User').trim();
-    const newSession = {
-      role: 'user',
-      provider: 'google',
-      username: email.split('@')[0] || user.id.slice(0, 8),
-      displayName,
-      email,
-      cloud: {
-        userId: user.id,
-        accessToken: oauth.accessToken,
-        refreshToken: oauth.refreshToken,
-        expiresAt: Date.now() + oauth.expiresIn * 1000,
-      },
-    };
-    saveSession(newSession);
+    saveSession({
+      role: 'user', provider: 'google', username: email.split('@')[0] || user.id.slice(0, 8), displayName, email,
+      cloud: { userId: user.id, accessToken: oauth.accessToken, refreshToken: oauth.refreshToken, expiresAt: Date.now() + oauth.expiresIn * 1000 },
+    });
     history.replaceState(null, '', location.pathname);
   }
-
   async function ensureToken() {
     const c = session?.cloud;
     if (!c?.accessToken) return null;
@@ -296,16 +503,13 @@
     if (!c.refreshToken) return c.accessToken;
     try {
       const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=refresh_token`, {
-        method: 'POST',
-        headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
+        method: 'POST', headers: { apikey: SUPABASE_CONFIG.anonKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({ refresh_token: c.refreshToken }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.access_token) {
         session.cloud = {
-          userId: data.user?.id || c.userId,
-          accessToken: data.access_token,
-          refreshToken: data.refresh_token || c.refreshToken,
+          userId: data.user?.id || c.userId, accessToken: data.access_token, refreshToken: data.refresh_token || c.refreshToken,
           expiresAt: Date.now() + Math.max(60, Number(data.expires_in || 3600)) * 1000,
         };
         saveSession(session);
@@ -314,475 +518,546 @@
     } catch {}
     return c.accessToken;
   }
-
+  function googleLogin() {
+    location.assign(`${SUPABASE_CONFIG.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(getOAuthRedirectUrl())}&prompt=select_account`);
+  }
   function updateAuthUI() {
-    const hasCloud = Boolean(session?.cloud?.userId && session?.cloud?.accessToken);
-    if (hasCloud) {
-      $('auth-status-text').textContent = `Đã đăng nhập: ${session.displayName || session.email || 'Tài khoản'}`;
-      $('auth-user-meta').textContent = `Email: ${session.email || '--'} · User ID: ${session.cloud.userId}`;
-      $('btn-google-login').classList.add('hidden');
-      $('btn-logout').classList.remove('hidden');
-      $('editor-card').classList.remove('hidden');
-      $('history-card').classList.remove('hidden');
-    } else {
-      $('auth-status-text').textContent = 'Chưa đăng nhập Supabase';
-      $('auth-user-meta').textContent = 'Bạn vẫn có thể xem trạng thái cấu hình công khai. Đăng nhập đúng tài khoản quản trị để chỉnh sửa (RLS chặn mọi tài khoản khác).';
-      $('btn-google-login').classList.remove('hidden');
-      $('btn-logout').classList.add('hidden');
-      $('editor-card').classList.add('hidden');
-      $('history-card').classList.add('hidden');
-      $('btn-seed').classList.add('hidden');
+    const on = hasCloud();
+    $('hdr-user').textContent = on ? `${session.displayName || session.email || 'Tài khoản'} · ${session.email || ''}` : 'Chưa đăng nhập · chỉ xem';
+    $('hdr-user').title = on ? `User ID: ${session.cloud.userId}` : '';
+    $('btn-google-login').hidden = on;
+    $('btn-logout').hidden = !on;
+    $('login-card').hidden = on;
+    document.querySelectorAll('[data-editor],[data-history]').forEach(n => { n.hidden = !on; });
+    KEYS.forEach(updateSeedButton);
+    updateBar();
+  }
+
+  /* ---------- Tab ---------- */
+  function setTab(key) {
+    activeKey = KEYS.includes(key) ? key : 'tuition';
+    KEYS.forEach(k => {
+      panel(k).hidden = k !== activeKey;
+      $('tab-' + k).setAttribute('aria-selected', String(k === activeKey));
+    });
+    try { history.replaceState(null, '', '#' + activeKey); } catch {}
+    updateHeaderBadges();
+    updateBar();
+  }
+  document.querySelectorAll('.tab[data-tab]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+  function updateHeaderBadges() {
+    const st = state[activeKey];
+    const src = $('badge-source');
+    if (st.source === 'supabase') { src.className = 'badge ok'; $('badge-source-text').textContent = 'Supabase'; }
+    else if (st.source === 'loading') { src.className = 'badge'; $('badge-source-text').textContent = 'Đang tải…'; }
+    else { src.className = 'badge amber'; $('badge-source-text').textContent = 'Fallback config.js'; }
+    $('badge-version').textContent = st.version ? `DB v${st.version}` : 'DB chưa khởi tạo';
+  }
+  function updateMeta(key) {
+    const st = state[key];
+    const meta = panel(key).querySelector(`[data-meta="${key}"]`);
+    if (meta) {
+      meta.textContent = st.source === 'supabase'
+        ? `Phiên bản v${st.version} · cập nhật ${fmtTime(st.updatedAt)}`
+        : st.source === 'offline' ? 'Không kết nối được Supabase. Đang hiển thị nội dung từ public/config.js (không thể xuất bản).'
+        : st.source === 'invalid' ? `Dữ liệu v${st.version} trên Supabase không hợp lệ. Đang hiển thị mặc định từ config.js; xuất bản để sửa.`
+        : 'Chưa có dòng cấu hình này trong app_config. Đang dùng mặc định từ public/config.js.';
     }
+    if (key === 'tuition') $('tuition-pricever').textContent = `priceVer ${st.current.priceVer}`;
+    const dirtyDot = $('tab-' + key).querySelector('.tab-dirty');
+    if (st.dirty && !dirtyDot) $('tab-' + key).appendChild(el('span', { class: 'tab-dirty', 'aria-label': 'có thay đổi' }));
+    if (!st.dirty && dirtyDot) dirtyDot.remove();
+  }
+  function updateSeedButton(key) {
+    const b = panel(key).querySelector(`[data-seed="${key}"]`);
+    if (b) b.hidden = !(hasCloud() && state[key].reachable && state[key].version === 0);
   }
 
-  function updateStatusBadges(source, version, updatedAt) {
-    const srcBadge = $('cfg-source-badge');
-    srcBadge.textContent = source === 'supabase' ? 'Nguồn: Supabase' : 'Nguồn: config.js (fallback)';
-    srcBadge.className = source === 'supabase' ? 'badge ok' : 'badge amber';
-    $('cfg-version-badge').textContent = `DB version: ${version || 'chưa khởi tạo'}`;
-    $('cfg-pricever-badge').textContent = `priceVer: ${currentCfg.priceVer}`;
-    $('cfg-updated-meta').textContent = updatedAt
-      ? `Cập nhật lần cuối: ${new Date(updatedAt).toLocaleString('vi-VN')}`
-      : 'Chưa có dòng cấu hình trong bảng app_config trên Supabase.';
-  }
-
-  function makeInput(type, val, opts = {}) {
-    const inp = document.createElement('input');
-    inp.type = type;
-    inp.value = String(val ?? '');
-    Object.entries(opts).forEach(([k, v]) => { inp.setAttribute(k, String(v)); });
-    return inp;
-  }
-
+  /* ---------- Form HỌC PHÍ ---------- */
   function renderPresets(presets) {
     const box = $('presets-container');
-    box.textContent = '';
-    (presets || []).forEach((p, idx) => {
-      const row = document.createElement('div');
-      row.className = 'preset-row';
-      const priceInp = makeInput('number', p.price, { min: 0, step: 1000, 'data-preset-price': idx, placeholder: 'Đơn giá' });
-      const labelInp = makeInput('text', p.label, { maxlength: 24, 'data-preset-label': idx, placeholder: 'Nhãn nút (vd: 770k)' });
-      const rmBtn = document.createElement('button');
-      rmBtn.type = 'button';
-      rmBtn.className = 'danger';
-      rmBtn.textContent = 'Xóa';
-      rmBtn.addEventListener('click', () => {
-        const list = readPresetsFromDom();
-        list.splice(idx, 1);
-        renderPresets(list);
-      });
-      row.append(priceInp, labelInp, rmBtn);
+    box.replaceChildren();
+    (presets || []).forEach(p => {
+      const row = el('div', { class: 'preset-row', dataset: { preset: '1' } }, [
+        el('input', { type: 'number', min: 0, step: 1000, inputmode: 'numeric', placeholder: 'Đơn giá', 'aria-label': 'Đơn giá', 'data-preset-price': '1' }),
+        el('input', { type: 'text', maxlength: 24, placeholder: 'Nhãn (vd: 770k)', 'aria-label': 'Nhãn nút', 'data-preset-label': '1' }),
+        el('button', { type: 'button', class: 'btn sm danger', text: 'Xóa', on: { click: e => { e.currentTarget.closest('[data-preset]').remove(); onEdit('tuition'); } } }),
+      ]);
+      row.querySelector('[data-preset-price]').value = String(p.price ?? '');
+      row.querySelector('[data-preset-label]').value = String(p.label ?? '');
       box.appendChild(row);
     });
   }
-
-  function readPresetsFromDom() {
-    const prices = document.querySelectorAll('[data-preset-price]');
-    const out = [];
-    prices.forEach((pEl, idx) => {
-      const lEl = document.querySelector(`[data-preset-label="${idx}"]`);
-      out.push({ price: Number(pEl.value), label: String(lEl?.value || '').trim() });
-    });
-    return out;
+  function readPresets() {
+    return Array.from(document.querySelectorAll('#presets-container [data-preset]')).map(r => ({
+      price: Number(r.querySelector('[data-preset-price]').value),
+      label: String(r.querySelector('[data-preset-label]').value || '').trim(),
+    }));
   }
-
-  function renderRules(rules) {
+  function numInput(val, attrs) {
+    const i = el('input', Object.assign({ type: 'number', step: 0.1, min: 0.1, inputmode: 'decimal' }, attrs));
+    i.value = val === undefined || val === null ? '' : String(val);
+    return i;
+  }
+  function renderRules(cfg) {
     const box = $('rules-container');
-    box.textContent = '';
-    for (const [rKey, rVal] of Object.entries(rules || {})) {
-      const card = document.createElement('div');
-      card.className = 'rule-box';
-      card.dataset.ruleKey = rKey;
+    box.replaceChildren();
+    const keys = Object.keys(cfg.rules || {});
+    for (const rKey of keys) {
+      const r = cfg.rules[rKey];
+      const card = el('div', { class: 'rule-card', dataset: { ruleKey: rKey } });
+      const isDefault = rKey === cfg.defaultRule;
+      const head = el('div', { class: 'rule-head' }, [
+        el('span', { class: 'rule-key' }, [el('span', { text: 'Khóa ' + rKey }), isDefault ? el('span', { class: 'badge ok', text: 'Mặc định' }) : null]),
+        el('button', {
+          type: 'button', class: 'btn sm danger', text: 'Xóa khóa', disabled: isDefault || keys.length <= 1,
+          title: isDefault ? 'Không thể xóa khóa mặc định' : '',
+          on: { click: () => {
+            try { const next = utils.removeTuitionRule(readTuitionDraft(), rKey); fillTuition(next); onEdit('tuition'); }
+            catch (e) { showMsg('global-msg', e.message, 'err'); }
+          } },
+        }),
+      ]);
+      const lbl = el('input', { type: 'text', maxlength: 24, 'data-rule-label': '1' }); lbl.value = String(r.label ?? '');
+      const note = el('textarea', { 'data-rule-note': '1' }); note.value = String(r.note ?? '');
+      const grid = el('div', { class: 'grid' }, [
+        el('div', { class: 'field' }, [el('label', { text: 'Nhãn hiển thị' }), lbl]),
+        el('div', { class: 'field' }, [el('label', { text: 'Hệ số mặc định LT' }), numInput(r.defaultMult?.lt, { 'data-rule-def-lt': '1' })]),
+        el('div', { class: 'field' }, [el('label', { text: 'Hệ số mặc định TH' }), numInput(r.defaultMult?.th, { 'data-rule-def-th': '1' })]),
+      ]);
+      const noteWrap = el('div', { class: 'field', style: 'margin-top:10px' }, [el('label', { text: 'Chú thích (hiện dưới danh sách học phí)' }), note]);
 
-      const title = document.createElement('div');
-      title.style.fontWeight = '800';
-      title.style.marginBottom = '8px';
-      title.textContent = `Khóa: ${rKey}`;
-      card.appendChild(title);
-
-      const grid = document.createElement('div');
-      grid.className = 'grid-2';
-
-      const lblWrap = document.createElement('div');
-      const lblTag = document.createElement('label');
-      lblTag.textContent = 'Nhãn hiển thị';
-      const lblInp = makeInput('text', rVal.label, { 'data-rule-label': rKey });
-      lblWrap.append(lblTag, lblInp);
-
-      const ltWrap = document.createElement('div');
-      const ltTag = document.createElement('label');
-      ltTag.textContent = 'Hệ số mặc định LT';
-      const ltInp = makeInput('number', rVal.defaultMult?.lt ?? 1, { step: 0.1, min: 0.1, 'data-rule-def-lt': rKey });
-      ltWrap.append(ltTag, ltInp);
-
-      const thWrap = document.createElement('div');
-      const thTag = document.createElement('label');
-      thTag.textContent = 'Hệ số mặc định TH';
-      const thInp = makeInput('number', rVal.defaultMult?.th ?? 2.5, { step: 0.1, min: 0.1, 'data-rule-def-th': rKey });
-      thWrap.append(thTag, thInp);
-
-      grid.append(lblWrap, ltWrap, thWrap);
-      card.appendChild(grid);
-
-      const noteWrap = document.createElement('div');
-      noteWrap.style.marginTop = '8px';
-      const noteTag = document.createElement('label');
-      noteTag.textContent = 'Chú thích quy tắc (hiển thị dưới danh sách học phí)';
-      const noteInp = document.createElement('textarea');
-      noteInp.dataset.ruleNote = rKey;
-      noteInp.value = String(rVal.note ?? '');
-      noteWrap.append(noteTag, noteInp);
-      card.appendChild(noteWrap);
-
-      const tbl = document.createElement('table');
-      tbl.className = 'cat-table';
-      const thead = document.createElement('thead');
-      const htr = document.createElement('tr');
-      ['Nhóm học phần', 'Kiểu', 'Flat / LT', 'TH'].forEach(h => {
-        const th = document.createElement('th');
-        th.textContent = h;
-        htr.appendChild(th);
-      });
-      thead.appendChild(htr);
-      tbl.appendChild(thead);
-
-      const tbody = document.createElement('tbody');
-      const byCat = rVal.byCat || {};
-      for (const catKey of Object.keys(byCat)) {
-        const m = byCat[catKey];
+      const tbody = el('tbody');
+      for (const catKey of Object.keys(r.byCat || {})) {
+        const m = r.byCat[catKey];
         const isFlat = m.flat !== undefined;
-        const tr = document.createElement('tr');
-        tr.dataset.ruleCatRow = rKey;
-        tr.dataset.catKey = catKey;
-
-        const tdName = document.createElement('td');
-        tdName.textContent = `${CAT_NAMES[catKey] || catKey} (${catKey})`;
-
-        const tdMode = document.createElement('td');
-        const modeSel = document.createElement('select');
-        modeSel.dataset.catMode = `${rKey}:${catKey}`;
-        [['flat', 'Đồng nhất'], ['split', 'Tách LT/TH']].forEach(([v, txt]) => {
-          const opt = document.createElement('option');
-          opt.value = v;
-          opt.textContent = txt;
-          if ((isFlat && v === 'flat') || (!isFlat && v === 'split')) opt.selected = true;
-          modeSel.appendChild(opt);
+        const mode = el('select', { 'aria-label': 'Kiểu hệ số', 'data-cat-mode': '1' }, [
+          el('option', { value: 'flat', text: 'Đồng nhất' }), el('option', { value: 'split', text: 'Tách LT/TH' }),
+        ]);
+        mode.value = isFlat ? 'flat' : 'split';
+        const a = numInput(isFlat ? m.flat : m.lt, { 'data-cat-a': '1', 'aria-label': 'Flat / LT' });
+        const b = numInput(isFlat ? '' : m.th, { 'data-cat-b': '1', 'aria-label': 'TH', placeholder: isFlat ? '—' : '' });
+        b.disabled = isFlat;
+        mode.addEventListener('change', () => {
+          const flatNow = mode.value === 'flat';
+          b.disabled = flatNow;
+          if (flatNow) { b.value = ''; b.placeholder = '—'; }
+          else if (!b.value) { b.value = String(r.defaultMult?.th ?? 2.5); b.placeholder = ''; }
         });
-        tdMode.appendChild(modeSel);
-
-        const tdA = document.createElement('td');
-        const inpA = makeInput('number', isFlat ? m.flat : m.lt, { step: 0.1, min: 0.1, 'data-cat-a': `${rKey}:${catKey}` });
-        tdA.appendChild(inpA);
-
-        const tdB = document.createElement('td');
-        const inpB = makeInput('number', isFlat ? '' : m.th, { step: 0.1, min: 0.1, 'data-cat-b': `${rKey}:${catKey}`, placeholder: isFlat ? '—' : '' });
-        if (isFlat) inpB.disabled = true;
-        tdB.appendChild(inpB);
-
-        modeSel.addEventListener('change', () => {
-          const flatNow = modeSel.value === 'flat';
-          inpB.disabled = flatNow;
-          if (flatNow) { inpB.value = ''; inpB.placeholder = '—'; }
-          else if (!inpB.value) { inpB.value = String(rVal.defaultMult?.th ?? 2.5); inpB.placeholder = ''; }
-        });
-
-        tr.append(tdName, tdMode, tdA, tdB);
-        tbody.appendChild(tr);
+        tbody.appendChild(el('tr', { dataset: { catKey } }, [
+          el('td', { text: `${CAT_NAMES[catKey] || catKey} (${catKey})` }),
+          el('td', {}, [mode]), el('td', {}, [a]), el('td', {}, [b]),
+        ]));
       }
-      tbl.appendChild(tbody);
-      card.appendChild(tbl);
+      const table = el('table', { class: 'cat-table' }, [
+        el('thead', {}, [el('tr', {}, ['Nhóm học phần', 'Kiểu', 'Flat / LT', 'TH'].map(h => el('th', { text: h })))]),
+        tbody,
+      ]);
+      card.append(head, grid, noteWrap, el('div', { class: 'table-scroll' }, [table]));
       box.appendChild(card);
     }
+    const sel = $('f-default-rule');
+    sel.replaceChildren(...keys.map(k => el('option', { value: k, text: `${k} · ${cfg.rules[k].label || ''}` })));
+    sel.value = cfg.defaultRule;
   }
-
-  function fillForm(cfg) {
-    $('f-default-price').value = String(cfg.defaultPrice);
-    $('f-default-hlhp').value = String(cfg.defaultHlhp);
-    $('f-default-rule').value = String(cfg.defaultRule);
-    $('f-step-percent').value = String(cfg.stepPercent);
+  function fillTuition(cfg) {
+    $('f-default-price').value = String(cfg.defaultPrice ?? '');
+    $('f-default-hlhp').value = String(cfg.defaultHlhp ?? '');
+    $('f-step-percent').value = String(cfg.stepPercent ?? '');
     renderPresets(cfg.presets);
-    renderRules(cfg.rules);
-    pendingPublishedCfg = null;
-    pendingRestore = null;
-    $('btn-publish').disabled = true;
-    $('preview-card').classList.add('hidden');
-    showMsg('validation-msg', '');
+    renderRules(cfg);
   }
-
-  function readDraftFromForm() {
-    const draft = utils.cloneJson(currentCfg);
+  function readTuitionDraft() {
+    const draft = utils.cloneJson(state.tuition.current);
     draft.defaultPrice = Number($('f-default-price').value);
     draft.defaultHlhp = Number($('f-default-hlhp').value);
     draft.defaultRule = String($('f-default-rule').value);
     draft.stepPercent = Number($('f-step-percent').value);
-    draft.presets = readPresetsFromDom();
-
-    document.querySelectorAll('[data-rule-key]').forEach(box => {
-      const rKey = box.dataset.ruleKey;
-      draft.rules[rKey].label = String(box.querySelector(`[data-rule-label="${rKey}"]`).value).trim();
-      draft.rules[rKey].note = String(box.querySelector(`[data-rule-note="${rKey}"]`).value).trim();
-      draft.rules[rKey].defaultMult = {
-        lt: Number(box.querySelector(`[data-rule-def-lt="${rKey}"]`).value),
-        th: Number(box.querySelector(`[data-rule-def-th="${rKey}"]`).value),
-      };
+    draft.presets = readPresets();
+    const rules = {};
+    document.querySelectorAll('#rules-container [data-rule-key]').forEach(card => {
+      const rKey = card.dataset.ruleKey;
       const byCat = {};
-      box.querySelectorAll(`[data-rule-cat-row="${rKey}"]`).forEach(tr => {
-        const catKey = tr.dataset.catKey;
-        const mode = tr.querySelector(`[data-cat-mode="${rKey}:${catKey}"]`).value;
-        const a = Number(tr.querySelector(`[data-cat-a="${rKey}:${catKey}"]`).value);
-        const b = Number(tr.querySelector(`[data-cat-b="${rKey}:${catKey}"]`).value);
-        byCat[catKey] = mode === 'flat' ? { flat: a } : { lt: a, th: b };
+      card.querySelectorAll('tbody tr[data-cat-key]').forEach(tr => {
+        const mode = tr.querySelector('[data-cat-mode]').value;
+        const a = Number(tr.querySelector('[data-cat-a]').value);
+        const b = Number(tr.querySelector('[data-cat-b]').value);
+        byCat[tr.dataset.catKey] = mode === 'flat' ? { flat: a } : { lt: a, th: b };
       });
-      draft.rules[rKey].byCat = byCat;
+      rules[rKey] = {
+        label: String(card.querySelector('[data-rule-label]').value).trim(),
+        note: String(card.querySelector('[data-rule-note]').value).trim(),
+        defaultMult: { lt: Number(card.querySelector('[data-rule-def-lt]').value), th: Number(card.querySelector('[data-rule-def-th]').value) },
+        byCat,
+      };
     });
+    draft.rules = rules;
     return draft;
   }
+  $('btn-add-preset').addEventListener('click', () => {
+    const list = readPresets();
+    if (list.length >= 12) { showMsg('global-msg', 'Tối đa 12 nút giá.', 'err'); return; }
+    list.push({ price: Number($('f-default-price').value) || state.tuition.current.defaultPrice, label: 'Mới' });
+    renderPresets(list);
+    onEdit('tuition');
+  });
+  $('btn-add-rule').addEventListener('click', () => {
+    const key = String($('nr-key').value || '').trim().toLowerCase();
+    const opts = { key };
+    if ($('nr-label').value.trim()) opts.label = $('nr-label').value.trim();
+    if ($('nr-lt').value !== '') opts.lt = Number($('nr-lt').value);
+    if ($('nr-th').value !== '') opts.th = Number($('nr-th').value);
+    try {
+      const next = utils.addTuitionRule(readTuitionDraft(), opts);
+      fillTuition(next);
+      ['nr-key', 'nr-label', 'nr-lt', 'nr-th'].forEach(id => { $(id).value = ''; });
+      showMsg('global-msg', `Đã thêm khóa "${key}" vào bản nháp (hệ số theo nhóm sao chép từ khóa mặc định). Nhớ Kiểm tra & Xuất bản.`, 'ok');
+      onEdit('tuition');
+    } catch (e) {
+      showMsg('global-msg', 'Không thêm được khóa: ' + (e.errors ? e.errors.join(' · ') : e.message), 'err');
+    }
+  });
 
-  function renderDiff(changes, title, isRestore = false) {
-    $('preview-title').textContent = title;
-    const list = $('diff-list');
-    list.textContent = '';
+  /* ---------- Form SITE ---------- */
+  function fillSite(cfg) {
+    const b = cfg.banner || {}, f = cfg.features || {};
+    $('s-enabled').checked = b.enabled === true;
+    $('s-message').value = String(b.message ?? '');
+    document.querySelectorAll('input[name="s-style"]').forEach(r => { r.checked = r.value === (b.style || 'info'); });
+    $('s-link-url').value = String(b.linkUrl ?? '');
+    $('s-link-label').value = String(b.linkLabel ?? '');
+    $('s-autohide').value = String(b.autoHideSec ?? 0);
+    $('s-f-aiScan').checked = f.aiScan !== false;
+    $('s-f-aiTopup').checked = f.aiTopup !== false;
+    $('s-f-seasonalTheme').checked = f.seasonalTheme !== false;
+    renderBannerPreview();
+  }
+  function readSiteDraft() {
+    const style = document.querySelector('input[name="s-style"]:checked')?.value || 'info';
+    const auto = $('s-autohide').value === '' ? 0 : Number($('s-autohide').value);
+    return {
+      banner: {
+        enabled: $('s-enabled').checked,
+        message: String($('s-message').value),
+        style,
+        linkUrl: String($('s-link-url').value).trim(),
+        linkLabel: String($('s-link-label').value).trim(),
+        autoHideSec: auto,
+      },
+      features: {
+        aiScan: $('s-f-aiScan').checked,
+        aiTopup: $('s-f-aiTopup').checked,
+        seasonalTheme: $('s-f-seasonalTheme').checked,
+      },
+    };
+  }
+  function renderBannerPreview() {
+    const d = readSiteDraft().banner;
+    const box = $('bn-preview');
+    box.dataset.style = ['info', 'warning', 'success'].includes(d.style) ? d.style : 'info';
+    box.classList.toggle('off', !d.enabled);
+    $('bn-ic').textContent = d.style === 'warning' ? '⚠️' : d.style === 'success' ? '✅' : 'ℹ️';
+    $('bn-msg').textContent = d.message.trim() ? d.message : '(Chưa có nội dung)';
+    const link = $('bn-link');
+    if (d.linkUrl && utils.isSafeLinkUrl(d.linkUrl)) {
+      link.hidden = false;
+      link.textContent = d.linkLabel || 'Xem chi tiết';
+      link.setAttribute('href', d.linkUrl);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    } else { link.hidden = true; link.removeAttribute('href'); link.textContent = ''; }
+  }
+
+  /* ---------- Form PROMPTS ---------- */
+  function fillPrompts(cfg) {
+    $('p-chatgpt').value = String(cfg.chatgptPrompt ?? '');
+    $('p-sample').value = String(cfg.aiSampleText ?? '');
+  }
+  function readPromptsDraft() {
+    return { chatgptPrompt: String($('p-chatgpt').value), aiSampleText: String($('p-sample').value) };
+  }
+  document.querySelectorAll('[data-default-prompt]').forEach(b => b.addEventListener('click', () => {
+    const field = b.dataset.defaultPrompt;
+    const target = field === 'chatgptPrompt' ? $('p-chatgpt') : $('p-sample');
+    target.value = String(DEFAULTS.prompts[field] ?? '');
+    onEdit('prompts');
+  }));
+
+  function updateCounters() {
+    document.querySelectorAll('[data-count-for]').forEach(c => {
+      const src = $(c.dataset.countFor);
+      const max = Number(c.dataset.max) || 0;
+      const n = src ? src.value.length : 0;
+      c.textContent = `${n.toLocaleString('vi-VN')} / ${max.toLocaleString('vi-VN')}`;
+      c.classList.toggle('over', n > max);
+    });
+  }
+
+  const FORM = {
+    tuition: { fill: fillTuition, read: readTuitionDraft },
+    site: { fill: fillSite, read: readSiteDraft },
+    prompts: { fill: fillPrompts, read: readPromptsDraft },
+  };
+
+  /* ---------- Nháp, kiểm tra, diff ---------- */
+  function onEdit(key) {
+    const st = state[key];
+    st.pending = null;
+    st.restore = null;
+    let draft = null;
+    try { draft = FORM[key].read(); } catch { draft = null; }
+    st.dirty = !draft || !utils.configsEqual(draft, st.current);
+    if (key === 'site') renderBannerPreview();
+    updateCounters();
+    hideDiff(key);
+    updateMeta(key);
+    updateBar();
+  }
+  KEYS.forEach(k => {
+    panel(k).addEventListener('input', e => { if (e.target.closest('[data-editor]') && !e.target.closest('.add-rule')) onEdit(k); });
+    panel(k).addEventListener('change', e => { if (e.target.closest('[data-editor]') && !e.target.closest('.add-rule')) onEdit(k); });
+  });
+
+  function hideDiff(key) {
+    q(key, '[data-diff]').hidden = true;
+    q(key, '[data-confirm-restore]').hidden = true;
+  }
+  function renderDiff(key, changes, title, isRestore) {
+    q(key, '[data-diff-title]').textContent = title;
+    const list = q(key, '[data-diff-list]');
+    list.replaceChildren();
     if (!changes.length) {
-      const li = document.createElement('li');
-      li.className = 'diff-item';
-      li.textContent = 'Không có thay đổi nào so với cấu hình hiện tại.';
-      list.appendChild(li);
+      list.appendChild(el('li', { class: 'diff-item', text: 'Không có thay đổi nào so với cấu hình hiện tại.' }));
     } else {
       changes.forEach(ch => {
-        const li = document.createElement('li');
-        li.className = 'diff-item';
-        const b = document.createElement('b');
-        b.textContent = ch.label;
-        const s1 = document.createElement('span');
-        s1.className = 'diff-before';
-        s1.textContent = ch.before;
-        const arrow = document.createElement('span');
-        arrow.textContent = ' → ';
-        const s2 = document.createElement('span');
-        s2.className = 'diff-after';
-        s2.textContent = ch.after;
-        li.append(b, s1, arrow, s2);
-        list.appendChild(li);
+        const before = String(ch.before ?? ''), after = String(ch.after ?? '');
+        list.appendChild(el('li', { class: 'diff-item' }, [
+          el('b', { text: ch.label }),
+          el('div', { class: 'diff-vals' }, [
+            el('span', { class: 'diff-before' + (before ? '' : ' diff-empty'), text: before || '(trống)' }),
+            el('span', { text: '→', 'aria-hidden': 'true' }),
+            el('span', { class: 'diff-after' + (after ? '' : ' diff-empty'), text: after || '(trống)' }),
+          ]),
+        ]));
       });
     }
-    $('btn-confirm-restore').classList.toggle('hidden', !isRestore);
-    $('preview-card').classList.remove('hidden');
+    q(key, '[data-confirm-restore]').hidden = !isRestore;
+    q(key, '[data-diff]').hidden = false;
+  }
+  document.querySelectorAll('[data-close-diff]').forEach(b => b.addEventListener('click', () => {
+    const key = b.closest('.panel').dataset.key;
+    state[key].restore = null;
+    hideDiff(key);
+  }));
+
+  function updateBar() {
+    const st = state[activeKey];
+    const show = hasCloud() && st.dirty;
+    $('action-bar').hidden = !show;
+    document.body.classList.toggle('has-bar', show);
+    $('btn-publish').disabled = !st.pending || !st.reachable;
+    $('bar-state').textContent = !st.reachable
+      ? 'Không kết nối được Supabase — chưa thể xuất bản.'
+      : st.pending ? `Hợp lệ · sẵn sàng xuất bản v${st.version + 1}` : 'Có thay đổi chưa xuất bản · bấm Kiểm tra để xem diff';
   }
 
-  async function loadCurrentConfig() {
+  $('btn-check').addEventListener('click', () => {
+    const key = activeKey, st = state[key];
+    try {
+      const draft = FORM[key].read();
+      const next = SPEC[key].build(st.current, draft);
+      st.pending = next;
+      st.restore = null;
+      renderDiff(key, SPEC[key].diff(st.current, next), `Xem trước xuất bản v${st.version + 1}`, false);
+      showMsg('global-msg', 'Dữ liệu hợp lệ. Xem diff rồi bấm “Xuất bản”.', 'ok');
+      q(key, '[data-diff]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      st.pending = null;
+      hideDiff(key);
+      showMsg('global-msg', 'Chưa hợp lệ:\n• ' + (err.errors ? err.errors.join('\n• ') : err.message), 'err');
+    }
+    updateBar();
+  });
+  $('btn-discard').addEventListener('click', () => {
+    const key = activeKey, st = state[key];
+    FORM[key].fill(st.current);
+    st.dirty = false; st.pending = null; st.restore = null;
+    hideDiff(key); updateCounters(); updateMeta(key); updateBar();
     showMsg('global-msg', '');
+  });
+  $('btn-publish').addEventListener('click', async () => {
+    const key = activeKey, st = state[key];
+    if (!st.pending) return;
+    $('btn-publish').disabled = true;
     try {
-      const res = await fetch(
-        `${SUPABASE_CONFIG.url}/rest/v1/app_config?key=eq.${CONFIG_KEY}&select=key,version,value_json,note,updated_at`,
-        { headers: { apikey: SUPABASE_CONFIG.anonKey } }
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const rows = await res.json();
-      if (Array.isArray(rows) && rows.length > 0) {
-        const row = rows[0];
-        const check = utils.validateTuitionConfig(row.value_json);
-        if (!check.ok) throw new Error('Cấu hình trên Supabase không hợp lệ: ' + check.errors[0]);
-        currentCfg = utils.cloneJson(row.value_json);
-        currentDbVersion = Number(row.version) || 1;
-        try { localStorage.setItem(REMOTE_CONFIG_CACHE_KEY, JSON.stringify(currentCfg)); } catch {}
-        updateStatusBadges('supabase', currentDbVersion, row.updated_at);
-        $('btn-seed').classList.add('hidden');
-      } else {
-        currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
-        currentDbVersion = 0;
-        updateStatusBadges('fallback', 0, null);
-        if (session?.cloud?.accessToken) $('btn-seed').classList.remove('hidden');
-        showMsg('global-msg', 'Bảng app_config chưa có dữ liệu "tuition". Bấm "Khởi tạo từ config.js" để tạo bản version 1.', 'info');
-      }
+      await callPublishRpc(key, st.version, st.pending, $('f-note').value, 'publish', null);
+      $('f-note').value = '';
+      showMsg('global-msg', `Đã xuất bản cấu hình “${key}” lên Supabase!`, 'ok');
+      await loadAll();
     } catch (err) {
-      currentCfg = utils.cloneJson(globalThis.TUITION_CONFIG);
-      currentDbVersion = 0;
-      updateStatusBadges('fallback', 0, null);
-      showMsg('global-msg', `Không đọc được Supabase (${err.message}). Đang hiển thị từ public/config.js.`, 'err');
+      showMsg('global-msg', 'Xuất bản bị từ chối: ' + explainError(key, err), 'err');
+      updateBar();
     }
-    fillForm(currentCfg);
-    await loadHistory();
+  });
+  document.querySelectorAll('[data-confirm-restore]').forEach(b => b.addEventListener('click', async () => {
+    const key = b.closest('.panel').dataset.key, st = state[key];
+    if (!st.restore) return;
+    b.disabled = true;
+    try {
+      await callPublishRpc(key, st.version, st.restore.cfg, `Khôi phục từ v${st.restore.fromVersion}`, 'restore', st.restore.fromVersion);
+      showMsg('global-msg', `Đã khôi phục “${key}” từ v${st.restore.fromVersion} thành bản mới.`, 'ok');
+      await loadAll();
+    } catch (err) {
+      showMsg('global-msg', 'Khôi phục thất bại: ' + explainError(key, err), 'err');
+    } finally { b.disabled = false; }
+  }));
+  document.querySelectorAll('[data-seed]').forEach(b => b.addEventListener('click', async () => {
+    const key = b.dataset.seed;
+    b.disabled = true;
+    try {
+      strictClone(DEFAULTS[key], SPEC[key].validate);
+      await callPublishRpc(key, 0, DEFAULTS[key], 'Khởi tạo từ public/config.js', 'publish', null);
+      showMsg('global-msg', `Đã khởi tạo “${key}” v1 trên Supabase!`, 'ok');
+      await loadAll();
+    } catch (err) {
+      showMsg('global-msg', 'Khởi tạo thất bại: ' + explainError(key, err), 'err');
+    } finally { b.disabled = false; }
+  }));
+  document.querySelectorAll('[data-reload]').forEach(b => b.addEventListener('click', () => {
+    if (state[activeKey].dirty && !confirm('Tải lại sẽ bỏ bản nháp của tab này. Tiếp tục?')) return;
+    loadAll();
+  }));
+
+  function explainError(key, err) {
+    const msg = String(err?.message || err);
+    if (key !== 'tuition' && /defaultPrice|invalid_key/.test(msg)) {
+      return msg + '\n→ Hàm SQL trên Supabase còn là bản cũ. Hãy chạy supabase/migrations/app_config_v2.sql rồi thử lại.';
+    }
+    if (/permission_denied|42501|row-level security/i.test(msg)) return msg + '\n→ Tài khoản này không phải quản trị viên.';
+    if (/version_conflict|40001/.test(msg)) return msg + '\n→ Có người vừa xuất bản bản khác. Bấm Tải lại để lấy bản mới nhất.';
+    return msg;
   }
 
-  async function loadHistory() {
-    const list = $('history-list');
-    list.textContent = '';
-    const token = await ensureToken();
-    if (!token) {
-      list.textContent = 'Đăng nhập tài khoản quản trị để xem lịch sử.';
-      return;
-    }
-    try {
-      const res = await fetch(
-        `${SUPABASE_CONFIG.url}/rest/v1/app_config_history?config_key=eq.${CONFIG_KEY}&select=version,value_json,note,action,restored_from_version,created_at&order=version.desc&limit=30`,
-        {
-          headers: {
-            apikey: SUPABASE_CONFIG.anonKey,
-            Authorization: 'Bearer ' + token,
-          },
-        }
-      );
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const rows = await res.json();
-      if (!Array.isArray(rows) || !rows.length) {
-        list.textContent = 'Chưa có lịch sử (hoặc tài khoản hiện tại không phải quản trị viên).';
-        return;
-      }
-      rows.forEach(r => {
-        const item = document.createElement('div');
-        item.className = 'hist-item';
-
-        const left = document.createElement('div');
-        const head = document.createElement('div');
-        head.style.fontWeight = '700';
-        const actLabel = r.action === 'restore' ? `Khôi phục từ v${r.restored_from_version}` : 'Xuất bản';
-        head.textContent = `v${r.version} · ${actLabel} · priceVer ${r.value_json?.priceVer ?? '--'} · ${Number(r.value_json?.defaultPrice || 0).toLocaleString('vi-VN')} đ`;
-        const meta = document.createElement('div');
-        meta.className = 'mute';
-        meta.textContent = `${new Date(r.created_at).toLocaleString('vi-VN')}${r.note ? ' · ' + r.note : ''}`;
-        left.append(head, meta);
-
-        const right = document.createElement('div');
-        right.className = 'row';
-        if (r.version !== currentDbVersion) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = 'Xem & khôi phục';
-          btn.addEventListener('click', () => {
-            try {
-              const restored = utils.buildRestoredConfig(currentCfg, r.value_json);
-              pendingRestore = { fromVersion: r.version, cfg: restored };
-              pendingPublishedCfg = null;
-              $('btn-publish').disabled = true;
-              const changes = utils.diffTuitionConfigs(currentCfg, restored);
-              renderDiff(changes, `Xem trước khôi phục từ v${r.version} → v${currentDbVersion + 1}`, true);
-              $('preview-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            } catch (e) {
-              showMsg('global-msg', 'Không thể tạo bản khôi phục: ' + e.message, 'err');
-            }
-          });
-          right.appendChild(btn);
-        } else {
-          const badge = document.createElement('span');
-          badge.className = 'badge ok';
-          badge.textContent = 'Đang dùng';
-          right.appendChild(badge);
-        }
-        item.append(left, right);
-        list.appendChild(item);
-      });
-    } catch (err) {
-      list.textContent = `Không tải được lịch sử: ${err.message}`;
-    }
-  }
-
-  async function callPublishRpc(expectedVersion, valueJson, note, action, restoredFromVersion = null) {
+  async function callPublishRpc(key, expectedVersion, valueJson, note, action, restoredFromVersion) {
     const token = await ensureToken();
     if (!token) throw new Error('Vui lòng đăng nhập lại trước khi ghi.');
     const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/publish_app_config`, {
       method: 'POST',
-      headers: {
-        apikey: SUPABASE_CONFIG.anonKey,
-        Authorization: 'Bearer ' + token,
-        'Content-Type': 'application/json',
-      },
+      headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        p_key: CONFIG_KEY,
-        p_expected_version: expectedVersion,
-        p_value_json: valueJson,
-        p_note: String(note || '').trim(),
-        p_action: action,
-        p_restored_from_version: restoredFromVersion,
+        p_key: key, p_expected_version: expectedVersion, p_value_json: valueJson,
+        p_note: String(note || '').trim(), p_action: action, p_restored_from_version: restoredFromVersion,
       }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const msg = data.message || data.hint || data.details || `HTTP ${res.status}`;
-      throw new Error(msg);
-    }
+    if (!res.ok) throw new Error(data.message || data.hint || data.details || `HTTP ${res.status}`);
     return Array.isArray(data) ? data[0] : data;
   }
 
-  $('btn-google-login').addEventListener('click', () => {
-    const redirectTo = encodeURIComponent(getOAuthRedirectUrl());
-    location.assign(`${SUPABASE_CONFIG.url}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}&prompt=select_account`);
-  });
+  /* ---------- Tải dữ liệu ---------- */
+  async function loadAll() {
+    KEYS.forEach(k => { state[k].source = 'loading'; });
+    updateHeaderBadges();
+    let rows = null;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/app_config?key=in.(tuition,site,prompts)&select=key,version,value_json,note,updated_at`, {
+        headers: { apikey: SUPABASE_CONFIG.anonKey }, signal: ctrl.signal, cache: 'no-store',
+      });
+      clearTimeout(t);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      rows = await res.json();
+      if (!Array.isArray(rows)) throw new Error('Phản hồi không hợp lệ');
+    } catch (err) {
+      rows = null;
+      showMsg('global-msg', `Không đọc được Supabase (${err.message}). Đang hiển thị từ public/config.js, chưa thể xuất bản.`, 'err');
+    }
+    for (const k of KEYS) {
+      const st = state[k];
+      st.pending = null; st.restore = null; st.dirty = false;
+      if (!rows) {
+        Object.assign(st, { current: utils.cloneJson(DEFAULTS[k]), version: 0, updatedAt: null, source: 'offline', reachable: false });
+      } else {
+        const row = rows.find(r => r && r.key === k);
+        if (!row) {
+          Object.assign(st, { current: utils.cloneJson(DEFAULTS[k]), version: 0, updatedAt: null, source: 'fallback', reachable: true });
+        } else if (SPEC[k].validate(row.value_json).ok) {
+          Object.assign(st, { current: utils.cloneJson(row.value_json), version: Number(row.version) || 1, updatedAt: row.updated_at, source: 'supabase', reachable: true });
+          try { localStorage.setItem(CACHE_KEYS[k], JSON.stringify(row.value_json)); } catch {}
+        } else {
+          Object.assign(st, { current: utils.cloneJson(DEFAULTS[k]), version: Number(row.version) || 1, updatedAt: row.updated_at, source: 'invalid', reachable: true });
+        }
+      }
+      FORM[k].fill(st.current);
+      hideDiff(k);
+      updateMeta(k);
+      updateSeedButton(k);
+    }
+    updateCounters();
+    updateHeaderBadges();
+    updateBar();
+    await Promise.all(KEYS.map(loadHistory));
+  }
 
+  async function loadHistory(key) {
+    const list = q(key, '[data-history-list]');
+    list.replaceChildren();
+    const token = await ensureToken();
+    if (!token) { list.appendChild(el('li', { class: 'mute', text: 'Đăng nhập tài khoản quản trị để xem lịch sử.' })); return; }
+    try {
+      const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/app_config_history?config_key=eq.${key}&select=version,value_json,note,action,restored_from_version,created_at&order=version.desc&limit=30`, {
+        headers: { apikey: SUPABASE_CONFIG.anonKey, Authorization: 'Bearer ' + token }, cache: 'no-store',
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) {
+        list.appendChild(el('li', { class: 'mute', text: 'Chưa có lịch sử (hoặc tài khoản hiện tại không phải quản trị viên).' }));
+        return;
+      }
+      const st = state[key];
+      rows.forEach(r => {
+        const isCur = r.version === st.version && st.source === 'supabase';
+        const act = r.action === 'restore' ? `Khôi phục từ v${r.restored_from_version}` : 'Xuất bản';
+        let right;
+        if (isCur) right = el('span', { class: 'badge ok', text: 'Đang dùng' });
+        else right = el('button', {
+          type: 'button', class: 'btn sm', text: 'Xem diff & khôi phục',
+          on: { click: () => {
+            try {
+              const cfg = SPEC[key].restore(st.current, r.value_json);
+              st.restore = { fromVersion: r.version, cfg };
+              st.pending = null;
+              renderDiff(key, SPEC[key].diff(st.current, cfg), `Khôi phục v${r.version} → tạo v${st.version + 1}`, true);
+              updateBar();
+              q(key, '[data-diff]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (e) {
+              showMsg('global-msg', 'Không thể tạo bản khôi phục: ' + (e.errors ? e.errors.join(' · ') : e.message), 'err');
+            }
+          } },
+        });
+        list.appendChild(el('li', { class: isCur ? 'cur' : '' }, [
+          el('div', { class: 'tl-head' }, [el('span', { class: 'tl-title', text: `v${r.version} · ${act}` }), right]),
+          el('div', { class: 'mute', text: SPEC[key].summary(r.value_json) }),
+          el('div', { class: 'mute', text: `${fmtTime(r.created_at)}${r.note ? ' · ' + r.note : ''}` }),
+        ]));
+      });
+    } catch (err) {
+      list.appendChild(el('li', { class: 'mute', text: `Không tải được lịch sử: ${err.message}` }));
+    }
+  }
+
+  /* ---------- Sự kiện chung ---------- */
+  $('btn-google-login').addEventListener('click', googleLogin);
+  $('btn-google-login-2').addEventListener('click', googleLogin);
   $('btn-logout').addEventListener('click', () => {
     saveSession(null);
     updateAuthUI();
-    loadHistory();
+    KEYS.forEach(loadHistory);
   });
-
-  $('btn-reload').addEventListener('click', () => loadCurrentConfig());
-
-  $('btn-seed').addEventListener('click', async () => {
-    try {
-      const check = utils.validateTuitionConfig(globalThis.TUITION_CONFIG);
-      if (!check.ok) throw new Error(check.errors.join(' '));
-      await callPublishRpc(0, globalThis.TUITION_CONFIG, 'Khởi tạo từ public/config.js', 'publish', null);
-      showMsg('global-msg', 'Đã khởi tạo cấu hình v1 trên Supabase!', 'ok');
-      await loadCurrentConfig();
-    } catch (err) {
-      showMsg('global-msg', 'Khởi tạo thất bại: ' + err.message, 'err');
-    }
-  });
-
-  $('btn-add-preset').addEventListener('click', () => {
-    const list = readPresetsFromDom();
-    list.push({ price: currentCfg.defaultPrice, label: 'Mới' });
-    renderPresets(list);
-  });
-
-  $('btn-reset-draft').addEventListener('click', () => fillForm(currentCfg));
-
-  $('btn-preview').addEventListener('click', () => {
-    try {
-      const draft = readDraftFromForm();
-      const nextCfg = utils.buildPublishedConfig(currentCfg, draft);
-      const changes = utils.diffTuitionConfigs(currentCfg, nextCfg);
-      pendingPublishedCfg = nextCfg;
-      pendingRestore = null;
-      $('btn-publish').disabled = false;
-      showMsg('validation-msg', 'Dữ liệu hợp lệ. Kiểm tra diff bên dưới rồi bấm "Xuất bản cấu hình".', 'ok');
-      renderDiff(changes, `Xem trước xuất bản v${currentDbVersion + 1}`, false);
-    } catch (err) {
-      pendingPublishedCfg = null;
-      $('btn-publish').disabled = true;
-      showMsg('validation-msg', err.errors ? err.errors.join(' · ') : err.message, 'err');
-    }
-  });
-
-  $('btn-publish').addEventListener('click', async () => {
-    if (!pendingPublishedCfg) return;
-    $('btn-publish').disabled = true;
-    try {
-      const note = $('f-note').value;
-      await callPublishRpc(currentDbVersion, pendingPublishedCfg, note, 'publish', null);
-      $('f-note').value = '';
-      showMsg('global-msg', 'Đã xuất bản cấu hình mới lên Supabase!', 'ok');
-      await loadCurrentConfig();
-    } catch (err) {
-      showMsg('global-msg', 'Xuất bản bị từ chối: ' + err.message, 'err');
-      $('btn-publish').disabled = false;
-    }
-  });
-
-  $('btn-confirm-restore').addEventListener('click', async () => {
-    if (!pendingRestore) return;
-    try {
-      const note = `Khôi phục từ v${pendingRestore.fromVersion}`;
-      await callPublishRpc(currentDbVersion, pendingRestore.cfg, note, 'restore', pendingRestore.fromVersion);
-      showMsg('global-msg', `Đã khôi phục từ v${pendingRestore.fromVersion} thành bản mới.`, 'ok');
-      await loadCurrentConfig();
-    } catch (err) {
-      showMsg('global-msg', 'Khôi phục thất bại: ' + err.message, 'err');
-    }
-  });
-
-  $('btn-cancel-preview').addEventListener('click', () => {
-    pendingRestore = null;
-    $('preview-card').classList.add('hidden');
+  window.addEventListener('beforeunload', e => {
+    if (KEYS.some(k => state[k].dirty)) { e.preventDefault(); e.returnValue = ''; }
   });
 
   (async () => {
@@ -791,15 +1066,14 @@
       showMsg('auth-msg', 'Đăng nhập Google lỗi: ' + oauth.error, 'err');
       history.replaceState(null, '', location.pathname);
     } else if (oauth?.accessToken) {
-      try {
-        await finishOAuth(oauth);
-      } catch (err) {
-        showMsg('auth-msg', 'Không hoàn tất đăng nhập Google: ' + err.message, 'err');
-      }
+      try { await finishOAuth(oauth); }
+      catch (err) { showMsg('auth-msg', 'Không hoàn tất đăng nhập Google: ' + err.message, 'err'); }
     }
     session = loadSession();
+    const initial = String(location.hash || '').replace('#', '');
+    setTab(KEYS.includes(initial) ? initial : 'tuition');
     updateAuthUI();
-    await loadCurrentConfig();
+    await loadAll();
   })();
 })();
 </script>
