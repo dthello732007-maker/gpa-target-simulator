@@ -77,9 +77,27 @@ function normalizeCourseItem(raw: Record<string, unknown>) {
   return { sem, n: name, c, th, cat, t, d };
 }
 
+async function getDailyFreeLimit(admin: ReturnType<typeof createClient>): Promise<number> {
+  try {
+    const { data, error } = await admin
+      .from('app_config')
+      .select('value_json')
+      .eq('key', 'billing')
+      .maybeSingle();
+    if (error || !data?.value_json || typeof data.value_json !== 'object') {
+      return LIMIT_PER_24H;
+    }
+    const raw = Number((data.value_json as Record<string, unknown>).dailyFreeLimit);
+    if (Number.isInteger(raw) && raw >= 0 && raw <= 50) return raw;
+    return LIMIT_PER_24H;
+  } catch {
+    return LIMIT_PER_24H;
+  }
+}
+
 async function getQuotaState(admin: ReturnType<typeof createClient>, userId: string) {
   const cutoffIso = new Date(Date.now() - WINDOW_MS).toISOString();
-  const [{ data, error }, { data: wallet }] = await Promise.all([
+  const [{ data, error }, { data: wallet }, dailyLimit] = await Promise.all([
     admin
       .from('ai_parse_usage')
       .select('created_at')
@@ -91,16 +109,17 @@ async function getQuotaState(admin: ReturnType<typeof createClient>, userId: str
       .select('bonus_credits')
       .eq('user_id', userId)
       .maybeSingle(),
+    getDailyFreeLimit(admin),
   ]);
 
   if (error) throw new Error(`Không kiểm tra được hạn mức AI: ${error.message}`);
   const rows = data || [];
   const used = rows.length;
-  const remaining = Math.max(0, LIMIT_PER_24H - used);
+  const remaining = Math.max(0, dailyLimit - used);
   const bonus_credits = Math.max(0, Number(wallet?.bonus_credits || 0));
   const oldestAt = rows[0]?.created_at ? new Date(rows[0].created_at).getTime() : 0;
   const reset_at = remaining === 0 && oldestAt ? new Date(oldestAt + WINDOW_MS).toISOString() : null;
-  return { used, remaining, bonus_credits, total_available: remaining + bonus_credits, limit: LIMIT_PER_24H, reset_at };
+  return { used, remaining, bonus_credits, total_available: remaining + bonus_credits, limit: dailyLimit, reset_at };
 }
 
 Deno.serve(async (req: Request) => {
