@@ -1097,6 +1097,22 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
     background:linear-gradient(to top,var(--bg-canvas) 52%,transparent);
   }
 }
+
+/* Banner thông báo đầu trang (cấu hình key `site` trên Supabase) */
+.site-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px 10px 14px;border-radius:14px;border:1.5px solid var(--sky-line);background:var(--sky-bg);color:var(--ink);font-size:13.5px;font-weight:700;line-height:1.45;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.site-banner[hidden]{display:none!important}
+.site-banner[data-style=warning]{border-color:var(--cream-line);background:var(--cream-bg)}
+.site-banner[data-style=success]{border-color:color-mix(in srgb,var(--mint) 40%,var(--line));background:var(--mint-bg)}
+.site-banner-ic{flex:none;font-size:16px;line-height:1}
+.site-banner-msg{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.site-banner-link{flex:none;color:var(--acc-deep);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+:root[data-theme=dark] .site-banner-link{color:var(--acc)}
+.site-banner-link[hidden]{display:none!important}
+.site-banner-x{flex:none;width:28px;height:28px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:18px;line-height:1;cursor:pointer}
+.site-banner-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+@media(max-width:560px){.site-banner{margin-top:2px;font-size:13px}}
+.acc-theme-row[hidden]{display:none!important}
+.ai-mode-tab[hidden]{display:none!important}
 </style>
 </head>
 <body class="has-splash">
@@ -1170,6 +1186,7 @@ body.has-splash.is-revealing main{opacity:1;transform:scale(1);transition:opacit
 <span class="nav-acc-label"><span class="brand-name">BigBoss</span><span class="account-sub" id="account-sub">Đang tải…</span></span>
 </button>
 </header>
+<div class="site-banner" id="site-banner" role="status" aria-live="polite" data-style="info" hidden><span class="site-banner-ic" id="site-banner-ic" aria-hidden="true">ℹ️</span><span class="site-banner-msg" id="site-banner-msg"></span><a class="site-banner-link" id="site-banner-link" rel="noopener noreferrer" hidden></a><button type="button" class="site-banner-x" id="site-banner-close" aria-label="Ẩn thông báo">×</button></div>
 <section id="view-calc" class="tab-panel" role="tabpanel" aria-labelledby="nav-calc">
 <div class="parroto-hero">
 <div class="parroto-hero-text">
@@ -1633,6 +1650,17 @@ function loadCachedRemoteConfig(){
  return false;
 }
 loadCachedRemoteConfig();
+const SITE_CONFIG_CACHE_KEY='gpa-site-config-v1',PROMPTS_CONFIG_CACHE_KEY='gpa-prompts-config-v1';
+function loadCachedAuxConfigs(){
+ const U=globalThis.TUITION_CONFIG_UTILS;if(!U)return;
+ try{const s=JSON.parse(localStorage.getItem(SITE_CONFIG_CACHE_KEY)||'null');if(s&&U.validateSiteConfig(s).ok)globalThis.SITE_CONFIG=s}catch(e){}
+ try{const p=JSON.parse(localStorage.getItem(PROMPTS_CONFIG_CACHE_KEY)||'null');if(p&&U.validatePromptsConfig(p).ok)globalThis.PROMPTS_CONFIG=p}catch(e){}
+}
+loadCachedAuxConfigs();
+function siteFeature(name){
+ const f=globalThis.SITE_CONFIG?.features;
+ return !(f&&f[name]===false);
+}
 function applyTuitionPriceMigrations(rawPrice,savedVer,cfg=TUITION_CONFIG){
  let price=Math.round(+rawPrice);
  const ver=Number.isFinite(+savedVer)?+savedVer:0;
@@ -3112,10 +3140,31 @@ $('tu-cfg-toggle')?.addEventListener('click',()=>{
  hero.classList.toggle('is-cfg-open',open);
  btn.setAttribute('aria-expanded',String(open));
 });
-document.querySelectorAll('[data-tu-rule]').forEach(btn=>btn.addEventListener('click',()=>{
+function tuitionRuleKeysSorted(){
+ return Object.keys(TUITION_CONFIG.rules||{}).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+}
+function renderTuitionRuleButtons(){
+ const seg=document.querySelector('.tu-rule-seg');
+ if(!seg)return;
+ const keys=tuitionRuleKeysSorted();
+ const cur=Array.from(seg.querySelectorAll('[data-tu-rule]')).map(b=>b.dataset.tuRule);
+ if(cur.length===keys.length&&cur.every((k,i)=>k===keys[i]))return;
+ seg.replaceChildren(...keys.map(k=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='tu-rule-btn';b.dataset.tuRule=k;
+  b.textContent=TUITION_CONFIG.rules[k]?.label||k;
+  b.setAttribute('aria-pressed',String(k===tuitionState.rule));
+  return b;
+ }));
+}
+document.querySelector('.tu-rule-seg')?.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-tu-rule]');
+ if(!btn)return;
  tuitionState.rule=TUITION_CONFIG.rules[btn.dataset.tuRule]?btn.dataset.tuRule:TUITION_CONFIG.defaultRule;
  saveUiState();renderTuition();
-}));
+});
+if(!TUITION_CONFIG.rules[tuitionState.rule])tuitionState.rule=TUITION_CONFIG.defaultRule;
+renderTuitionRuleButtons();
 renderTuitionPresets();
 document.querySelector('.tu-presets')?.addEventListener('click',e=>{
  const presetBtn=e.target.closest('[data-tu-preset]');
@@ -3228,9 +3277,13 @@ function isDarkActive(){return document.documentElement.dataset.theme==='dark'}
 function syncThemeMeta(){const meta=$('meta-theme-color');if(meta)meta.content=isDarkActive()?'#0E1D2B':(document.documentElement.dataset.xmas==='1'?'#FFF8EB':'#F8FAFC')}
 if(accountDialog&&typeof enhanceCustomSelects==='function')enhanceCustomSelects(accountDialog);
 function applyXmas(val,save=true){
- const x=val==='0'?'0':'1';
+ const want=val==='0'?'0':'1';
+ if(save){try{localStorage.setItem(XMAS_KEY,want)}catch(e){}}
+ const allowed=siteFeature('seasonalTheme');
+ const x=allowed?want:'0';
  document.documentElement.dataset.xmas=x;
- if(save){try{localStorage.setItem(XMAS_KEY,x)}catch(e){}}
+ const row=$('acc-xmas-select')?.closest('.acc-theme-row');
+ if(row)row.hidden=!allowed;
  document.querySelectorAll('[data-set-xmas]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setXmas===x)));
  const sel=$('acc-xmas-select');
  if(sel&&sel.value!==x)sel.value=x;
@@ -3987,31 +4040,8 @@ $('auth-guest-btn')?.addEventListener('click',()=>{
 });
 
 /* === AI / ChatGPT Course Import (2-step with Practice Credit & Tuition Confirmation) === */
-const CHATGPT_IMPORT_PROMPT=`Hãy đọc danh sách môn học / bảng điểm / ảnh chương trình đào tạo mà tôi gửi kèm và chuyển sang ĐÚNG định dạng sau (CHỈ trả về 1 khối code thuần, không thêm giải thích thừa):
-
-Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm
-1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5
-2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |
-
-Quy tắc bắt buộc:
-- Kỳ: số học kỳ từ 1 đến 8 (nếu không rõ ghi 1).
-- TC: tổng số tín chỉ (số nguyên, vd: 2, 3, 4, 5).
-- TH: số tín chỉ thực hành / thí nghiệm (nếu không có ghi 0; nếu môn có thực hành ghi đúng số TC thực hành).
-- Nhóm: CHỈ chọn 1 trong 8 giá trị: Đại cương, Cơ sở ngành, Chuyên ngành, Phòng máy, Đồ án, Thực tập, Ngoại ngữ, GDTC.
-- Nhãn: CHỈ chọn 1 trong 4 giá trị: Bắt buộc, Tự chọn, Kỳ xuân, Kỳ hè.
-- Điểm: điểm hệ 10 (nếu chưa có điểm thì để trống).
-
-Đây là dữ liệu môn học của tôi:
-[DÁN DANH SÁCH HOẶC GỬI ẢNH CHƯƠNG TRÌNH ĐÀO TẠO VÀO ĐÂY]`;
-
-const AI_SAMPLE_TEXT=`Kỳ | Tên môn học | TC | TH | Nhóm | Nhãn | Điểm
-1 | Giải tích | 3 | 0 | Đại cương | Bắt buộc | 8.5
-1 | Đại số tuyến tính | 3 | 0 | Đại cương | Bắt buộc | 8.0
-2 | Kỹ thuật lập trình | 3 | 1 | Cơ sở ngành | Bắt buộc |
-3 | Lập trình hướng đối tượng | 3 | 1 | Cơ sở ngành | Bắt buộc |
-3 | Mạng máy tính | 3 | 1 | Chuyên ngành | Bắt buộc |
-5 | Đồ án cơ sở ngành | 2 | 0 | Đồ án | Bắt buộc |`;
-
+function currentChatgptPrompt(){const v=globalThis.PROMPTS_CONFIG?.chatgptPrompt;return typeof v==='string'&&v.trim()?v:''}
+function currentAiSampleText(){const v=globalThis.PROMPTS_CONFIG?.aiSampleText;return typeof v==='string'&&v.trim()?v:''}
 const aiDialog=$('ai-import-dialog');
 let aiDraftItems=[];
 function mapImportedCat(raw,name){
@@ -4121,7 +4151,7 @@ function updateAiScanUI(){
  const pill=$('ai-scan-quota'),topupBtn=$('ai-topup-open'),pick=$('ai-scan-pick'),btn=$('ai-scan-btn'),thumbs=$('ai-scan-thumbs');
  if(!pill||!pick||!btn||!thumbs)return;
  const loggedCloud=isCloudSession();
- if(topupBtn)topupBtn.hidden=!loggedCloud;
+ if(topupBtn)topupBtn.hidden=!loggedCloud||!siteFeature('aiTopup');
  if(!loggedCloud){
   pill.className='ai-quota-pill is-guest';
   pill.textContent='Cần đăng nhập';
@@ -4222,6 +4252,7 @@ $('ai-scan-thumbs')?.addEventListener('click',e=>{
  updateAiScanUI();
 });
 $('ai-scan-btn')?.addEventListener('click',async()=>{
+ if(!siteFeature('aiScan')){$('ai-err-1').textContent='Tính năng quét ảnh AI đang tạm bảo trì. Bạn hãy dùng tab Dán / ChatGPT.';return}
  if(!isCloudSession()){$('ai-err-1').textContent='Hãy đăng nhập tài khoản để dùng tính năng quét ảnh AI.';return}
  if(!aiScanFiles.length){$('ai-err-1').textContent='Hãy chọn từ 1 đến 4 ảnh trước.';return}
  const cfg=getCloudCfg();if(!cfg){$('ai-err-1').textContent='Chưa cấu hình máy chủ Supabase.';return}
@@ -4270,8 +4301,10 @@ $('ai-scan-btn')?.addEventListener('click',async()=>{
 });
 let aiInputTab='scan';
 function setAiInputTab(tab){
- aiInputTab=tab==='paste'?'paste':'scan';
+ const scanOn=siteFeature('aiScan');
+ aiInputTab=(tab==='paste'||!scanOn)?'paste':'scan';
  aiDialog?.querySelectorAll('[data-ai-tab]').forEach(b=>{
+  if(b.dataset.aiTab==='scan')b.hidden=!scanOn;
   const on=b.dataset.aiTab===aiInputTab;
   b.classList.toggle('is-active',on);
   b.setAttribute('aria-selected',on?'true':'false');
@@ -4315,6 +4348,7 @@ function setTopupStep(step){
 }
 function openTopupDialog(){
  if(!topupDialog)return;
+ if(!siteFeature('aiTopup')){showSaveError('Tính năng nạp lượt đang tạm bảo trì. Vui lòng quay lại sau.');return}
  if(!isCloudSession()){showSaveError('Hãy đăng nhập tài khoản để nạp lượt quét AI.');return}
  $('topup-err-1').textContent='';$('topup-err-2').textContent='';
  setTopupSelectedPkg(topupSelectedPkg||'p15k');
@@ -4447,10 +4481,10 @@ $('ai-back-2')?.addEventListener('click',()=>setAiStep(1));
 aiDialog?.addEventListener('click',e=>{if(e.target===aiDialog)aiDialog.close()});
 aiDialog?.addEventListener('close',()=>closeCustomSelectMenu(false));
 $('ai-copy-prompt')?.addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(CHATGPT_IMPORT_PROMPT);showSaveToast('Đã copy Prompt mẫu! Dán vào ChatGPT + gửi bảng môn của bạn.')}
- catch(e){$('ai-input').value=CHATGPT_IMPORT_PROMPT;$('ai-input').select();showSaveToast('Đã dán Prompt vào ô để bạn copy thủ công')}
+ try{await navigator.clipboard.writeText(currentChatgptPrompt());showSaveToast('Đã copy Prompt mẫu! Dán vào ChatGPT + gửi bảng môn của bạn.')}
+ catch(e){$('ai-input').value=currentChatgptPrompt();$('ai-input').select();showSaveToast('Đã dán Prompt vào ô để bạn copy thủ công')}
 });
-$('ai-copy-sample')?.addEventListener('click',()=>{$('ai-input').value=AI_SAMPLE_TEXT;$('ai-err-1').textContent=''});
+$('ai-copy-sample')?.addEventListener('click',()=>{$('ai-input').value=currentAiSampleText();$('ai-err-1').textContent=''});
 $('ai-dl-csv')?.addEventListener('click',()=>{
  const csv='\uFEFFKy,Ten mon hoc,TC,TH,Nhom,Nhan,Diem\n1,Giai tich,3,0,Dai cuong,Bat buoc,8.5\n2,Ky thuat lap trinh,3,1,Co so nganh,Bat buoc,\n3,Lap trinh huong doi tuong,3,1,Co so nganh,Bat buoc,\n5,Do an co so nganh,2,0,Do an,Bat buoc,\n';
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
@@ -4684,37 +4718,117 @@ if(_oauthInfo){
 setInterval(()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})},60000);
 window.addEventListener('focus',()=>{syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncFromSheet();if(isCloudSession())pullCloudWorkspace({silent:false})}});
-async function fetchRemoteTuitionConfig(){
+/* === Cấu hình từ Supabase (key tuition | site | prompts): nạp nền, áp dụng ngay trong phiên === */
+let siteBannerTimer=0;
+function siteBannerSignature(b){return [b.style,b.message,b.linkUrl,b.linkLabel].join('\u0001')}
+function renderSiteBanner(){
+ const box=$('site-banner');if(!box)return;
+ clearTimeout(siteBannerTimer);siteBannerTimer=0;
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ const cfg=globalThis.SITE_CONFIG;
+ const b=cfg?.banner;
+ if(!b||b.enabled!==true||typeof b.message!=='string'||!b.message.trim()||(U&&!U.validateSiteConfig(cfg).ok)){box.hidden=true;return}
+ let dismissed='';try{dismissed=sessionStorage.getItem('gpa-site-banner-dismissed')||''}catch(e){}
+ const sig=siteBannerSignature(b);
+ if(dismissed===sig){box.hidden=true;return}
+ const style=['info','warning','success'].includes(b.style)?b.style:'info';
+ box.dataset.style=style;
+ $('site-banner-ic').textContent=style==='warning'?'⚠️':style==='success'?'✅':'ℹ️';
+ $('site-banner-msg').textContent=b.message;
+ const link=$('site-banner-link');
+ const url=typeof b.linkUrl==='string'?b.linkUrl:'';
+ if(url&&U&&U.isSafeLinkUrl(url)){
+  link.setAttribute('href',url);
+  if(/^https?:\/\//i.test(url)){link.setAttribute('target','_blank')}else link.removeAttribute('target');
+  link.textContent=(typeof b.linkLabel==='string'&&b.linkLabel.trim())?b.linkLabel:'Xem chi tiết';
+  link.hidden=false;
+ }else{link.removeAttribute('href');link.textContent='';link.hidden=true}
+ box.hidden=false;
+ const sec=Number(b.autoHideSec)||0;
+ if(sec>0)siteBannerTimer=setTimeout(()=>{box.hidden=true},sec*1000);
+}
+$('site-banner-close')?.addEventListener('click',()=>{
+ const b=globalThis.SITE_CONFIG?.banner;
+ if(b){try{sessionStorage.setItem('gpa-site-banner-dismissed',siteBannerSignature(b))}catch(e){}}
+ clearTimeout(siteBannerTimer);
+ const box=$('site-banner');if(box)box.hidden=true;
+});
+function applySiteFeaturesToUi(){
+ applyXmas(getSavedXmas(),false);
+ if(!siteFeature('aiScan')&&aiInputTab==='scan')setAiInputTab('paste');
+ else aiDialog?.querySelectorAll('[data-ai-tab="scan"]').forEach(b=>{b.hidden=!siteFeature('aiScan')});
+ if(typeof updateAiScanUI==='function')updateAiScanUI();
+}
+function applyRemoteTuitionRow(value){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(U.configsEqual(globalThis.TUITION_CONFIG,value))return false;
+ const applied=U.applyRemoteConfigSafely(globalThis.TUITION_CONFIG,value);
+ if(!applied.applied)return false;
+ globalThis.TUITION_CONFIG=applied.config;
+ try{localStorage.setItem(REMOTE_CONFIG_CACHE_KEY,JSON.stringify(applied.config))}catch(e){}
+ const prevPriceVer=Number(tuitionState.priceVer)||0;
+ if(applied.config.priceVer>prevPriceVer){
+  tuitionState.price=applyTuitionPriceMigrations(tuitionState.price,prevPriceVer,applied.config);
+  tuitionState.priceVer=applied.config.priceVer;
+  saveUiState(true);
+ }
+ if(!applied.config.rules[tuitionState.rule]){tuitionState.rule=applied.config.defaultRule;saveUiState(true)}
+ renderTuitionRuleButtons();
+ renderTuitionPresets();
+ syncTuitionPriceInputs();
+ if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
+ return true;
+}
+function applyRemoteSiteRow(value){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(!U.validateSiteConfig(value).ok||U.configsEqual(globalThis.SITE_CONFIG,value))return false;
+ globalThis.SITE_CONFIG=U.cloneJson(value);
+ try{localStorage.setItem(SITE_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
+ renderSiteBanner();
+ applySiteFeaturesToUi();
+ return true;
+}
+function applyRemotePromptsRow(value){
+ const U=globalThis.TUITION_CONFIG_UTILS;
+ if(!U.validatePromptsConfig(value).ok||U.configsEqual(globalThis.PROMPTS_CONFIG,value))return false;
+ globalThis.PROMPTS_CONFIG=U.cloneJson(value);
+ try{localStorage.setItem(PROMPTS_CONFIG_CACHE_KEY,JSON.stringify(value))}catch(e){}
+ return true;
+}
+let remoteConfigFetchedAt=0;
+async function fetchRemoteConfigs(){
  const cfg=getCloudCfg();
  if(!cfg||!globalThis.TUITION_CONFIG_UTILS||navigator.onLine===false)return false;
  const ctrl=typeof AbortController==='function'?new AbortController():null;
  const timer=ctrl?setTimeout(()=>ctrl.abort(),3000):0;
  try{
-  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=eq.tuition&select=value_json,version,updated_at`,{
+  const res=await fetch(`${cfg.url}/rest/v1/app_config?key=in.(tuition,site,prompts)&select=key,value_json,version,updated_at`,{
    headers:{apikey:cfg.anonKey},
    signal:ctrl?ctrl.signal:undefined
   });
   if(!res.ok)return false;
   const rows=await res.json();
-  if(!Array.isArray(rows)||!rows.length)return false;
-  const applied=globalThis.TUITION_CONFIG_UTILS.applyRemoteConfigSafely(globalThis.TUITION_CONFIG,rows[0].value_json);
-  if(!applied.applied)return false;
-  globalThis.TUITION_CONFIG=applied.config;
-  try{localStorage.setItem(REMOTE_CONFIG_CACHE_KEY,JSON.stringify(applied.config))}catch(e){}
-  const prevPriceVer=Number(tuitionState.priceVer)||0;
-  if(applied.config.priceVer>prevPriceVer){
-   tuitionState.price=applyTuitionPriceMigrations(tuitionState.price,prevPriceVer,applied.config);
-   tuitionState.priceVer=applied.config.priceVer;
-   saveUiState(true);
+  if(!Array.isArray(rows))return false;
+  remoteConfigFetchedAt=Date.now();
+  let changed=false;
+  for(const row of rows){
+   if(!row||!row.value_json||typeof row.value_json!=='object')continue;
+   try{
+    if(row.key==='tuition')changed=applyRemoteTuitionRow(row.value_json)||changed;
+    else if(row.key==='site')changed=applyRemoteSiteRow(row.value_json)||changed;
+    else if(row.key==='prompts')changed=applyRemotePromptsRow(row.value_json)||changed;
+   }catch(e){}
   }
-  renderTuitionPresets();
-  syncTuitionPriceInputs();
-  if(activeTab==='tuition')renderTuition();else tuitionDirty=true;
-  return true;
+  return changed;
  }catch(e){return false}
  finally{if(timer)clearTimeout(timer)}
 }
-fetchRemoteTuitionConfig();
+renderSiteBanner();
+applySiteFeaturesToUi();
+fetchRemoteConfigs();
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&Date.now()-remoteConfigFetchedAt>5*60*1000)fetchRemoteConfigs();
+});
 </script>
 </body>
 </html>
